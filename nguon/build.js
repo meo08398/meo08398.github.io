@@ -1,15 +1,27 @@
 const fs=require('fs'),anh=JSON.parse(fs.readFileSync('nguon/anh.json','utf8'));
 // Mã phiên bản, để trình duyệt tải lại khi tệp đổi
-const v=f=>f+'?v='+require('crypto').createHash('md5').update(fs.readFileSync(''+f)).digest('hex').slice(0,8);
+const v=f=>f+'?v='+require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8);
 const U='https://meo08398.github.io/';
 const M='https://www.google.com/maps/dir/?api=1&destination=';
 // Điểm đến cho nút Chỉ đường, khi tên và địa chỉ trên trang chưa đủ rõ cho bản đồ
 const to={'duc-ba':'Nhà thờ Đức Bà Sài Gòn','nha-hat':'Nhà hát Thành phố, 7 Công trường Lam Sơn','thao-cam-vien':'Thảo Cầm Viên, 2 Nguyễn Bỉnh Khiêm','bach-dang':'Ga tàu thủy Bạch Đằng, Tôn Đức Thắng','landmark-81':'Landmark 81','cu-chi':'Địa đạo Củ Chi Bến Đình','can-gio':'Đảo Khỉ Cần Giờ','vung-tau':'Tượng Chúa Kitô Vua Vũng Tàu','con-dao':'Nhà tù Côn Đảo'};
 // Dòng tóm tắt trong danh sách trên điện thoại
 const sum={'dinh-doc-lap':'7:00–18:00, từ 40.000đ','chung-tich':'7:30–17:30, 60.000đ','duc-ba':'Ngắm bên ngoài, miễn phí','buu-dien':'7:00–19:00, miễn phí','ben-thanh':'6:00–19:00, miễn phí','nha-hat':'Vui nhất buổi tối, miễn phí','my-thuat':'8:00–17:00, 30.000đ','thao-cam-vien':'7:00–17:00, 60.000đ','ngoc-hoang':'7:00–17:30, miễn phí','tan-dinh':'Ngắm bên ngoài, miễn phí','bach-dang':'Từ 15.000đ một lượt','landmark-81':'Đài quan sát 9:00–22:00','thien-hau':'Nghỉ trưa 11:30–13:00, miễn phí','binh-tay':'6:00–18:00, miễn phí','cu-chi':'7:00–17:00, khoảng 35.000đ','can-gio':'Đi trong ngày, 7:00–17:00','thu-dau-mot':'Hội lớn rằm tháng Giêng','vung-tau':'Đi trong ngày hoặc ở lại đêm','con-dao':'Nên ở ít nhất 2 đêm'};
-const ic={'trung-tam':'M4 20V9l8-5 8 5v11M9 20v-6h6v6','cho-lon':'M3 10q4-1 5-5h8q1 4 5 5M6 10v10h12V10M10 20v-5h4v5','vung-ven':'M12 21v-8M12 13a5 5 0 1 0-5-6 4 4 0 0 0 5 6 4 4 0 0 0 5-6','bien-dao':'M3 14q3-3 6 0t6 0 6 0M3 19q3-3 6 0t6 0 6 0M8 9a4 4 0 0 1 8 0','lich-trinh':'M5 6h14v14H5zM5 11h14M9 3v5M15 3v5'};
-const short={'trung-tam':'Trung tâm','bien-dao':'Biển đảo'};
-const tab=(id,t)=>`<a href="#${id}">${ic[id]?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic[id]}"/></svg>`:''}<span>${t}</span></a>`;
+const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const ic={sao:'M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z',ghim:'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',lich:'M5 6h14v14H5zM5 11h14M9 3v5M15 3v5',xe:'M6 4h12v12H6zM6 11h12M8 20l2-4M16 20l-2-4M9 13.500h.01M15 13.500h.01',gui:'M12 15V4M8 7.500 12 3.500l4 4M6 11H5v9h14v-9h-1',nang:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400',gio:'M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 7.500V12l3 2'};
+const short={'trung-tam':'Trung tâm','cho-lon':'Chợ Lớn','vung-ven':'Vùng ven','bien-dao':'Biển đảo'};
+// Điểm nổi bật ở băng ảnh đầu trang
+const top=['dinh-doc-lap','buu-dien','ben-thanh','tan-dinh','ngoc-hoang','thien-hau','cu-chi','con-dao'];
+// Nút lọc theo sở thích
+const thich=[
+['mien-phi','Miễn phí',['duc-ba','buu-dien','ben-thanh','nha-hat','ngoc-hoang','tan-dinh','thien-hau','binh-tay','thu-dau-mot','vung-tau']],
+['kien-truc','Kiến trúc đẹp',['dinh-doc-lap','duc-ba','buu-dien','nha-hat','my-thuat','tan-dinh','landmark-81']],
+['lich-su','Lịch sử',['dinh-doc-lap','chung-tich','buu-dien','cu-chi','con-dao','thao-cam-vien']],
+['chua','Chùa và nhà thờ',['duc-ba','tan-dinh','ngoc-hoang','thien-hau','thu-dau-mot']],
+['cho','Đi chợ',['ben-thanh','binh-tay']],
+['tre','Đi cùng trẻ nhỏ',['thao-cam-vien','bach-dang','landmark-81','vung-tau']],
+['toi','Chiều tối',['nha-hat','bach-dang','landmark-81']],
+['bien','Biển và thiên nhiên',['can-gio','vung-tau','con-dao','thao-cam-vien']]];
 const areas=[
 ['trung-tam','Trung tâm Sài Gòn','Phần lớn các điểm này cách nhau vài phút đi bộ. Ga metro Bến Thành và Nhà hát Thành phố nằm ngay giữa khu vực.',[
 ['dinh-doc-lap','Dinh Độc Lập','Nơi chiến tranh kết thúc trưa 30/4/1975, khi xe tăng quân Giải phóng húc đổ cổng chính. Tòa nhà hiện tại do kiến trúc sư Ngô Viết Thụ thiết kế, khánh thành năm 1966. Phòng họp nội các, phòng khánh tiết và hầm chỉ huy vẫn giữ nội thất thập niên 1960.','135 Nam Kỳ Khởi Nghĩa, phường Bến Thành','7:00–18:00 hằng ngày','80.000đ gồm nhà trưng bày, 40.000đ nếu chỉ xem Dinh','https://dinhdoclap.gov.vn/en/?p=346','Dinh Độc Lập'],
@@ -34,15 +46,14 @@ const areas=[
 ['bien-dao','Biển và đảo','Từ tháng 7/2025, Vũng Tàu và Côn Đảo thuộc TP Hồ Chí Minh. Thành phố giờ có cả bãi tắm lẫn vườn quốc gia trên biển.',[
 ['vung-tau','Vũng Tàu','Leo Núi Nhỏ lên tượng Chúa Kitô Vua cao 32 m, ghé hải đăng, rồi tắm ở Bãi Sau. Chiều về Bãi Trước ngắm mặt trời lặn. Bạch Dinh trên đường Trần Phú là nơi nghỉ mát của Toàn quyền Pháp ngày xưa.','Phường Vũng Tàu và phường Tam Thắng','Bãi biển mở cả ngày','Bãi biển miễn phí','https://vietnam.travel/vi/things-to-do/sensing-vung-tau-hearts-minds-and-souls','Cục Du lịch Quốc gia'],
 ['con-dao','Côn Đảo','Hơn một thế kỷ là nhà tù, nay là đảo của rừng, san hô và rùa biển. Thăm các trại giam cũ và nghĩa trang Hàng Dương, tắm ở bãi Đầm Trầu. Mùa rùa đẻ trứng từ tháng 4 đến tháng 9. Biển êm nhất từ tháng 3 đến tháng 9.','Đặc khu Côn Đảo','Nên ở lại ít nhất 2 đêm','Bãi biển miễn phí','https://vnexpress.net/kinh-nghiem-du-lich-con-dao-4019147.html','VnExpress']]]];
-// Mỗi hàng: kiểu trình bày rồi tới các địa điểm. lon = ảnh tràn màn hình, ngang = ảnh một bên chữ một bên, doi = hai cột, ba = ba cột ảnh đứng
-const hang={'trung-tam':[['lon','dinh-doc-lap'],['ba','ben-thanh','duc-ba','tan-dinh'],['doi','nha-hat','chung-tich'],['lon dao','buu-dien'],['ba','my-thuat','ngoc-hoang','thao-cam-vien'],['doi','landmark-81','bach-dang']],
-'cho-lon':[['doi','thien-hau','binh-tay']],'vung-ven':[['ba','cu-chi','can-gio','thu-dau-mot']],'bien-dao':[['lon','con-dao'],['ngang','vung-tau']]};
-// Ảnh đại diện cho bốn khu vực ở đầu trang
-const dau={'trung-tam':'ben-thanh','cho-lon':'thien-hau','vung-ven':'can-gio','bien-dao':'con-dao'};
+// Ảnh đại diện cho bốn khu vực
+const dau={'trung-tam':'nha-hat','cho-lon':'binh-tay','vung-ven':'can-gio','bien-dao':'vung-tau'};
 const pic=(id,eager)=>{const a=anh[id];return `<img src="${v(`anh/${id}.webp`)}" srcset="${v(`anh/${id}-nho.webp`)} 640w, ${v(`anh/${id}.webp`)} ${a.w}w" sizes="(max-width:640px) 100vw, ${a.s||'60vw'}" width="${a.w}" height="${a.h}" alt="${a.alt}" ${eager?'fetchpriority="high"':'loading="lazy" decoding="async"'}${a.pos?` style="object-position:${a.pos}"`:''}>`};
 const cr=id=>{const a=anh[id];return `<a href="${a.page}" rel="noopener">${a.tg}</a>, ${a.lu?`<a href="${a.lu}" rel="noopener license">${a.L}</a>`:a.L}`};
 const all=areas.flatMap(a=>a[3]),n=all.length;
-const place=([id,t,d,ad,h,v,src,sn])=>`<article id="${id}">${pic(id)}<h3>${t}</h3><p class="sum">${sum[id]}</p><div class="more" id="${id}-ct"><p>${d}</p><dl><dt>Ở đâu</dt><dd>${ad}</dd><dt>Giờ</dt><dd>${h}</dd><dt>Vé</dt><dd>${v}</dd></dl><p class="go"><a class="dir" href="${M+encodeURIComponent((to[id]||t+', '+ad)+', TP Hồ Chí Minh')}" rel="noopener">Chỉ đường<span class="vh"> tới ${t}</span></a> <a class="src" href="${src}" rel="noopener">Nguồn: ${sn}</a></p><p class="cr">Ảnh: ${cr(id)}</p></div></article>`;
+const khu=Object.fromEntries(areas.flatMap(a=>a[3].map(p=>[p[0],a[0]]))),ten=Object.fromEntries(all.map(p=>[p[0],p[1]]));
+const nho=(id,s)=>`<img src="${v(`anh/${id}-nho.webp`)}" srcset="${v(`anh/${id}-nho.webp`)} 640w, ${v(`anh/${id}.webp`)} ${anh[id].w}w" sizes="${s}" width="${anh[id].w}" height="${anh[id].h}" alt="${anh[id].alt}" loading="lazy" decoding="async"${anh[id].pos?` style="object-position:${anh[id].pos}"`:''}>`;
+const place=([id,t,d,ad,h,ve,src,sn])=>`<article id="${id}" data-khu="${khu[id]}" data-loc="${thich.filter(x=>x[2].includes(id)).map(x=>x[0]).join(' ')}"><div class="anh">${nho(id,'(max-width:640px) 50vw, 300px')}</div><p class="khu">${short[khu[id]]}</p><h3><a href="#${id}">${t}</a></h3><p class="sum">${sum[id]}</p><div class="more"><p>${d}</p><dl><dt>Ở đâu</dt><dd>${ad}</dd><dt>Giờ</dt><dd>${h}</dd><dt>Vé</dt><dd>${ve}</dd></dl><p class="go"><a class="nut" href="${M+encodeURIComponent((to[id]||t+', '+ad)+', TP Hồ Chí Minh')}" target="_blank" rel="noopener">Chỉ đường<span class="vh"> tới ${t}</span></a></p><p class="cr"><a href="${src}" target="_blank" rel="noopener">Nguồn: ${sn}</a><br>Ảnh: ${cr(id)}</p></div></article>`;
 const trips=[
 ['Một ngày ở trung tâm','Đi bộ và một chuyến buýt sông.',[['8:00','Dinh Độc Lập','dinh-doc-lap'],['10:00','Bảo tàng Chứng tích Chiến tranh','chung-tich'],['12:00','Ăn trưa ở chợ Bến Thành','ben-thanh'],['14:00','Bưu điện và Nhà thờ Đức Bà','buu-dien'],['15:30','Nhà hát Thành phố, phố Nguyễn Huệ','nha-hat'],['17:00','Buýt sông lúc hoàng hôn','bach-dang']]],
 ['Một ngày Củ Chi và Chợ Lớn','Cần xe riêng hoặc tour buổi sáng.',[['7:00','Rời trung tâm'],['9:00','Địa đạo Củ Chi','cu-chi'],['11:30','Ăn trưa, quay về thành phố'],['14:30','Chùa Bà Thiên Hậu','thien-hau'],['16:00','Chợ Bình Tây','binh-tay'],['18:00','Ăn tối ở Chợ Lớn']]],
@@ -54,20 +65,29 @@ const html=`<!DOCTYPE html>
 <meta name="description" content="${n} địa điểm du lịch ở TP Hồ Chí Minh: địa chỉ mới, giờ mở cửa, giá vé, lịch trình gợi ý và cách đi lại.">
 <meta property="og:title" content="Đi chơi Sài Gòn cùng Mèo Siêu Quậy"><meta property="og:description" content="${n} địa điểm du lịch ở TP Hồ Chí Minh, kèm giờ mở cửa, giá vé và lịch trình."><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
 <link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="${U}chia-se.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon.png" type="image/png"><link rel="stylesheet" href="${v('style.css')}"></head><body>
-<a class="skip" href="#trung-tam">Tới danh sách địa điểm</a>
-<nav aria-label="Các phần của trang"><div class="in"><a class="ten" href="#top"><img src="anh/meo-sieu-quay.webp" width="720" height="707" alt=""><span>Mèo Siêu Quậy</span></a>${areas.map(a=>tab(a[0],short[a[0]]||a[1])).join('')}${tab('lich-trinh','Lịch trình')}${tab('di-lai','Đi lại')}</div></nav>
-<header>${pic('bia',1)}<div class="in"><div><h1>Đi chơi Sài Gòn <span>cùng Mèo Siêu Quậy</span></h1><p>${n} địa điểm ở TP Hồ Chí Minh, kèm địa chỉ, giờ mở cửa và giá vé.</p></div><img class="logo" src="anh/meo-sieu-quay.webp" width="720" height="707" alt="Logo Mèo Siêu Quậy: chú mèo nháy mắt, giơ chân vẫy chào"></div></header>
-<div class="in"><div class="chon">${areas.map(a=>{const i=dau[a[0]];return `<a href="#${a[0]}" class="${a[0]}"><img src="${v(`anh/${i}-nho.webp`)}" width="640" height="${Math.round(640*anh[i].h/anh[i].w)}" alt=""><span>${a[1]}<small>${a[3].length} địa điểm</small></span></a>`}).join('')}</div></div>
-<main>${areas.map(([id,t,d,ps])=>`<section id="${id}" class="${id}"><div class="in"><div class="mo"><h2>${t}</h2><p class="lead">${d}</p></div></div>${hang[id].map(([k,...x])=>`<div class="hang ${k}">${x.map(i=>place(ps.find(p=>p[0]===i))).join('')}</div>`).join('')}</section>`).join('')}
-<section id="lich-trinh" class="trips"><div class="in"><h2>Lịch trình gợi ý</h2><p class="lead">Giờ giấc chỉ để tham khảo. Bảo tàng Lịch sử nghỉ thứ Hai.</p><div class="grid">${trips.map(([t,d,s])=>`<div><h3>${t}</h3><p>${d}</p><ol>${s.map(([h,x,g])=>`<li><b>${h}</b>${g?`<a href="#${g}">${x}</a>`:`<span>${x}</span>`}</li>`).join('')}</ol></div>`).join('')}</div></div></section>
+<a class="skip" href="#dia-diem">Tới danh sách địa điểm</a>
+<nav aria-label="Các phần của trang"><div class="in"><a class="ten" href="#top"><img src="anh/meo-sieu-quay.webp" width="720" height="707" alt=""><span>Mèo Siêu Quậy</span></a>${[['noi-bat','Nổi bật','sao'],['dia-diem','Địa điểm','ghim'],['lich-trinh','Lịch trình','lich'],['di-lai','Đi lại','xe'],['chia-se','Chia sẻ','gui']].map(([a,b,c])=>`<a href="#${a}">${svg(ic[c])}<span>${b}</span></a>`).join('')}</div></nav>
+<header>${pic('bia',1)}<div class="in"><div><h1>Đi chơi Sài Gòn <span>cùng Mèo Siêu Quậy</span></h1><p>${n} địa điểm từ trung tâm ra tới Côn Đảo, kèm địa chỉ, giờ mở cửa và giá vé.</p><p class="nuts"><a class="nut" href="#dia-diem">Chọn nơi muốn đi</a><a class="nut sang" href="#lich-trinh">Xem lịch trình gợi ý</a></p></div><img class="logo" src="anh/meo-sieu-quay.webp" width="720" height="707" alt="Logo Mèo Siêu Quậy: chú mèo nháy mắt, giơ chân vẫy chào"></div></header>
+<main>
+<div class="in"><ul class="nhanh"><li>${svg(ic.nang)}<div><b>Nên đi khi nào</b>Tháng 12 đến tháng 4, trời khô ráo nhất năm.</div></li><li>${svg(ic.gio)}<div><b>Đi mấy ngày</b>Một ngày cho trung tâm, thêm hai ngày nếu ra biển.</div></li><li>${svg(ic.xe)}<div><b>Đi lại trong phố</b>Metro số 1 và buýt sông đều có ga ngay trung tâm.</div></li></ul></div>
+<section id="noi-bat"><div class="in"><div class="mo"><div><h2>Không nên bỏ lỡ</h2><p class="lead">${top.length} nơi nên ưu tiên nếu bạn mới tới Sài Gòn lần đầu.</p></div><div class="mui"><button type="button" data-d="-1" aria-label="Lùi lại">${svg('M15 5l-7 7 7 7')}</button><button type="button" data-d="1" aria-label="Xem tiếp">${svg('M9 5l7 7-7 7')}</button></div></div></div>
+<ul class="bang" tabindex="0" aria-label="Các điểm nổi bật, vuốt ngang để xem">${top.map(id=>`<li><a href="#${id}">${nho(id,'(max-width:640px) 74vw, 400px')}<span><small>${short[khu[id]]}</small>${ten[id]}</span></a></li>`).join('')}</ul></section>
+<section id="dia-diem" class="xam"><div class="in"><h2>Bạn muốn đi đâu?</h2><p class="lead">Chọn một khu vực hoặc một sở thích, rồi chạm vào địa điểm để xem chi tiết.</p>
+<div class="chon" role="group" aria-label="Lọc theo khu vực">${areas.map(a=>`<button type="button" data-khu="${a[0]}" aria-pressed="false"><img src="${v(`anh/${dau[a[0]]}-nho.webp`)}" width="640" height="${Math.round(640*anh[dau[a[0]]].h/anh[dau[a[0]]].w)}" alt="" loading="lazy"><span>${a[1]}<small>${a[3].length} địa điểm</small></span></button>`).join('')}</div>
+<div class="loc" role="group" aria-label="Lọc theo sở thích"><button type="button" data-loc="" aria-pressed="true">Tất cả</button>${thich.map(x=>`<button type="button" data-loc="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div>
+<p class="dem" aria-live="polite">${n} địa điểm</p>
+<div class="luoi">${all.map(place).join('')}</div></div></section>
+<section id="lich-trinh" class="trips"><div class="in"><h2>Lịch trình gợi ý</h2><p class="lead">Giờ giấc chỉ để tham khảo. Bảo tàng Lịch sử nghỉ thứ Hai.</p><div class="grid">${trips.map(([t,d,s],i)=>`<div>${nho(['ben-thanh','thien-hau','vung-tau'][i],'(max-width:640px) 100vw, 400px')}<h3>${t}</h3><p>${d}</p><ol>${s.map(([h,x,g])=>`<li><b>${h}</b>${g?`<a href="#${g}">${x}</a>`:`<span>${x}</span>`}</li>`).join('')}</ol></div>`).join('')}</div></div></section>
 <section id="di-lai" class="move"><div class="in"><h2>Đi lại và thời tiết</h2><div class="grid">
 <div><h3>Metro số 1</h3><p>14 ga từ Bến Thành đến Bến xe Suối Tiên. Vé lượt 6.000–20.000đ, vé ngày 40.000đ, vé ba ngày 90.000đ. Tàu chạy từ 5:00 đến 22:00, cuối tuần đến 23:00.</p><a href="https://mia.vn/cam-nang-du-lich/tuyen-metro-so-1-ben-thanh-suoi-tien-17298" rel="noopener">Nguồn: MIA.vn</a></div>
 <div><h3>Phà biển Cần Giờ – Vũng Tàu</h3><p>Khoảng 30 phút trên biển. Khách đi bộ khoảng 70.000đ, xe máy khoảng 50.000đ. Chuyến cuối khoảng 17:00, nên tới bến trước 20 phút.</p><a href="https://sunparadiseland.com/SunParadiseLandVungTau/tin-tuc/huong-dan-day-du-cach-di-pha-tu-vung-tau-ve-can-gio-20168" rel="noopener">Nguồn: Sun Paradise Land</a></div>
 <div><h3>Ra Côn Đảo</h3><p>Bay từ Tân Sơn Nhất chưa đến một giờ, hoặc đi tàu cao tốc từ Vũng Tàu khoảng ba giờ. Tàu có thể hoãn khi biển động, nên chừa một ngày dự phòng.</p><a href="https://www.vietnamairlines.com/go/vi/plan-book/travel/travel-guide/du-lich-con-dao" rel="noopener">Nguồn: Vietnam Airlines</a></div>
 <div><h3>Nên đi tháng mấy</h3><p>Tháng 12 đến tháng 4 là mùa khô, dễ đi nhất. Tháng 5 đến tháng 11 hay mưa rào buổi chiều, nên xếp điểm ngoài trời vào buổi sáng. Dịp Tết, nhiều quán và điểm tham quan đổi giờ.</p></div>
-</div></div></section></main>
-<footer><div class="in"><img src="anh/meo-sieu-quay.webp" width="720" height="707" alt="" loading="lazy"><div><h2>Mèo Siêu Quậy</h2><p>Thông tin được đối chiếu tháng 12/2026. Giá vé và giờ mở cửa có thể thay đổi, hãy xem lại nguồn ở từng địa điểm trước khi đi. Địa chỉ dùng tên phường, xã sau tháng 7/2025.</p><p>Ảnh bìa: ${cr('bia')}. Các ảnh trên trang được cắt, chỉnh màu và nén lại từ bản gốc, dùng theo giấy phép ghi dưới từng ảnh.</p><p><a href="#top">Lên đầu trang</a></p></div></div></footer>
-<script src="${v('dien-thoai.js')}"></script>
+</div></div></section>
+<section id="chia-se"><div class="in"><img src="anh/meo-sieu-quay.webp" width="720" height="707" alt="" loading="lazy"><div><h2>Rủ bạn bè đi cùng</h2><p class="lead">Gửi trang này cho người sắp đi chơi với bạn.</p><p class="nuts"><a class="nut" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(U)}" target="_blank" rel="noopener">Chia sẻ lên Facebook</a><button type="button" class="nut sang gui">Chép link</button></p></div></div></section></main>
+<footer><div class="in"><div><h2>Mèo Siêu Quậy</h2><p>Thông tin được đối chiếu tháng 12/2026. Giá vé và giờ mở cửa có thể thay đổi, hãy xem lại nguồn ở từng địa điểm trước khi đi. Địa chỉ dùng tên phường, xã sau tháng 7/2025.</p><p>Ảnh bìa: ${cr('bia')}. Các ảnh trên trang được cắt, chỉnh màu và nén lại từ bản gốc, dùng theo giấy phép ghi trong phần chi tiết của từng địa điểm.</p><p><a href="#top">Lên đầu trang</a></p></div></div></footer>
+<dialog id="xem" aria-labelledby="xem-ten"><button type="button" class="dong" aria-label="Đóng">${svg('M6 6l12 12M18 6L6 18')}</button><div class="ruot"></div></dialog>
+<script src="${v('trang.js')}"></script>
 </body></html>`;
 fs.writeFileSync('index.html',html.replace('<body>','<body id="top">'));
 fs.writeFileSync('.nojekyll','');

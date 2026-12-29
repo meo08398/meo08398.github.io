@@ -4,7 +4,7 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 
 - `index.html`: toàn bộ nội dung
 - `style.css`: màu sắc, bố cục
-- `dien-thoai.js`: danh sách thu gọn trên điện thoại
+- `trang.js`: lọc địa điểm, khung chi tiết, băng ảnh, chia sẻ
 - `anh/`: logo Mèo Siêu Quậy và ảnh địa điểm (bản `-nho` cho điện thoại)
 - `chia-se.jpg`: ảnh hiện ra khi gửi link
 - `fonts/`: phông chữ Fraunces và Be Vietnam Pro (giấy phép SIL OFL)

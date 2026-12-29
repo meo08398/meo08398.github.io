@@ -1,0 +1,78 @@
+// Không có JavaScript thì mọi thông tin vẫn hiện đủ ngay dưới từng địa điểm.
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+document.documentElement.classList.add('js');
+const hop=$('#xem'),ruot=$('.ruot',hop),items=$$('article'),goc=document.title;
+
+// Chia sẻ: điện thoại mở bảng chia sẻ của máy (Zalo, Messenger...), máy tính thì chép link
+const gui=async(nut,url,title)=>{
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,url})}catch{}return}
+  const cu=nut.textContent;
+  try{await navigator.clipboard.writeText(url);nut.textContent='Đã chép link'}catch{nut.textContent=url}
+  setTimeout(()=>nut.textContent=cu,2500);
+};
+const trang=location.origin+location.pathname;
+$$('.gui').forEach(b=>{if(navigator.share&&matchMedia('(pointer:coarse)').matches)b.textContent='Gửi qua Zalo, Messenger';b.addEventListener('click',()=>gui(b,trang,goc))});
+
+// Khung chi tiết: mỗi địa điểm có link riêng (#cu-chi), nút Quay lại của điện thoại sẽ đóng khung
+let tuMo=false;
+const mo=a=>{
+  const h=document.createElement('h2');h.id='xem-ten';h.textContent=$('h3',a).textContent;
+  const img=$('img',a).cloneNode();img.loading='eager';img.sizes='(max-width:640px) 100vw, 760px';
+  const khu=$('.khu',a).cloneNode(true),more=$('.more',a).cloneNode(true);
+  const b=document.createElement('button');b.type='button';b.className='nut sang';b.textContent='Chia sẻ nơi này';
+  b.addEventListener('click',()=>gui(b,trang+'#'+a.id,h.textContent+' | '+goc));
+  $('.go',more).append(b);
+  ruot.replaceChildren(img,khu,h,more);
+  document.title=h.textContent+' | '+goc;
+  if(!hop.open)hop.showModal();
+  hop.scrollTop=0;
+};
+const xet=()=>{
+  const a=document.getElementById(location.hash.slice(1));
+  if(a&&a.matches('article'))mo(a);
+  else{if(hop.open)hop.close();document.title=goc}
+};
+document.addEventListener('click',e=>{
+  const l=e.target.closest('a[href^="#"]');if(!l)return;
+  const a=document.getElementById(l.hash.slice(1));
+  if(!a||!a.matches('article'))return;
+  e.preventDefault();history.pushState(null,'',l.hash);tuMo=true;xet();
+});
+const dong=()=>{if(tuMo){tuMo=false;history.back()}else{history.replaceState(null,'',location.pathname+location.search);xet()}};
+hop.addEventListener('cancel',e=>{e.preventDefault();dong()});
+hop.addEventListener('click',e=>{if(e.target===hop||e.target.closest('.dong'))dong()});
+addEventListener('popstate',()=>{tuMo=false;xet()});
+xet();
+
+// Lọc theo khu vực hoặc sở thích
+const nuts=$$('.chon button,.loc button');
+const loc=b=>{
+  const bo=b.dataset.khu&&b.getAttribute('aria-pressed')==='true';
+  if(bo)b=$('.loc button');
+  nuts.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  let n=0;
+  for(const a of items){
+    const ok=b.dataset.khu?a.dataset.khu===b.dataset.khu:!b.dataset.loc||a.dataset.loc.split(' ').includes(b.dataset.loc);
+    a.hidden=!ok;n+=ok;
+  }
+  const ten=b.dataset.khu?$('span',b).firstChild.textContent:b.dataset.loc?b.textContent:'';
+  $('.dem').textContent=n+' địa điểm'+(ten?': '+ten:'');
+};
+nuts.forEach(b=>b.addEventListener('click',()=>loc(b)));
+
+// Băng ảnh nổi bật
+const bang=$('.bang'),mui=$$('.mui button');
+const xem=()=>{mui[0].disabled=bang.scrollLeft<8;mui[1].disabled=bang.scrollLeft>bang.scrollWidth-bang.clientWidth-8};
+mui.forEach(b=>b.addEventListener('click',()=>bang.scrollBy({left:b.dataset.d*bang.clientWidth*.7,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})));
+bang.addEventListener('scroll',xem,{passive:true});addEventListener('resize',xem);xem();
+
+// Đánh dấu mục đang xem trên thanh chuyển mục
+const links=$$('nav a:not(.ten)'),secs=$$('section');
+const mark=()=>{
+  let id='';
+  for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)id=s.id;
+  for(const l of links)l.hash==='#'+id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current');
+};
+addEventListener('scroll',mark,{passive:true});new ResizeObserver(mark).observe(document.body);mark();
+}
