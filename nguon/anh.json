@@ -1,0 +1,214 @@
+{
+ "bia": {
+  "w": 1280,
+  "h": 720,
+  "alt": "Sông Sài Gòn lúc trời vừa tối, tòa Landmark 81 sáng đèn bên bờ sông",
+  "page": "https://commons.wikimedia.org/wiki/File:Saigon_at_Blue_Hour.jpg",
+  "lu": "https://creativecommons.org/licenses/by/2.0",
+  "L": "CC BY 2.0",
+  "tg": "Radek Kucharski",
+  "s": "100vw",
+  "pos": "27% 60%"
+ },
+ "dinh-doc-lap": {
+  "w": 1280,
+  "h": 853,
+  "alt": "Phòng họp trong Dinh Độc Lập với thảm vàng, rèm vàng và bàn dài",
+  "page": "https://commons.wikimedia.org/wiki/File:Palacio_de_la_Reunificaci%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_08.JPG",
+  "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+  "L": "CC BY-SA 3.0",
+  "tg": "Diego Delso",
+  "s": "100vw"
+ },
+ "duc-ba": {
+  "w": 1280,
+  "h": 902,
+  "alt": "Mặt bên bằng gạch đỏ và tháp chuông của Nhà thờ Đức Bà",
+  "page": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Nuestra_Se%C3%B1ora,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_02.JPG",
+  "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+  "L": "CC BY-SA 3.0",
+  "tg": "Diego Delso",
+  "s": "33vw",
+  "pos": "78% 50%"
+ },
+ "ben-thanh": {
+  "w": 1280,
+  "h": 923,
+  "alt": "Cửa Nam chợ Bến Thành với tháp đồng hồ",
+  "page": "https://commons.wikimedia.org/wiki/File:Ben_Thanh,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_01.JPG",
+  "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+  "L": "CC BY-SA 3.0",
+  "tg": "Diego Delso",
+  "s": "33vw",
+  "pos": "45% 50%"
+ },
+ "tan-dinh": {
+  "w": 1280,
+  "h": 1920,
+  "alt": "Tháp chuông màu hồng của Nhà thờ Tân Định",
+  "page": "https://commons.wikimedia.org/wiki/File:T%C3%A2n_%C4%90%E1%BB%8Bnh_Church_20190922.jpg",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "L": "CC BY-SA 4.0",
+  "tg": "Suicasmo",
+  "s": "33vw",
+  "pos": "50% 60%"
+ },
+ "chung-tich": {
+  "w": 960,
+  "h": 658,
+  "alt": "Trực thăng CH-47 Chinook trưng bày trong sân Bảo tàng Chứng tích Chiến tranh",
+  "page": "https://commons.wikimedia.org/wiki/File:Helic%C3%B3ptero_CH-47_Chinook,_Museo_de_los_Vestigios_de_la_Guerra_de_Vietnam,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_01.JPG",
+  "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+  "L": "CC BY-SA 3.0",
+  "tg": "Diego Delso",
+  "s": "60vw"
+ },
+ "buu-dien": {
+  "w": 1280,
+  "h": 853,
+  "alt": "Mặt trước Bưu điện Trung tâm Sài Gòn, phía trước có tượng đài và hàng cây",
+  "page": "https://commons.wikimedia.org/wiki/File:Oficina_Central_de_Correos,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_04.JPG",
+  "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+  "L": "CC BY-SA 3.0",
+  "tg": "Diego Delso",
+  "s": "100vw",
+  "pos": "50% 40%"
+ },
+ "nha-hat": {
+  "w": 1280,
+  "h": 853,
+  "alt": "Nhà hát Thành phố sáng đèn buổi tối, nhìn từ bên hông",
+  "page": "https://commons.wikimedia.org/wiki/File:Saigon_Opera_House_20190921-2.jpg",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "L": "CC BY-SA 4.0",
+  "tg": "Suicasmo",
+  "s": "50vw"
+ },
+ "my-thuat": {
+  "w": 1280,
+  "h": 960,
+  "alt": "Tòa nhà vàng của Bảo tàng Mỹ thuật nhìn từ góc phố",
+  "page": "https://commons.wikimedia.org/wiki/File:B%E1%BA%A3o_t%C3%A0ng_M%E1%BB%B9_thu%E1%BA%ADt_Tp_(Ki%E1%BA%BFn_tr%C3%BAc_t%C3%B2a_nh%C3%A0_v%C3%A0ng)_(7).jpg",
+  "lu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "L": "CC BY-SA 4.0",
+  "tg": "Phương Huy",
+  "s": "50vw"
+ },
+ "ngoc-hoang": {
+  "w": 1280,
+  "h": 960,
+  "alt": "Mặt trước màu hồng của chùa Ngọc Hoàng với mái ngói xanh và lư hương giữa sân",
+  "page": "https://commons.wikimedia.org/wiki/File:Ph%C6%B0%E1%BB%9Bc_H%E1%BA%A3i_T%E1%BB%B1.jpg",
+  "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+  "L": "CC BY-SA 3.0",
+  "tg": "Bùi Thụy Đào Nguyên",
+  "s": "33vw",
+  "pos": "50% 50%"
+ },
+ "thao-cam-vien": {
+  "w": 1280,
+  "h": 852,
+  "alt": "Hồ nước có đài phun giữa hàng cây trong Thảo Cầm Viên",
+  "page": "https://commons.wikimedia.org/wiki/File:H%E1%BB%93_n%C6%B0%E1%BB%9Bc_%E1%BB%9F_Th%E1%BA%A3o_C%E1%BA%A7m_Vi%C3%AAn.JPG",
+  "lu": "https://creativecommons.org/licenses/by-sa/3.0",
+  "L": "CC BY-SA 3.0",
+  "tg": "Hoangvantoanajc",
+  "s": "33vw",
+  "pos": "60% 50%"
+ },
+ "bach-dang": {
+  "w": 1280,
+  "h": 964,
+  "alt": "Cổng ga tàu thủy Bạch Đằng nhìn ra sông Sài Gòn",
+  "page": "https://commons.wikimedia.org/wiki/File:Saigon_water_bus_(20230705_1509).jpg",
+  "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "L": "CC0",
+  "tg": "Syced",
+  "s": "33vw",
+  "pos": "100% 50%"
+ },
+ "landmark-81": {
+  "w": 1280,
+  "h": 853,
+  "alt": "Landmark 81 và khu nhà cao tầng ven sông Sài Gòn ẩn trong mây, nhìn từ trên cao",
+  "page": "https://commons.wikimedia.org/wiki/File:DJI_0212-HDR.jpg",
+  "lu": "https://creativecommons.org/licenses/by/2.0",
+  "L": "CC BY 2.0",
+  "tg": "Lê Minh Phát",
+  "s": "100vw",
+  "pos": "50% 30%"
+ },
+ "thien-hau": {
+  "w": 1280,
+  "h": 853,
+  "alt": "Hàng lư hương và những vòng nhang treo trong chùa Bà Thiên Hậu",
+  "page": "https://commons.wikimedia.org/wiki/File:20190923_Thien_Hau_Temple_incense-2.jpg",
+  "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "L": "CC0",
+  "tg": "Balon Greyjoy",
+  "s": "60vw"
+ },
+ "binh-tay": {
+  "w": 1280,
+  "h": 848,
+  "alt": "Lối đi giữa các sạp hàng khô trong chợ Bình Tây",
+  "page": "https://commons.wikimedia.org/wiki/File:Binh_Tay_Market,_Cholon,_Ho_Chi_Minh_City,_Vietnam_(49056971593).jpg",
+  "lu": "https://creativecommons.org/licenses/by/2.0",
+  "L": "CC BY 2.0",
+  "tg": "Nick",
+  "s": "60vw"
+ },
+ "cu-chi": {
+  "w": 1280,
+  "h": 720,
+  "alt": "Miệng hầm hẹp ở địa đạo Củ Chi, đã nới rộng cho khách tham quan",
+  "page": "https://commons.wikimedia.org/wiki/File:Another_of_the_tunnel_entrances_which_have_been_widened_for_tourists_(31759111950).jpg",
+  "lu": "https://creativecommons.org/licenses/by/2.0",
+  "L": "CC BY 2.0",
+  "tg": "shankar s.",
+  "s": "60vw"
+ },
+ "can-gio": {
+  "w": 960,
+  "h": 720,
+  "alt": "Rừng ngập mặn Cần Giờ nhìn từ mặt sông",
+  "page": "https://commons.wikimedia.org/wiki/File:CangioForest.JPG",
+  "lu": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "L": "CC BY-SA 3.0",
+  "tg": "Genghiskhan at Vietnamese Wikipedia",
+  "s": "100vw",
+  "pos": "50% 45%"
+ },
+ "thu-dau-mot": {
+  "w": 1280,
+  "h": 955,
+  "alt": "Cổng chùa Bà Thiên Hậu Thủ Dầu Một đông người và treo đèn lồng ban đêm",
+  "page": "https://commons.wikimedia.org/wiki/File:Cong_Chua_Ba_Thien_hau_binh_duong-Ph%C3%BA_C%C6%B0%E1%BB%9Dng,_tp._Th%E1%BB%A7_D%E1%BA%A7u_M%E1%BB%99t,_B%C3%ACnh_D%C6%B0%C6%A1ng,_Vi%E1%BB%87t_Nam_-_panoramio.jpg",
+  "lu": "https://creativecommons.org/licenses/by/3.0",
+  "L": "CC BY 3.0",
+  "tg": "trungydang",
+  "s": "60vw"
+ },
+ "vung-tau": {
+  "w": 1280,
+  "h": 960,
+  "alt": "Mũi đất ở Vũng Tàu nhô ra biển, nhìn từ trên cao",
+  "page": "https://commons.wikimedia.org/wiki/File:Vung_Tau_Cap_Saint-Jacques.JPG",
+  "lu": "https://creativecommons.org/licenses/by/3.0",
+  "L": "CC BY 3.0",
+  "tg": "BrightRaven",
+  "s": "60vw",
+  "pos": "70% 60%"
+ },
+ "con-dao": {
+  "w": 1264,
+  "h": 837,
+  "alt": "Mũi Cá Mập ở Côn Đảo, sườn núi dốc xuống biển xanh",
+  "page": "https://commons.wikimedia.org/wiki/File:M%C5%A9i_C%C3%A1_M%E1%BA%ADp_C%C3%B4n_%C4%90%E1%BA%A3o_-_panoramio.jpg",
+  "lu": "https://creativecommons.org/licenses/by/3.0",
+  "L": "CC BY 3.0",
+  "tg": "Tuderna",
+  "s": "100vw",
+  "pos": "50% 60%"
+ }
+}

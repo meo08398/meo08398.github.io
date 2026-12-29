@@ -1,4 +1,4 @@
-const fs=require('fs'),{card,hero}=require('./art.js');
+const fs=require('fs'),anh=JSON.parse(fs.readFileSync('nguon/anh.json','utf8'));
 const U='https://meo08398.github.io/';
 const M='https://www.google.com/maps/dir/?api=1&destination=';
 // Điểm đến cho nút Chỉ đường, khi tên và địa chỉ trên trang chưa đủ rõ cho bản đồ
@@ -32,23 +32,28 @@ const areas=[
 ['bien-dao','Biển và đảo','Từ tháng 7/2025, Vũng Tàu và Côn Đảo thuộc TP Hồ Chí Minh. Thành phố giờ có cả bãi tắm lẫn vườn quốc gia trên biển.',[
 ['vung-tau','Vũng Tàu','Leo Núi Nhỏ lên tượng Chúa Kitô Vua cao 32 m, ghé hải đăng, rồi tắm ở Bãi Sau. Chiều về Bãi Trước ngắm mặt trời lặn. Bạch Dinh trên đường Trần Phú là nơi nghỉ mát của Toàn quyền Pháp ngày xưa.','Phường Vũng Tàu và phường Tam Thắng','Bãi biển mở cả ngày','Bãi biển miễn phí','https://vietnam.travel/vi/things-to-do/sensing-vung-tau-hearts-minds-and-souls','Cục Du lịch Quốc gia'],
 ['con-dao','Côn Đảo','Hơn một thế kỷ là nhà tù, nay là đảo của rừng, san hô và rùa biển. Thăm các trại giam cũ và nghĩa trang Hàng Dương, tắm ở bãi Đầm Trầu. Mùa rùa đẻ trứng từ tháng 4 đến tháng 9. Biển êm nhất từ tháng 3 đến tháng 9.','Đặc khu Côn Đảo','Nên ở lại ít nhất 2 đêm','Bãi biển miễn phí','https://vnexpress.net/kinh-nghiem-du-lich-con-dao-4019147.html','VnExpress']]]];
+// Mỗi hàng: kiểu trình bày rồi tới các địa điểm. lon = ảnh tràn màn hình, ngang = ảnh một bên chữ một bên, doi = hai cột, ba = ba cột ảnh đứng
+const hang={'trung-tam':[['lon','dinh-doc-lap'],['ba','duc-ba','ben-thanh','tan-dinh'],['ngang','chung-tich'],['lon','buu-dien'],['doi','nha-hat','my-thuat'],['ba','ngoc-hoang','thao-cam-vien','bach-dang'],['lon','landmark-81']],
+'cho-lon':[['ngang','thien-hau'],['ngang dao','binh-tay']],'vung-ven':[['lon','can-gio'],['ngang','cu-chi'],['ngang dao','thu-dau-mot']],'bien-dao':[['lon','con-dao'],['ngang','vung-tau']]};
+const pic=(id,eager)=>{const a=anh[id];return `<img src="anh/${id}.webp" srcset="anh/${id}-nho.webp 640w, anh/${id}.webp ${a.w}w" sizes="(max-width:640px) 100vw, ${a.s||'60vw'}" width="${a.w}" height="${a.h}" alt="${a.alt}" ${eager?'fetchpriority="high"':'loading="lazy" decoding="async"'}${a.pos?` style="object-position:${a.pos}"`:''}>`};
+const cr=id=>{const a=anh[id];return `<a href="${a.page}" rel="noopener">${a.tg}</a>, ${a.lu?`<a href="${a.lu}" rel="noopener license">${a.L}</a>`:a.L}`};
 const all=areas.flatMap(a=>a[3]),n=all.length;
-const place=([id,t,d,ad,h,v,src,sn])=>`<article id="${id}">${card(id,t)}<h3>${t}</h3><p class="sum">${sum[id]}</p><div class="more" id="${id}-ct"><p>${d}</p><dl><dt>Ở đâu</dt><dd>${ad}</dd><dt>Giờ</dt><dd>${h}</dd><dt>Vé</dt><dd>${v}</dd></dl><p class="go"><a class="dir" href="${M+encodeURIComponent((to[id]||t+', '+ad)+', TP Hồ Chí Minh')}" rel="noopener">Chỉ đường<span class="vh"> tới ${t}</span></a> <a class="src" href="${src}" rel="noopener">Nguồn: ${sn}</a></p></div></article>`;
+const place=([id,t,d,ad,h,v,src,sn])=>`<article id="${id}">${pic(id)}<h3>${t}</h3><p class="sum">${sum[id]}</p><div class="more" id="${id}-ct"><p>${d}</p><dl><dt>Ở đâu</dt><dd>${ad}</dd><dt>Giờ</dt><dd>${h}</dd><dt>Vé</dt><dd>${v}</dd></dl><p class="go"><a class="dir" href="${M+encodeURIComponent((to[id]||t+', '+ad)+', TP Hồ Chí Minh')}" rel="noopener">Chỉ đường<span class="vh"> tới ${t}</span></a> <a class="src" href="${src}" rel="noopener">Nguồn: ${sn}</a></p><p class="cr">Ảnh: ${cr(id)}</p></div></article>`;
 const trips=[
 ['Một ngày ở trung tâm','Đi bộ và một chuyến buýt sông.',[['8:00','Dinh Độc Lập','dinh-doc-lap'],['10:00','Bảo tàng Chứng tích Chiến tranh','chung-tich'],['12:00','Ăn trưa ở chợ Bến Thành','ben-thanh'],['14:00','Bưu điện và Nhà thờ Đức Bà','buu-dien'],['15:30','Nhà hát Thành phố, phố Nguyễn Huệ','nha-hat'],['17:00','Buýt sông lúc hoàng hôn','bach-dang']]],
 ['Một ngày Củ Chi và Chợ Lớn','Cần xe riêng hoặc tour buổi sáng.',[['7:00','Rời trung tâm'],['9:00','Địa đạo Củ Chi','cu-chi'],['11:30','Ăn trưa, quay về thành phố'],['14:30','Chùa Bà Thiên Hậu','thien-hau'],['16:00','Chợ Bình Tây','binh-tay'],['18:00','Ăn tối ở Chợ Lớn']]],
 ['Hai ngày ra biển','Đi đường rừng, về đường bộ.',[['Sáng ngày 1','Qua phà Bình Khánh, thăm Đảo Khỉ','can-gio'],['Trưa','Hải sản Cần Giờ'],['Chiều','Phà biển sang Vũng Tàu, ngắm hoàng hôn Bãi Trước'],['Sáng ngày 2','Tượng Chúa Kitô Vua, hải đăng','vung-tau'],['Trưa','Tắm Bãi Sau'],['Chiều','Xe khách về trung tâm']]]];
 const html=`<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><title>Đi chơi Sài Gòn cùng Mèo Siêu Quậy</title>
-<meta name="claude:search" content="Trang giới thiệu ${n} địa điểm du lịch tại TP Hồ Chí Minh, có logo Mèo Siêu Quậy, tranh minh hoạ, địa chỉ, giờ mở cửa, giá vé, lịch trình gợi ý và cách đi lại. Cẩm nang du lịch Sài Gòn bằng tiếng Việt.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f29aa8">
+<meta name="claude:search" content="Trang giới thiệu ${n} địa điểm du lịch tại TP Hồ Chí Minh, có logo Mèo Siêu Quậy, ảnh thật, địa chỉ, giờ mở cửa, giá vé, lịch trình gợi ý và cách đi lại. Cẩm nang du lịch Sài Gòn bằng tiếng Việt.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2a1712">
 <meta name="description" content="${n} địa điểm du lịch ở TP Hồ Chí Minh: địa chỉ mới, giờ mở cửa, giá vé, lịch trình gợi ý và cách đi lại.">
 <meta property="og:title" content="Đi chơi Sài Gòn cùng Mèo Siêu Quậy"><meta property="og:description" content="${n} địa điểm du lịch ở TP Hồ Chí Minh, kèm giờ mở cửa, giá vé và lịch trình."><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
-<link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="${U}chia-se.png"><meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon.png" type="image/png"><link rel="stylesheet" href="style.css"></head><body>
+<link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="${U}chia-se.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon.png" type="image/png"><link rel="stylesheet" href="style.css"></head><body>
 <a class="skip" href="#trung-tam">Tới danh sách địa điểm</a>
-<header><div class="in"><div><h1>Đi chơi Sài Gòn <span>cùng Mèo Siêu Quậy</span></h1><p>${n} địa điểm ở TP Hồ Chí Minh, từ chợ Bến Thành ra tới Côn Đảo, kèm địa chỉ, giờ mở cửa và giá vé.</p></div><img class="logo" src="anh/meo-sieu-quay.webp" width="720" height="707" alt="Logo Mèo Siêu Quậy: chú mèo nháy mắt, giơ chân vẫy chào"></div>${hero()}</header>
+<header>${pic('bia',1)}<div class="in"><img class="logo" src="anh/meo-sieu-quay.webp" width="720" height="707" alt="Logo Mèo Siêu Quậy: chú mèo nháy mắt, giơ chân vẫy chào"><h1>Đi chơi Sài Gòn <span>cùng Mèo Siêu Quậy</span></h1><div class="bai"><p>${n} địa điểm ở TP Hồ Chí Minh, kèm địa chỉ, giờ mở cửa và giá vé.</p><ul><li><a href="#buu-dien">Gửi bưu thiếp ở bưu điện hơn 130 tuổi</a></li><li><a href="#cu-chi">Chui thử địa đạo Củ Chi</a></li><li><a href="#con-dao">Ra Côn Đảo mùa rùa đẻ trứng</a></li></ul></div></div></header>
 <nav aria-label="Các phần của trang"><div class="in">${areas.map(a=>tab(a[0],short[a[0]]||a[1])).join('')}${tab('lich-trinh','Lịch trình')}${tab('di-lai','Đi lại')}</div></nav>
-<main>${areas.map(([id,t,d,ps])=>`<section id="${id}" class="${id}"><div class="in"><h2>${t}</h2><p class="lead">${d}</p><div class="grid">${ps.map(place).join('')}</div></div></section>`).join('')}
+<main>${areas.map(([id,t,d,ps])=>`<section id="${id}" class="${id}"><div class="in"><div class="mo"><h2>${t}</h2><p class="lead">${d}</p></div></div>${hang[id].map(([k,...x])=>`<div class="hang ${k}">${x.map(i=>place(ps.find(p=>p[0]===i))).join('')}</div>`).join('')}</section>`).join('')}
 <section id="lich-trinh" class="trips"><div class="in"><h2>Lịch trình gợi ý</h2><p class="lead">Giờ giấc chỉ để tham khảo. Bảo tàng Lịch sử nghỉ thứ Hai.</p><div class="grid">${trips.map(([t,d,s])=>`<div><h3>${t}</h3><p>${d}</p><ol>${s.map(([h,x,g])=>`<li><b>${h}</b>${g?`<a href="#${g}">${x}</a>`:`<span>${x}</span>`}</li>`).join('')}</ol></div>`).join('')}</div></div></section>
 <section id="di-lai" class="move"><div class="in"><h2>Đi lại và thời tiết</h2><div class="grid">
 <div><h3>Metro số 1</h3><p>14 ga từ Bến Thành đến Bến xe Suối Tiên. Vé lượt 6.000–20.000đ, vé ngày 40.000đ, vé ba ngày 90.000đ. Tàu chạy từ 5:00 đến 22:00, cuối tuần đến 23:00.</p><a href="https://mia.vn/cam-nang-du-lich/tuyen-metro-so-1-ben-thanh-suoi-tien-17298" rel="noopener">Nguồn: MIA.vn</a></div>
@@ -56,8 +61,8 @@ const html=`<!DOCTYPE html>
 <div><h3>Ra Côn Đảo</h3><p>Bay từ Tân Sơn Nhất chưa đến một giờ, hoặc đi tàu cao tốc từ Vũng Tàu khoảng ba giờ. Tàu có thể hoãn khi biển động, nên chừa một ngày dự phòng.</p><a href="https://www.vietnamairlines.com/go/vi/plan-book/travel/travel-guide/du-lich-con-dao" rel="noopener">Nguồn: Vietnam Airlines</a></div>
 <div><h3>Nên đi tháng mấy</h3><p>Tháng 12 đến tháng 4 là mùa khô, dễ đi nhất. Tháng 5 đến tháng 11 hay mưa rào buổi chiều, nên xếp điểm ngoài trời vào buổi sáng. Dịp Tết, nhiều quán và điểm tham quan đổi giờ.</p></div>
 </div></div></section></main>
-<footer><div class="in"><img src="anh/meo-sieu-quay.webp" width="720" height="707" alt="" loading="lazy"><div><h2>Mèo Siêu Quậy</h2><p>Thông tin được đối chiếu tháng 12/2026. Giá vé và giờ mở cửa có thể thay đổi, hãy xem lại nguồn ở từng địa điểm trước khi đi. Địa chỉ dùng tên phường, xã sau tháng 7/2025.</p><p><a href="#top">Lên đầu trang</a></p></div></div></footer>
+<footer><div class="in"><img src="anh/meo-sieu-quay.webp" width="720" height="707" alt="" loading="lazy"><div><h2>Mèo Siêu Quậy</h2><p>Thông tin được đối chiếu tháng 12/2026. Giá vé và giờ mở cửa có thể thay đổi, hãy xem lại nguồn ở từng địa điểm trước khi đi. Địa chỉ dùng tên phường, xã sau tháng 7/2025.</p><p>Ảnh bìa: ${cr('bia')}. Các ảnh trên trang được cắt và nén lại từ bản gốc, dùng theo giấy phép ghi dưới từng ảnh.</p><p><a href="#top">Lên đầu trang</a></p></div></div></footer>
 <script src="dien-thoai.js"></script>
 </body></html>`;
-fs.writeFileSync(__dirname+'/../index.html',html.replace('<body>','<body id="top">'));
-fs.writeFileSync(__dirname+'/../.nojekyll','');
+fs.writeFileSync('index.html',html.replace('<body>','<body id="top">'));
+fs.writeFileSync('.nojekyll','');

@@ -40,5 +40,7 @@ const mark=()=>{
   if(id==='di-lai'&&mq.matches)id='lich-trinh';
   for(const l of links)l.hash==='#'+id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current');
 };
-addEventListener('scroll',mark,{passive:true});mark();
+addEventListener('scroll',mark,{passive:true});
+// Mở hoặc đóng một địa điểm làm trang dài ra, nên tính lại
+new ResizeObserver(mark).observe(document.body);mark();
 }
