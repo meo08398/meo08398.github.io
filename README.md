@@ -7,7 +7,7 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 - `dien-thoai.js`: danh sách thu gọn trên điện thoại
 - `anh/`: logo Mèo Siêu Quậy và ảnh địa điểm (bản `-nho` cho điện thoại)
 - `chia-se.jpg`: ảnh hiện ra khi gửi link
-- `fonts/`: phông chữ Phudu và Be Vietnam Pro (giấy phép SIL OFL)
+- `fonts/`: phông chữ Fraunces và Be Vietnam Pro (giấy phép SIL OFL)
 - `nguon/build.js`: nội dung và mã tạo trang. Sửa xong chạy `node nguon/build.js`
 - `nguon/anh.json`: mô tả, tác giả, giấy phép và nguồn của từng ảnh
 
