@@ -1,4 +1,6 @@
 const fs=require('fs'),anh=JSON.parse(fs.readFileSync('nguon/anh.json','utf8'));
+// Mã phiên bản, để trình duyệt tải lại khi tệp đổi
+const v=f=>f+'?v='+require('crypto').createHash('md5').update(fs.readFileSync(''+f)).digest('hex').slice(0,8);
 const U='https://meo08398.github.io/';
 const M='https://www.google.com/maps/dir/?api=1&destination=';
 // Điểm đến cho nút Chỉ đường, khi tên và địa chỉ trên trang chưa đủ rõ cho bản đồ
@@ -35,7 +37,7 @@ const areas=[
 // Mỗi hàng: kiểu trình bày rồi tới các địa điểm. lon = ảnh tràn màn hình, ngang = ảnh một bên chữ một bên, doi = hai cột, ba = ba cột ảnh đứng
 const hang={'trung-tam':[['lon','dinh-doc-lap'],['ba','duc-ba','ben-thanh','tan-dinh'],['ngang','chung-tich'],['lon','buu-dien'],['doi','nha-hat','my-thuat'],['ba','ngoc-hoang','thao-cam-vien','bach-dang'],['lon','landmark-81']],
 'cho-lon':[['ngang','thien-hau'],['ngang dao','binh-tay']],'vung-ven':[['lon','can-gio'],['ngang','cu-chi'],['ngang dao','thu-dau-mot']],'bien-dao':[['lon','con-dao'],['ngang','vung-tau']]};
-const pic=(id,eager)=>{const a=anh[id];return `<img src="anh/${id}.webp" srcset="anh/${id}-nho.webp 640w, anh/${id}.webp ${a.w}w" sizes="(max-width:640px) 100vw, ${a.s||'60vw'}" width="${a.w}" height="${a.h}" alt="${a.alt}" ${eager?'fetchpriority="high"':'loading="lazy" decoding="async"'}${a.pos?` style="object-position:${a.pos}"`:''}>`};
+const pic=(id,eager)=>{const a=anh[id];return `<img src="${v(`anh/${id}.webp`)}" srcset="${v(`anh/${id}-nho.webp`)} 640w, ${v(`anh/${id}.webp`)} ${a.w}w" sizes="(max-width:640px) 100vw, ${a.s||'60vw'}" width="${a.w}" height="${a.h}" alt="${a.alt}" ${eager?'fetchpriority="high"':'loading="lazy" decoding="async"'}${a.pos?` style="object-position:${a.pos}"`:''}>`};
 const cr=id=>{const a=anh[id];return `<a href="${a.page}" rel="noopener">${a.tg}</a>, ${a.lu?`<a href="${a.lu}" rel="noopener license">${a.L}</a>`:a.L}`};
 const all=areas.flatMap(a=>a[3]),n=all.length;
 const place=([id,t,d,ad,h,v,src,sn])=>`<article id="${id}">${pic(id)}<h3>${t}</h3><p class="sum">${sum[id]}</p><div class="more" id="${id}-ct"><p>${d}</p><dl><dt>Ở đâu</dt><dd>${ad}</dd><dt>Giờ</dt><dd>${h}</dd><dt>Vé</dt><dd>${v}</dd></dl><p class="go"><a class="dir" href="${M+encodeURIComponent((to[id]||t+', '+ad)+', TP Hồ Chí Minh')}" rel="noopener">Chỉ đường<span class="vh"> tới ${t}</span></a> <a class="src" href="${src}" rel="noopener">Nguồn: ${sn}</a></p><p class="cr">Ảnh: ${cr(id)}</p></div></article>`;
@@ -49,7 +51,7 @@ const html=`<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2a1712">
 <meta name="description" content="${n} địa điểm du lịch ở TP Hồ Chí Minh: địa chỉ mới, giờ mở cửa, giá vé, lịch trình gợi ý và cách đi lại.">
 <meta property="og:title" content="Đi chơi Sài Gòn cùng Mèo Siêu Quậy"><meta property="og:description" content="${n} địa điểm du lịch ở TP Hồ Chí Minh, kèm giờ mở cửa, giá vé và lịch trình."><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
-<link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="${U}chia-se.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon.png" type="image/png"><link rel="stylesheet" href="style.css"></head><body>
+<link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="${U}chia-se.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon.png" type="image/png"><link rel="stylesheet" href="${v('style.css')}"></head><body>
 <a class="skip" href="#trung-tam">Tới danh sách địa điểm</a>
 <header>${pic('bia',1)}<div class="in"><img class="logo" src="anh/meo-sieu-quay.webp" width="720" height="707" alt="Logo Mèo Siêu Quậy: chú mèo nháy mắt, giơ chân vẫy chào"><h1>Đi chơi Sài Gòn <span>cùng Mèo Siêu Quậy</span></h1><div class="bai"><p>${n} địa điểm ở TP Hồ Chí Minh, kèm địa chỉ, giờ mở cửa và giá vé.</p><ul><li><a href="#buu-dien">Gửi bưu thiếp ở bưu điện hơn 130 tuổi</a></li><li><a href="#cu-chi">Chui thử địa đạo Củ Chi</a></li><li><a href="#con-dao">Ra Côn Đảo mùa rùa đẻ trứng</a></li></ul></div></div></header>
 <nav aria-label="Các phần của trang"><div class="in">${areas.map(a=>tab(a[0],short[a[0]]||a[1])).join('')}${tab('lich-trinh','Lịch trình')}${tab('di-lai','Đi lại')}</div></nav>
@@ -62,7 +64,7 @@ const html=`<!DOCTYPE html>
 <div><h3>Nên đi tháng mấy</h3><p>Tháng 12 đến tháng 4 là mùa khô, dễ đi nhất. Tháng 5 đến tháng 11 hay mưa rào buổi chiều, nên xếp điểm ngoài trời vào buổi sáng. Dịp Tết, nhiều quán và điểm tham quan đổi giờ.</p></div>
 </div></div></section></main>
 <footer><div class="in"><img src="anh/meo-sieu-quay.webp" width="720" height="707" alt="" loading="lazy"><div><h2>Mèo Siêu Quậy</h2><p>Thông tin được đối chiếu tháng 12/2026. Giá vé và giờ mở cửa có thể thay đổi, hãy xem lại nguồn ở từng địa điểm trước khi đi. Địa chỉ dùng tên phường, xã sau tháng 7/2025.</p><p>Ảnh bìa: ${cr('bia')}. Các ảnh trên trang được cắt và nén lại từ bản gốc, dùng theo giấy phép ghi dưới từng ảnh.</p><p><a href="#top">Lên đầu trang</a></p></div></div></footer>
-<script src="dien-thoai.js"></script>
+<script src="${v('dien-thoai.js')}"></script>
 </body></html>`;
 fs.writeFileSync('index.html',html.replace('<body>','<body id="top">'));
 fs.writeFileSync('.nojekyll','');
