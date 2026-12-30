@@ -74,4 +74,4 @@
 .sk.vua,.lh{grid-template-columns:72px 1fr;gap:14px}.o b{font-size:29px}.o small{font-size:12.5px}.nd h3{font-size:18px}.lk a{padding-block:11px}
 }
 /* Chỉ có một sự kiện nổi bật: ảnh bên trái, chữ bên phải */
-@media(min-width:641px){.to-luoi[data-n="1"] .to{display:grid;grid-template-columns:1fr 1fr}.to-luoi[data-n="1"] .to .hinh{position:relative;height:auto;min-height:300px}.to-luoi[data-n="1"] .hinh img{position:absolute;inset:0}}
+@media(min-width:641px){.to-luoi[data-n="1"] .to{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.to-luoi[data-n="1"] .to .hinh{position:relative;height:auto;min-height:300px}.to-luoi[data-n="1"] .hinh img{position:absolute;inset:0}}

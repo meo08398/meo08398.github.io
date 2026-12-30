@@ -66,6 +66,9 @@ Chủ trang yêu cầu (30/12/2026): trang phải khác biệt và thuận tiệ
 - Nút “Gần đó có gì?” (`data-quanh="tên đúng như trên trang"`) ở địa điểm, quán, chỗ chơi, sự kiện gần trung tâm: mở bảng gợi ý quanh nơi đó trong 1,5 km. Sự kiện chưa tới ngày thì gợi ý cho 90 phút trước giờ bắt đầu
 - Tuyến đi bộ `#tuyen`: `nguon/tuyen-ngan.json`. `m` là mét từng chặng đo bằng OSRM như `nguon/di-bo.json`, không ước chừng. Khung “Nên bắt đầu” tự tính từ giờ mở cửa của từng điểm, đổi giờ của địa điểm là tuyến tự đổi theo
 - Mọi link Chỉ đường mở thẳng đường đi từ chỗ người xem (`maps/dir`), không mở ô tìm kiếm
+- Vào trang chủ từ một mục trong Menu (`#an-uong`, `#loc-tre`): `trang.js` giữ đúng mục trên màn hình tối đa 3 giây trong lúc các khung phía trên còn đổi chiều cao. Nút chọn tuyến (`.tn-nut`) không thuộc bộ lọc địa điểm
+- Trên máy tính, ảnh đầu trang cao 38,5vw để ba gợi ý hiện ngay màn hình đầu. Đừng tăng lại
+- Trước 6:00 và từ 17:00, dòng thời tiết không ghi “trời nắng” mà ghi “khô ráo”
 
 ## Ăn uống và buổi tối ở trang du lịch
 
