@@ -153,5 +153,5 @@ nav .mn-mo:has(+.nn){margin-right:0}nav .nn{margin-right:auto}
 .mung-dong{position:absolute;right:16px;top:50%;translate:0 -50%;width:46px;height:46px;border:0;border-radius:50%;background:#0000;color:#fff;display:grid;place-items:center}.mung-dong:hover{background:#ffffff26}
 .mung-phao{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
 .sinh{color:#c3d0d5}
-@media(max-width:640px){.mung{flex-wrap:wrap;gap:4px 14px;padding:12px 56px 14px 18px}.mung-meo,.mung-meo img{width:62px}.mung-chu{flex:1 1 0}.mung b{font-size:21px}.mung .nut{min-height:44px;padding-block:6px;margin:8px 0 0 76px}.mung-dong{right:6px;top:8px;translate:none}}
+@media(max-width:640px){.mung{flex-wrap:wrap;gap:4px 14px;padding:12px 56px 14px 18px}.mung-meo,.mung-meo img{width:62px}.mung-chu{flex:1 1 calc(100% - 90px)}.mung b{font-size:21px}.mung .nut{min-height:44px;padding-block:6px;margin:8px 0 0 76px}.mung-dong{right:6px;top:8px;translate:none}}
 @media(prefers-reduced-motion:reduce){.mung-meo img{animation:none}}
