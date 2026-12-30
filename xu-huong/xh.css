@@ -28,6 +28,7 @@
 .bai .yt{font-size:15.5px;margin-top:12px}.bai .mau{white-space:pre-line;background:var(--xam);border-radius:10px;padding:14px 16px;margin-top:10px}.gy .ht{font-weight:700;font-size:15px;overflow-wrap:anywhere}
 .bai small{color:var(--mo);font-size:14px;margin-left:12px}
 .chep{margin:12px 0 6px;min-height:44px;padding:8px 20px;border:1.5px solid var(--ink);border-radius:99px;background:#fff;font-weight:700;font-size:15px}.chep:hover{background:var(--ink);color:#fff}
+.sang-bq{margin:12px 0 0}.sang-bq a{display:inline-block;padding-block:10px;font-weight:700;color:var(--do)}
 /* Nghệ sĩ: thanh dài ngắn theo lượt nghe */
 .ns{counter-reset:h;margin-top:30px}.ns>li{display:grid;grid-template-columns:58px minmax(0,5fr) minmax(0,6fr);gap:0 28px;align-items:start;padding:20px 0;border-top:1px solid #d3dcdf}
 .ns h3{font:700 27px/1.15 Fraunces,Georgia,serif}.ns .so{font-size:15px;color:var(--mo);margin-top:8px}.ns .so b{color:var(--ink)}

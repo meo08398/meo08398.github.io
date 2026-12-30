@@ -47,6 +47,15 @@ Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, trien-lam,
 - `viec`: `nhieu` (số chỗ cần tuyển), `kho` (số chỗ trên mỗi người tìm việc), `luong` (thu nhập tháng)
 - Không ghi năm trong tên trang. Không đăng tin đồn đời tư, tai nạn, vụ án
 
+## Trang bí quyết xây kênh (`bi-quyet/`)
+
+Địa chỉ: https://meo08398.github.io/bi-quyet/, mở từ trang xu hướng. Thêm `#tiktok`, `#facebook`, `#instagram`, `#youtube`, `#threads` để mở thẳng một nền tảng.
+
+- `bi-quyet.json`: toàn bộ nội dung. Sửa xong chạy `node bi-quyet/nguon/build.js` để kiểm tra và tạo lại `index.html`, ghi ngày vào `sitemap.xml`
+- Mỗi mẹo là `[tên, nội dung, [mã nguồn]]`, mã nguồn khai báo trong `nguon` kèm ngày của nguồn. Chỉ nhận hướng dẫn chính thức của nền tảng hoặc khảo sát nêu rõ cỡ mẫu, và phải mở được trang nguồn để đối chiếu số
+- `soat` là ngày soát lại toàn bộ nguồn, chỉ đổi khi đã soát thật
+- Sửa `style.css`, `hoi-meo/` hoặc `nguon/do-luong.js` thì chạy lại cả tệp build này
+
 ## Trang báo cáo (`bao-cao/`)
 
 Địa chỉ: https://meo08398.github.io/bao-cao/, mở từ nút "Xem báo cáo lượt xem" ở chân hai trang.
