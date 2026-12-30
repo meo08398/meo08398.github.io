@@ -5,7 +5,7 @@ const thanh=s=>s.normalize('NFC').toLowerCase().replace(/o([àáảãạ])/g,(_,
 const gon=s=>' '+thanh(s).replace(/(\d)[-.](?=\d)/g,'$1/').replace(/[^\p{L}\p{N}/]+/gu,' ').trim()+' ';
 const bo=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 // Từ nối, bỏ qua khi tìm theo tên sự kiện
-const NOI=new Set('có gì không ko k hông nào ở tại đâu là và các những cho với đi chơi xem mình tôi em anh chị bạn mèo ơi ạ nhé nha vậy thì được muốn hỏi về của khi bao giờ mấy sự kiện lễ hội diễn ra tổ chức sài gòn tphcm tp hcm hồ chí minh thành phố ngày tháng hôm nay mai tối chiều sáng đêm cuối tuần này sau tới sắp vui hay hot đang trong một nơi chỗ khu biết thông tin giá vé miễn phí năm mới nhất gần đây giao thừa bắn quận tổ chức công bố lịch danh sách nên thứ bảy sáu hai ba tư chủ nhật mốt kia rồi nữa thế mở cửa xin cần thích đẹp nhiều ít sắp hiện tại bây giờ trưa show trung tâm'.split(' '));
+const NOI=new Set('có gì không ko k hông nào ở tại đâu là và các những cho với đi chơi xem mình tôi em anh chị bạn mèo ơi ạ nhé nha vậy thì được muốn hỏi về của khi bao giờ mấy sự kiện lễ hội diễn ra tổ chức sài gòn tphcm tp hcm hồ chí minh thành phố ngày tháng hôm nay mai tối chiều sáng đêm cuối tuần này sau tới sắp vui hay hot đang trong một nơi chỗ khu biết thông tin giá vé miễn phí năm mới nhất gần đây giao thừa bắn quận tổ chức công bố lịch danh sách nên thứ bảy sáu hai ba tư chủ nhật mốt kia rồi nữa thế mở cửa xin cần thích đẹp nhiều ít sắp hiện tại bây giờ trưa show trung tâm nghệ sĩ hát bài'.split(' '));
 const NOI0=new Set([...NOI].map(bo));
 const SK=['sự kiện','lễ hội','có gì vui','có gì hay','có gì chơi','gì hot','diễn ra','concert','ca nhạc','âm nhạc','hòa nhạc','nhạc hội','liveshow','biểu diễn','triển lãm','pháo hoa','countdown','đếm ngược','hội chợ','hội sách','festival','workshop','nhãn hàng','chạy bộ','marathon','giải chạy','sân khấu','vở kịch','xem kịch','kịch nói','tổ chức gì','honda','coca','pepsi','heineken','tiger'];
 const LOAI=[['am-nhac',['concert','ca nhạc','âm nhạc','hòa nhạc','nhạc hội','liveshow','nhạc'],'âm nhạc'],['trien-lam',['triển lãm','hội sách','trưng bày'],'triển lãm, sách'],['san-khau',['sân khấu','vở kịch','xem kịch','kịch nói','!kịch','xiếc','múa rối'],'sân khấu, phim'],['the-thao',['thể thao','chạy bộ','marathon','giải chạy','bóng đá'],'thể thao'],['am-thuc',['ẩm thực','món ngon','lễ hội ăn uống'],'ẩm thực'],['mua-sam',['mua sắm','hội chợ','khuyến mãi','giảm giá'],'mua sắm'],['gia-dinh',['trẻ em','trẻ nhỏ','em bé','cho bé','các bé','bé đi','bé nhà','con nít','thiếu nhi','gia đình','trẻ con','với bé','với con','cho con','bọn trẻ'],'gia đình']];
@@ -75,7 +75,9 @@ const traMot=(cau,luc,bodau)=>{
   const ho=sk.map(e=>({e,t:tu(e.ten+' '+(e.nhan_hang||'')),n:tu(e.dia_diem)}));
   const bo_=bodau?NOI0:NOI,chu=[...new Set(q.trim().split(' '))].filter(x=>x&&!bo_.has(x)&&!(bodau?CHUNG0:CHUNG).has(x)&&!/^\d{1,2}(\/\d+)*$/.test(x));
   const nang=x=>Math.log(1+ho.length/(1+ho.filter(h=>h.t.has(x)||h.n.has(x)).length)),tong=chu.reduce((s,x)=>s+nang(x),0);
-  const tim=nguong=>!tong?[]:ho.map(h=>({e:h.e,d:chu.reduce((s,x)=>s+(h.t.has(x)?nang(x):h.n.has(x)?nang(x)*.97:0),0)/tong})).filter(x=>x.d>=nguong).sort((a,b)=>b.d-a.d).filter((x,_,xs)=>xs[0].d<.95||x.d>=.95);
+  // Hai chữ đi liền nhau (Quốc Thiên, Nguyễn Huệ) khớp thì bỏ các kết quả chỉ trùng từng chữ rời
+  const doi=chu.slice(1).map((x,i)=>' '+chu[i]+' '+x+' ').filter(x=>q.includes(x)),cap=e=>{const x=gon(e.ten+' '+(e.nhan_hang||'')+' '+e.dia_diem),y=bodau?bo(x):x;return doi.some(k=>y.includes(k))};
+  const tim=nguong=>!tong?[]:ho.map(h=>({e:h.e,d:chu.reduce((s,x)=>s+(h.t.has(x)?nang(x):h.n.has(x)?nang(x)*.97:0),0)/tong})).filter(x=>x.d>=nguong).sort((a,b)=>b.d-a.d).filter((x,_,xs)=>xs[0].d<.95||x.d>=.95).filter((x,_,xs)=>!xs.some(z=>cap(z.e))||cap(x.e));
 
   const danhSach=(xs,dau,het)=>{
     if(!xs.length)return kq('su-kien',het,[],GOI,XEM);
@@ -89,7 +91,7 @@ const traMot=(cau,luc,bodau)=>{
   const xh=(D.xu_huong?D.xu_huong.chu_de:[]).filter(x=>!x.den||so(x.den)>=nay),nghe=D.xu_huong?D.xu_huong.nghe_si.bang:[];
   const theXh=x=>({loai:'xh',ten:x.ten,dong:[x.vi_sao],nguon:(x.nguon||[])[0]}),XH=['Xem trang Top xu hướng','xu-huong/'],tuQ=new Set(q.trim().split(' '));
   if(D.xu_huong){
-    if(!hoiSk&&co('nghệ sĩ','ca sĩ','nghe nhiều','bài hát hot'))return kq('xu-huong','Nghệ sĩ Việt được nghe nhiều nhất tuần qua trên Spotify Việt Nam: '+nghe.slice(0,5).map(x=>x.ten).join(', ')+'.',nghe.slice(0,2).map(theXh),['Từ khóa đang hot','Cuối tuần có ca nhạc gì?'],XH);
+    if(!hoiSk&&!chu.length&&co('nghệ sĩ','ca sĩ','nghe nhiều','bài hát hot'))return kq('xu-huong','Nghệ sĩ Việt được nghe nhiều nhất tuần qua trên Spotify Việt Nam: '+nghe.slice(0,5).map(x=>x.ten).join(', ')+'.',nghe.slice(0,2).map(theXh),['Từ khóa đang hot','Cuối tuần có ca nhạc gì?'],XH);
     if(co('xu hướng','hot trend','trending','trend','viral','từ khóa hot','đang hot','từ khóa đang hot','việc làm','tuyển dụng'))return kq('xu-huong',co('việc làm','tuyển dụng')?'Mục việc làm đang cần người nằm ở trang Top xu hướng nhé.':'Mọi người đang quan tâm:',co('việc làm','tuyển dụng')?[]:xh.slice(0,4).map(theXh),['Nghệ sĩ nào đang hot?','Hôm nay có gì vui?'],co('việc làm','tuyển dụng')?['Xem mục việc làm','xu-huong/#viec-lam']:XH);
     const x=xh.find(x=>[x.ten,...x.tu_khoa].some(c=>{const t=[...tu(c)];return t.length>1&&t.every(k=>tuQ.has(k))}));
     if(x&&!hoiSk)return kq('xu-huong','Chuyện này đang được quan tâm:',[theXh(x)],['Từ khóa đang hot','Hôm nay có gì vui?'],XH);
