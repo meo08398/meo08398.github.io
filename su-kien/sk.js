@@ -16,7 +16,7 @@ const HIEN=8; // số sự kiện hiện sẵn ở mỗi khu, còn lại nằm s
 let nay=homNay(),ds=[],loc='',tim='';
 // So chữ không phân biệt dấu, hoa thường: gõ "soobin" hay "toc tien" đều ra
 const tron=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
-const gioXem=e=>e.gio||(e.le?'':'chưa công bố giờ');
+const gioXem=e=>e.gio||(e.le?'':'ban tổ chức chưa công bố giờ');
 // Dòng nghệ sĩ và chương trình, dùng chung cho danh sách và lịch
 const phanDien=(e,cho)=>{const ns=e.nghe_si||[],p=el('p','ns');
   if(ns.length)p.append(el('b','','Nghệ sĩ: '),ns.slice(0,6).join(', ')+(ns.length>6?' và '+(ns.length-6)+' người nữa':''));
@@ -136,7 +136,7 @@ const baiDang=(n,p,{chinh,dai})=>{
   const the=(xs.slice(0,8).find(e=>e.nghe_si)?.nghe_si||[]).map(x=>tron(x.replace(/^(NSND|NSƯT|MC|DJ|Nhạc trưởng) /,'')).replace(/ /g,'')).slice(0,{fb:1,zl:1,tt:2,ig:2}[p]||0);
   const tags=[...new Set(['sukiensaigon',...the,'saigon',...(locLich.mp?['mienphi']:[]),...(cuoi?['cuoituan']:[]),...loai,'tphcm'])].slice(0,{th:1,fb:3,zl:3,tt:5,ig:5}[p]).map(x=>'#'+x).join(' ');
   const dau='Sài Gòn '+thuDay(n)+' '+dm(n)+' có gì chơi'+(locLich.mp?' miễn phí':'')+(locLich.tt?' ở trung tâm':'')+'?',link=U+'?b='+p+'-lich#'+t.d+'-'+t.m+(locLich.mp?'-mp':'')+(locLich.tt?'-tt':'');
-  const dong=e=>{const g=gioNgay(e).replace(' (dự kiến)',', dự kiến'),ns=(e.nghe_si||[]).filter(x=>e.loai!=='am-nhac'||!e.ten.includes(x));return'• '+e.ten+(g?' ('+g+')':'')+'\n'+(ns.length?'Có '+ns.slice(0,p==='th'?4:8).join(', ')+(ns.length>(p==='th'?4:8)?'...':'')+'\n':'')+noiGon(e)+(e.mien_phi?', miễn phí':e.gia&&e.gia.length<32?', '+e.gia.charAt(0).toLowerCase()+e.gia.slice(1):'')};
+  const dong=e=>{const g=gioNgay(e).replace(' (dự kiến)',', dự kiến').replace(/(^|, )ban tổ chức chưa công bố.*/i,''),ns=(e.nghe_si||[]).filter(x=>e.loai!=='am-nhac'||!e.ten.includes(x));return'• '+e.ten+(g?' ('+g+')':'')+'\n'+(ns.length?'Có '+ns.slice(0,p==='th'?4:8).join(', ')+(ns.length>(p==='th'?4:8)?'...':'')+'\n':'')+noiGon(e)+(e.mien_phi?', miễn phí':e.gia&&e.gia.length<32?', '+e.gia.charAt(0).toLowerCase()+e.gia.slice(1):'')};
   const ghep=k=>[dau,'',...xs.slice(0,k).map(dong),...(xs.length>k?['','Còn '+(xs.length-k)+' sự kiện nữa trong ngày:']:['','Xem chương trình, giá vé và đường đi:']),link,'',tags].join('\n');
   let k=Math.min(xs.length,p==='th'?xs.length:8);while(k>1&&p==='th'&&[...ghep(k)].length>500)k--;
   return ghep(k)};
@@ -148,7 +148,7 @@ const veNgay=()=>{
   const n=chonNgay,c=cuaNgay(trongKhoang(n,n),n);
   k.replaceChildren();const h=el('h3','',THU[tach(n).w]+', '+dmy(n));h.tabIndex=-1;
   k.append(h,el('p','ph',c.chinh.length?c.chinh.length+' sự kiện'+(locLich.mp?' miễn phí':'')+(locLich.tt?' ở trung tâm':', '+c.chinh.filter(e=>e.khu==='trung-tam').length+' ở trung tâm')+'. Bấm vào tên để xem thêm.':locLich.mp||locLich.tt?'Không có sự kiện nào khớp bộ lọc trong ngày này.':'Chưa có sự kiện nào được công bố riêng cho ngày này.'));
-  const dong=e=>{const li=el('li'),ar=el('article'),d=el('details'),s=el('summary');s.append(el('h3','',e.ten),el('p','',[gioNgay(e)||(e.gio?'':gioXem(e)),noiGon(e)].filter(Boolean).join(' · ')));if(e.nghe_si)s.append(el('p','ns',e.nghe_si.slice(0,3).join(', ')+(e.nghe_si.length>3?' và '+(e.nghe_si.length-3)+' người nữa':'')));
+  const dong=e=>{const li=el('li'),ar=el('article'),d=el('details'),s=el('summary');s.append(el('h3','',e.ten),el('p','',[gioNgay(e)||(!e.gio||/chưa công bố/.test(e.gio)?gioXem(e):''),noiGon(e)].filter(Boolean).join(' · ')));if(e.nghe_si)s.append(el('p','ns',e.nghe_si.slice(0,3).join(', ')+(e.nghe_si.length>3?' và '+(e.nghe_si.length-3)+' người nữa':'')));
     if(e.mien_phi)s.children[1].append(' ',el('span','mp','Miễn phí'));d.append(s);if(e.mo_ta)d.append(el('p','mt',e.mo_ta));phanDien(e,d);if(e.gia)d.append(el('p','','Giá: '+e.gia));if(e.gio&&!gioNgay(e))d.append(el('p','','Giờ: '+e.gio));
     const g=el('p','lk');g.append(lien('Chỉ đường','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||e.dia_diem+', TP Hồ Chí Minh')));(e.nguon||[]).forEach(([a,u])=>web(u)&&g.append(lien('Nguồn: '+a,u)));d.append(g);ar.append(d);li.append(ar);return li};
   if(c.chinh.length){const ul=el('ul','tomtat'),ms=c.chinh.map(dong);ul.append(...ms);k.append(ul);

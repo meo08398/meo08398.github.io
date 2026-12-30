@@ -21,5 +21,6 @@ for(const e of d.su_kien||[]){const t=e.id||e.ten;
  if(/<|>/.test(JSON.stringify(e)))bao(t+': không dùng thẻ HTML');
  for(const k of['nghe_si','chuong_trinh'])if(e[k]&&(!Array.isArray(e[k])||!e[k].length||e[k].some(x=>typeof x!=='string'||!x.trim()||x.length>(k==='nghe_si'?45:90))))bao(t+': '+k+' phải là mảng dòng ngắn');
  if(e.nghe_si&&new Set(e.nghe_si).size<e.nghe_si.length)bao(t+': nghe_si trùng tên');
+ if(e.gio&&!/\d:\d\d|chưa công bố|ngoài trời/.test(e.gio))bao(t+': gio phải có giờ cụ thể, hoặc ghi rõ ban tổ chức chưa công bố giờ');
  if((e.mo_ta||'').length>330)bao(t+': mo_ta quá dài');}
 if(loi.length){console.error(loi.join('\n'));process.exit(1)}console.log('OK,',d.su_kien.length,'sự kiện');
