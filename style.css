@@ -174,7 +174,7 @@ nav .mn-mo:has(+.nn){margin-right:0}nav .nn{margin-right:auto}
 .nay-bao{margin:14px 0 0;font-size:15px;color:#5b3a00}.nay-bao a{color:var(--mo);font-size:14px}
 .nay-cuoi{display:none;align-items:center;gap:18px;margin-top:16px}.js .nay-cuoi{display:flex}.nay-cuoi p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mo);max-width:34em}.nay .nut-gan{order:0;background:var(--do);color:#fff}.nay .nut-gan:hover{background:#a51812}
 /* Nút "Gần đó có gì?" cạnh link Chỉ đường */
-.gan-do{border:0;background:none;padding:8px 0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.lk:has(.gan-do){align-items:baseline}.gan-do{border:0;background:none;padding:8px 0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 /* Tuyến đi bộ theo thời gian */
 .tn{margin-top:22px}.js .tn-nut{display:flex}.tn-nut{display:none}.tn-ds{display:grid;gap:16px;margin-top:16px}.tn-the[hidden]{display:none}
 .tn-the.tn-the{padding:24px 26px;border:1px solid var(--vien);border-radius:var(--r);background:#fff}.tn-the.tn-the>*{margin-inline:0}.tn-the.tn-the h3{font:700 26px/1.2 Fraunces,Georgia,serif}
@@ -191,4 +191,6 @@ header{min-height:0}header::before{background:linear-gradient(0deg,#20213b00,#20
 header .in{flex-direction:row;align-items:center;gap:14px;padding-block:max(16px,env(safe-area-inset-top)) 96px}.nn-tren~header .in{padding-top:64px}header .logo{width:74px;flex:none}h1{font-size:clamp(29px,8.8vw,40px);line-height:1.08}header .in>div>p{display:none}
 .nay{margin-top:-78px;padding:16px 14px 16px}.nay h2{font-size:27px}.nay-dau{padding-inline:4px}.nay-gio{font-size:15px}.nay-ds{margin-top:10px}.nay-bao{margin:10px 4px 0;font-size:14.5px}
 .nay-cuoi{flex-direction:column;align-items:stretch;gap:8px;margin-top:12px}.nay-cuoi p{font-size:14px;text-align:center}.nay .nut-gan{justify-content:center;min-height:52px}
-.tn-nut{margin-top:0}.js .tn-nut{flex-wrap:nowrap}.tn-nut button{flex:1 1 auto;padding-inline:10px}.tn-the.tn-the{padding:18px 16px}.tn-the .nut{width:100%;text-align:center}.ruot .go{flex-wrap:wrap}.ruot .go a.nut{flex:1 1 100%}#tuyen{padding-top:38px}.gan-do{padding-block:11px}}
+.tn-nut{margin-top:0}.js .tn-nut{flex-wrap:nowrap}.tn-nut button{flex:1 1 auto;padding-inline:10px}.tn-the.tn-the{padding:18px 16px}.tn-the .nut{width:100%;text-align:center}.ruot .go{flex-wrap:wrap}.ruot .go a.nut{flex:1 1 100%}#tuyen{padding-top:38px}
+/* Nút Hỏi Mèo chỉ còn hình trên trang du lịch, để không che nút "Gần tôi lúc này" */
+body:has(#luc-nay) .hm-mo{font-size:0;gap:0;padding:4px 5px}}

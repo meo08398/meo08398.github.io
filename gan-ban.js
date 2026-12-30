@@ -38,8 +38,8 @@ const tinh=(x,luc)=>{
       const a=a0+d*1440,b=b0===null?null:b0+d*1440,p=luc.phut;
       if(a<=p){
         if(b!==null&&p<b){if(b-p<=(x.nhom==='an'?20:30))continue;return{k:'mo',a,b,trua:mo==='trua'}}
-        // Biết giờ bắt đầu mà không biết giờ kết thúc: nói đúng như vậy, và chỉ trong 6 giờ đầu
-        if(b===null&&mo===true&&p-a<360)return{k:'tu',a}
+        // Biết giờ bắt đầu mà không biết giờ kết thúc: nói đúng như vậy, và chỉ trong 6 giờ đầu, trước 22:30
+        if(b===null&&mo===true&&p-a<360&&p<1350)return{k:'tu',a}
       }else if(!sau||a<sau.a)sau={k:'sap',a,b};
     }}
   return sau};
