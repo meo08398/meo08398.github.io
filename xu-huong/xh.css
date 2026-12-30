@@ -19,6 +19,12 @@
 .cd h3{font-size:22px}.cd .tk{font-size:14.5px;color:var(--mo)}.cd .tk span{font-weight:700}
 .cd .co-anh{padding:0 0 22px;border:0}.cd .co-anh img{width:100%;height:290px;object-fit:cover;border-radius:var(--r)}.cd .co-anh .nd{padding:18px 0 0 74px}.cd .co-anh::before{top:308px}.cd .co-anh h3{font:700 28px/1.2 Fraunces,Georgia,serif}
 .cd>li:nth-child(n+10)::before{font-size:40px;letter-spacing:-.04em}
+/* Dành cho người làm nội dung */
+.cho-ai{margin:18px 0 0;padding:14px 20px;background:var(--sun);border-radius:var(--r);max-width:46em}
+.cd .muc-nong{font-size:14.5px;color:var(--mo)}.muc-nong b{margin-right:4px}.muc-nong.len b{color:#0b6b43}.muc-nong.ha b{color:#8a4b00}
+.gy{margin-top:8px}.gy summary{cursor:pointer;font-weight:700;color:var(--do);padding-block:9px;width:fit-content}
+.gy ul{list-style:disc;padding-left:20px;font-size:15.5px;line-height:1.5}.cd .gy li{display:list-item;padding:0;border:0;margin-top:6px}.gy .ht{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.chep{margin:12px 0 6px;min-height:44px;padding:8px 20px;border:1.5px solid var(--ink);border-radius:99px;background:#fff;font-weight:700;font-size:15px}.chep:hover{background:var(--ink);color:#fff}
 /* Nghệ sĩ: thanh dài ngắn theo lượt nghe */
 .ns{counter-reset:h;margin-top:30px}.ns>li{display:grid;grid-template-columns:58px minmax(0,5fr) minmax(0,6fr);gap:0 28px;align-items:start;padding:20px 0;border-top:1px solid #d3dcdf}
 .ns h3{font:700 27px/1.15 Fraunces,Georgia,serif}.ns .so{font-size:15px;color:var(--mo);margin-top:8px}.ns .so b{color:var(--ink)}

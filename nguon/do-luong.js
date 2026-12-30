@@ -24,6 +24,7 @@ const chay=function(MA){
     const ghi=(loai,t)=>t&&gtag('event','select_content',{content_type:loai,content_id:t.trim().slice(0,90)});
     if(q('.gui')||q('.go button'))return gtag('event','share',{method:'gui-link',content_type:ten?'dia-diem':'trang',item_id:ten||location.pathname});
     if(q('.loc button,.chon button')){const n=q('button'),t=(n.querySelector('span')||n).firstChild.textContent;return t!=='Tất cả'&&ghi('bo-loc',t)}
+    if(q('.chep'))return ghi('xu-huong',ten);
     if(!a)return;
     if(a.href.includes('facebook.com/sharer'))return gtag('event','share',{method:'facebook',content_type:'trang',item_id:location.pathname});
     if(a.href.includes('google.com/maps'))return ghi('chi-duong',ten);

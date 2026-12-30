@@ -2,7 +2,7 @@
 // Nội dung nằm sẵn trong HTML để máy tìm kiếm đọc được, nên mỗi lần sửa xu-huong.json phải chạy lại tệp này.
 const fs=require('fs'),d=JSON.parse(fs.readFileSync('xu-huong/xu-huong.json')),anh=JSON.parse(fs.readFileSync('nguon/anh.json'));
 const GOC='https://meo08398.github.io/',U=GOC+'xu-huong/';
-const T='Top xu hướng hiện tại: từ khóa hot, nghệ sĩ, sự kiện, việc làm',H='Top xu hướng hiện tại',D='Chủ đề và từ khóa đang hot, nghệ sĩ được nghe nhiều, sự kiện được chờ đợi và việc làm đang tuyển ở TP.HCM, kèm lý do vì sao đang lên xu hướng.';
+const T='Top xu hướng hiện tại: từ khóa hot, nghệ sĩ, sự kiện, việc làm',H='Top xu hướng hiện tại',D='Chủ đề và từ khóa đang hot, nghệ sĩ được nghe nhiều, sự kiện được chờ đợi và việc làm đang tuyển ở TP.HCM. Có lý do vì sao hot, gợi ý đăng bài và hashtag cho người làm marketing.';
 const h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8),g=f=>'../'+f+'?v='+h(f),s=f=>f+'?v='+h('xu-huong/'+f);
 const e=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const ANH={'phao-hoa':['../su-kien/phao-hoa-nho.webp',760,1139,'Pháo hoa nổ trên đỉnh tòa Bitexco, soi bóng xuống sông Sài Gòn','50% 24%',{tg:'trungydang',page:'https://commons.wikimedia.org/wiki/File:Ban_phao_hoa_giao_thua_,_2015._Saigon_vietnam_-_panoramio.jpg',L:'CC BY 3.0',lu:'https://creativecommons.org/licenses/by/3.0'}]};
@@ -14,7 +14,10 @@ const ktNguon=(t,n)=>{if(!Array.isArray(n)||!n.length||n.some(x=>x.length!==2||!
 if(isNaN(Date.parse(d.cap_nhat))||!/\+07:00$/.test(d.cap_nhat))bao('cap_nhat phải là giờ Việt Nam, dạng 2027-01-05T06:00:00+07:00');
 if(d.chu_de.length<5||d.chu_de.length>12)bao('chu_de cần 5–12 mục');
 for(const x of[...d.chu_de,...d.nghe_si.bang,...d.su_kien])if(!x.ten||!x.vi_sao)bao((x.ten||'?')+': thiếu ten hoặc vi_sao');else if(x.vi_sao.length>330)bao(x.ten+': vi_sao quá dài');
-for(const x of d.chu_de){ktNguon(x.ten,x.nguon);if(!Array.isArray(x.tu_khoa)||!x.tu_khoa.length||x.tu_khoa.length>3)bao(x.ten+': cần 1–3 tu_khoa')}
+for(const x of d.chu_de){ktNguon(x.ten,x.nguon);if(!Array.isArray(x.tu_khoa)||!x.tu_khoa.length||x.tu_khoa.length>3)bao(x.ten+': cần 1–3 tu_khoa');
+ if(!Array.isArray(x.goi_y)||x.goi_y.length<2||x.goi_y.length>3||x.goi_y.some(y=>y.length>110))bao(x.ten+': cần 2–3 goi_y, mỗi câu dưới 110 chữ');
+ if(!Array.isArray(x.hashtag)||x.hashtag.length<2||x.hashtag.length>5||x.hashtag.some(y=>!/^#[\p{L}\d]+$/u.test(y)))bao(x.ten+': cần 2–5 hashtag');
+ if(x.muc&&(!['len','ha'].includes(x.muc[0])||!x.muc[1]))bao(x.ten+': muc là ["len" hoặc "ha", căn cứ]')}
 for(const x of[...d.su_kien,...d.nghe_si.binh_chon]){ktNguon(x.ten,x.nguon);if(!ngay(x.den)||(x.tu&&(!ngay(x.tu)||x.den<x.tu)))bao(x.ten+': ngày sai')}
 for(const x of d.nghe_si.bang){if(x.nguon)ktNguon(x.ten,x.nguon);if(!(x.luot>0)||!(x.bai>0))bao(x.ten+': thiếu luot, bai');if(x.dien&&(!x.dien.chu||!ngay(x.dien.den)))bao(x.ten+': dien sai')}
 if(d.nghe_si.bang.some((x,i,a)=>i&&a[i-1].luot<x.luot))bao('nghe_si.bang phải xếp theo luot giảm dần');
@@ -33,7 +36,8 @@ const den=x=>x.den?` data-den="${x.den}"`:'',cot=(x,max)=>`<span class="vach"><i
 const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
 const nav=[['#chu-de','Từ khóa','M4 17l6-6 4 4 6-8M15 7h5v5'],['#nghe-si','Nghệ sĩ','M9 18V6l10-2v12M9 18a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM19 16a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0z'],['#viec-lam','Việc làm','M4 8h16v11H4zM9 8V5h6v3M4 13h16'],['../su-kien/','Sự kiện','M12 3v5M12 16v5M3 12h5M16 12h5M5.600 5.600l3.500 3.500M14.900 14.900l3.500 3.500M5.600 18.400l3.500-3.500M14.900 9.100l3.500-3.500'],['../','Du lịch','M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z']];
 const N=d.nghe_si,V=d.viec,mN=N.bang[0].luot,mK=V.kho[0][1],mV=V.nhieu[0][1];
-const chuDe=x=>{const a=ANH[x.anh];return`<li class="muc${a?' co-anh':''}"${den(x)}>${a?`<img src="${g(a[0].slice(3))}" width="${a[1]}" height="${a[2]}" alt="${e(a[3])}" style="object-position:${a[4]}" loading="lazy">`:''}<div class="nd"><h3>${e(x.ten)}</h3><p>${e(x.vi_sao)}</p><p class="tk"><span>Từ khóa:</span> ${x.tu_khoa.map(e).join(', ')}</p>${nguon(x.nguon)}</div></li>`};
+const chuDe=x=>{const a=ANH[x.anh];return`<li class="muc${a?' co-anh':''}"${den(x)}>${a?`<img src="${g(a[0].slice(3))}" width="${a[1]}" height="${a[2]}" alt="${e(a[3])}" style="object-position:${a[4]}" loading="lazy">`:''}<div class="nd"><h3>${e(x.ten)}</h3>${x.muc?`<p class="muc-nong ${x.muc[0]}"><b>${x.muc[0]==='len'?'▲ Đang lên':'▼ Sắp hạ nhiệt'}</b> ${e(x.muc[1])}</p>`:''}<p>${e(x.vi_sao)}</p><p class="tk"><span>Từ khóa:</span> ${x.tu_khoa.map(e).join(', ')}</p>${nguon(x.nguon)}
+<details class="gy"><summary>Gợi ý đăng bài</summary><ul>${x.goi_y.map(y=>`<li>${e(y)}</li>`).join('')}</ul><p class="ht">${x.hashtag.map(e).join(' ')}</p><button type="button" class="chep" data-chep="${e(x.tu_khoa.join(', ')+'\n'+x.hashtag.join(' '))}">Chép từ khóa và hashtag</button></details></div></li>`};
 const dau=[['#chu-de','Từ khóa hot',d.chu_de.map(x=>[x.ten,x.den])],['#nghe-si','Nghe nhiều nhất',N.bang.map(x=>[x.ten])],['#su-kien','Sự kiện gần nhất',d.su_kien.map(x=>[x.ten,x.den])],['#viec-lam','Tuyển nhiều nhất',[[V.nhieu[0][0]]]]];
 const A=[...new Set(d.chu_de.map(x=>x.anh).filter(Boolean)),'nha-hat'].map(k=>{const a=ANH[k],b=a[5];return`${a[3]}: <a href="${b.page}" rel="noopener">${b.tg}</a>, ${b.lu?`<a href="${b.lu}" rel="noopener license">${b.L}</a>`:b.L}`});
 fs.writeFileSync('xu-huong/index.html',`<!DOCTYPE html>
@@ -46,7 +50,7 @@ fs.writeFileSync('xu-huong/index.html',`<!DOCTYPE html>
 <div class="bia-xh"><img src="${g('anh/nha-hat.webp')}" width="1280" height="853" alt="${e(ANH['nha-hat'][3])}" fetchpriority="high"><div class="in"><h1>${H}</h1><p>Mọi người đang nói về điều gì, nghe ai, chờ sự kiện nào, tìm việc gì, và vì sao.</p><p class="luc">Cập nhật lúc ${luc}</p>
 <ul class="dau">${dau.map(([a,b,xs])=>`<li><a href="${a}"><small>${b}</small>${xs.slice(0,6).map(([t,x])=>`<b${x?` data-den="${x}"`:''}>${e(t)}</b>`).join('')}</a></li>`).join('')}</ul></div></div>
 <main>
-<section id="chu-de"><div class="in"><h2>Chủ đề và từ khóa đang hot</h2><p class="lead">Mèo Siêu Quậy chọn và xếp từ Google Xu hướng và tin báo gần đây, ưu tiên chuyện gần với người ở Sài Gòn.</p><ol class="cd">${d.chu_de.map(chuDe).join('')}</ol></div></section>
+<section id="chu-de"><div class="in"><h2>Chủ đề và từ khóa đang hot</h2><p class="lead">Mèo Siêu Quậy chọn và xếp từ Google Xu hướng và tin báo gần đây, ưu tiên chuyện gần với người ở Sài Gòn.</p><p class="cho-ai"><b>Bạn làm marketing hay sáng tạo nội dung?</b> Mở “Gợi ý đăng bài” ở từng chủ đề để lấy ý tưởng, từ khóa và hashtag.</p><ol class="cd">${d.chu_de.map(chuDe).join('')}</ol></div></section>
 <section id="nghe-si" class="xam"><div class="in"><h2>Nghệ sĩ Việt được nghe nhiều nhất</h2><p class="lead">Tổng lượt nghe trong 7 ngày trên Spotify Việt Nam, tính tới ${dm(N.den_ngay)}, từ các bài đứng tên chính trong 100 bài đầu bảng.</p>
 <ol class="ns">${N.bang.map(x=>`<li class="muc"><div class="ai"><h3>${e(x.ten)}</h3>${cot(x.luot,mN)}<p class="so"><b>${x.luot>=1e6?vn(x.luot/1e6,1)+' triệu':vn(Math.round(x.luot/1e4)*1e4)}</b> lượt nghe, ${x.bai} bài</p></div><div class="nd"><p>${e(x.vi_sao)}</p>${x.dien?`<p class="dien"${den(x.dien)}>Sắp diễn: ${e(x.dien.chu)}</p>`:''}${nguon(x.nguon)}</div></li>`).join('')}</ol><p class="lk"><a href="${N.nguon[1]}" target="_blank" rel="noopener">Nguồn lượt nghe: ${e(N.nguon[0])}</a></p>
 <div class="bc-khoi"><h3 class="phu-de">Đang được bình chọn</h3><ul class="bc">${N.binh_chon.map(x=>`<li class="muc"${den(x)}><h3>${e(x.ten)}</h3><p class="khi">${e(x.han)}</p><p>${e(x.tom)}</p>${nguon(x.nguon)}</li>`).join('')}</ul></div></div></section>
