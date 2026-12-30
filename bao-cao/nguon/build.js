@@ -15,6 +15,11 @@ fs.writeFileSync('bao-cao/index.html',`<!DOCTYPE html>
 <p class="bao" id="bao-so" role="alert"></p>
 <dl class="o-so" id="o-so"></dl>
 <div class="hai"><section class="the" style="padding-block:20px"><h2>Lượt xem theo ngày</h2><div class="do" id="xem-ngay"></div></section><section class="the" style="padding-block:20px"><h2>Người xem theo ngày</h2><div class="do" id="nguoi-ngay"></div></section></div>
-<div class="hai">${the('trang','Trang được xem nhiều nhất')}${the('nguon','Người xem đến từ đâu')}${the('noi','Người xem ở đâu')}${the('may','Thiết bị')}</div>
-<details class="the bang-so"><summary>Xem số từng ngày dạng bảng</summary><div><table><thead><tr><th scope="col">Ngày</th><th scope="col">Lượt xem</th><th scope="col">Người xem</th></tr></thead><tbody id="hang"></tbody></table></div></details></div>
+<section class="the rong-ca" style="padding-block:20px"><h2>Giờ nào xem nhiều nhất</h2><div class="do" id="gio"></div></section>
+<h2 class="nhom">Nội dung</h2><div class="hai">${the('trang','Trang được xem nhiều nhất')}${the('truc-tiep','Đang được xem, 30 phút qua')}${the('hanh-dong','Người xem làm gì trên trang')}</div>
+<h2 class="nhom">Người xem đến từ đâu</h2><div class="hai">${the('kenh','Kênh')}${the('nguon','Nguồn cụ thể')}</div>
+<h2 class="nhom">Người xem là ai</h2><div class="hai">${the('moi-cu','Người mới và người quay lại')}${the('noi','Thành phố')}${the('nuoc','Quốc gia')}${the('ngon-ngu','Ngôn ngữ')}</div>
+<h2 class="nhom">Thiết bị</h2><div class="hai">${the('may','Loại máy')}${the('he-dh','Hệ điều hành')}${the('trinh-duyet','Trình duyệt')}</div>
+<details class="the bang-so"><summary>Xem số từng ngày dạng bảng</summary><div><table><thead><tr><th scope="col">Ngày</th><th scope="col">Lượt xem</th><th scope="col">Người xem</th></tr></thead><tbody id="hang"></tbody></table></div></details>
+<details class="the bang-so"><summary>Xem số từng giờ dạng bảng</summary><div><table><thead><tr><th scope="col">Giờ</th><th scope="col">Lượt xem</th><th scope="col">Người xem</th></tr></thead><tbody id="hang-gio"></tbody></table></div></details></div>
 </main><script src="${s('bc.js')}"></script></body></html>`);

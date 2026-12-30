@@ -59,7 +59,7 @@ function moKhoa(nhap) {
 }
 
 function soLieu(n) {
-  const nho = CacheService.getScriptCache(), cu = nho.get('so-lieu-' + n);
+  const nho = CacheService.getScriptCache(), cu = nho.get('so-lieu-2-' + n);
   if (cu) return JSON.parse(cu);
   const ky = [{ startDate: (n - 1) + 'daysAgo', endDate: 'today' }];
   const m = ds => ds.map(x => ({ name: x }));
@@ -69,14 +69,25 @@ function soLieu(n) {
     { dateRanges: ky, metrics: m(TONG) },
     { dateRanges: [{ startDate: (2 * n - 1) + 'daysAgo', endDate: n + 'daysAgo' }], metrics: m(TONG) },
     { dateRanges: ky, dimensions: m(['date']), metrics: m(['screenPageViews', 'activeUsers']), limit: 100 },
-    top(['pagePath'], ['screenPageViews', 'activeUsers'], 10),
+    top(['pagePath'], ['screenPageViews', 'activeUsers', 'userEngagementDuration'], 10),
     top(['sessionSource'], ['sessions'], 10)
   ] }, TAI_SAN).reports;
   const lo2 = AnalyticsData.Properties.batchRunReports({ requests: [
     top(['city', 'country'], ['activeUsers'], 10),
-    top(['deviceCategory'], ['activeUsers'], 5)
+    top(['deviceCategory'], ['activeUsers'], 5),
+    top(['newVsReturning'], ['activeUsers'], 5),
+    { dateRanges: ky, dimensions: m(['hour']), metrics: m(['screenPageViews', 'activeUsers']), limit: 30 },
+    top(['browser'], ['activeUsers'], 10)
+  ] }, TAI_SAN).reports;
+  const lo3 = AnalyticsData.Properties.batchRunReports({ requests: [
+    top(['language'], ['activeUsers'], 10),
+    top(['operatingSystem'], ['activeUsers'], 10),
+    top(['country'], ['activeUsers'], 10),
+    top(['sessionDefaultChannelGroup'], ['sessions'], 10),
+    top(['eventName'], ['eventCount'], 15)
   ] }, TAI_SAN).reports;
   const truc = AnalyticsData.Properties.runRealtimeReport({ metrics: m(['activeUsers', 'screenPageViews']) }, TAI_SAN);
+  const trucTrang = AnalyticsData.Properties.runRealtimeReport({ dimensions: m(['unifiedScreenName']), metrics: m(['screenPageViews']), limit: 5, orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }] }, TAI_SAN);
   const hang = r => (r.rows || []).map(x => ({ t: (x.dimensionValues || []).map(v => v.value), s: x.metricValues.map(v => Number(v.value)) }));
   const mot = r => { const h = hang(r)[0], o = {}; TONG.forEach((k, i) => o[k] = h ? h.s[i] : 0); return o; };
   const theoNgay = {};
@@ -86,13 +97,20 @@ function soLieu(n) {
     const d = Utilities.formatDate(new Date(Date.now() - i * 864e5), MUI_GIO, 'yyyyMMdd'), s = theoNgay[d] || [0, 0];
     ngay.push([d, s[0], s[1]]);
   }
+  const theoGio = {};
+  hang(lo2[3]).forEach(x => theoGio[Number(x.t[0])] = x.s);
+  const gio = [];
+  for (let i = 0; i < 24; i++) gio.push([i].concat(theoGio[i] || [0, 0]));
   const t = hang(truc)[0];
   const kq = {
     luc: new Date().toISOString(), so_ngay: n, truc_tiep: t ? t.s : [0, 0],
     tong: mot(lo1[0]), truoc: mot(lo1[1]), ngay: ngay,
-    trang: hang(lo1[3]), nguon: hang(lo1[4]), noi: hang(lo2[0]), may: hang(lo2[1])
+    trang: hang(lo1[3]), nguon: hang(lo1[4]), noi: hang(lo2[0]), may: hang(lo2[1]),
+    moi_cu: hang(lo2[2]), gio: gio, trinh_duyet: hang(lo2[4]), ngon_ngu: hang(lo3[0]), he_dieu_hanh: hang(lo3[1]),
+    nuoc: hang(lo3[2]), kenh: hang(lo3[3]), hanh_dong: hang(lo3[4]), truc_tiep_trang: hang(trucTrang),
+    mui_gio: (lo2[3].metadata || {}).timeZone
   };
-  nho.put('so-lieu-' + n, JSON.stringify(kq), 60);
+  nho.put('so-lieu-2-' + n, JSON.stringify(kq), 60);
   return kq;
 }
 

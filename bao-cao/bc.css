@@ -27,3 +27,5 @@
 @media(max-width:900px){.o-so{grid-template-columns:1fr 1fr}.hai{grid-template-columns:1fr}}
 @media(max-width:640px){.o-so{gap:10px}.the{padding:16px}.o-so dd{font-size:30px}.cong{padding:26px 20px}.so{padding-top:24px}}
 .so .bao:empty{display:none}
+.rong-ca{margin-top:16px}.nhom{margin-top:40px;font-size:28px}.xep small{display:block;color:var(--mo);font-size:14px;margin-top:5px}
+.xep b{white-space:nowrap}.hai>:last-child:nth-child(odd){grid-column:1/-1}
