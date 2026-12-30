@@ -49,10 +49,10 @@ addEventListener('popstate',()=>{tuMo=false;xet()});
 xet();
 
 // Lọc theo khu vực hoặc sở thích
-const nuts=$$('.chon button,.loc button');
+const nuts=$$('.chon button,.loc:not(.tn-nut) button');
 const loc=b=>{
   const bo=b.dataset.khu&&b.getAttribute('aria-pressed')==='true';
-  if(bo)b=$('.loc button');
+  if(bo)b=$('.loc:not(.tn-nut) button');
   nuts.forEach(x=>x.setAttribute('aria-pressed',x===b));
   let n=0;
   for(const a of items){
@@ -65,7 +65,7 @@ const loc=b=>{
 nuts.forEach(b=>b.addEventListener('click',()=>loc(b)));
 // Địa chỉ dạng #loc-toi (từ Menu) mở sẵn bộ lọc
 const theoLoc=()=>{const m=/^#loc-([a-z-]+)$/.exec(location.hash),b=m&&$(`.loc button[data-loc="${m[1]}"]`);if(!b)return;loc(b);b.scrollIntoView({block:'nearest',inline:'center'});$('#dia-diem').scrollIntoView()};
-addEventListener('hashchange',theoLoc);theoLoc();
+addEventListener('hashchange',theoLoc);
 
 // Băng ảnh nổi bật
 const bang=$('.bang'),mui=$$('.mui button');
@@ -87,6 +87,12 @@ const tns=$$('.tn-nut button'),chonTuyen=id=>{tns.forEach(b=>b.setAttribute('ari
 {const d=new Date(Date.now()+7*36e5),q=new URL(location.href).searchParams.get('luc'),p=q?+q.slice(11,13)*60+ +q.slice(14,16):d.getUTCHours()*60+d.getUTCMinutes();
 const hop1=$$('.tn-the').filter(x=>p>=+x.dataset.tu&&p<=+x.dataset.den),x=p>=1020?$('#tuyen-buoi-toi'):p<600&&hop1.find(x=>x.id==='tuyen-nua-ngay')||hop1[0]||$('.tn-the');if(x)chonTuyen(x.id.slice(6))}
 tns.forEach(b=>b.addEventListener('click',()=>chonTuyen(b.dataset.tuyen)));
+// Mở trang từ một mục trong Menu (#an-uong, #loc-tre…): các khung phía trên còn đổi chiều cao trong lúc tải,
+// nên giữ đúng mục đó trên màn hình tới khi người xem chạm, cuộn hoặc hết 3 giây
+{theoLoc();const x=/^#loc-/.test(location.hash)?$('#dia-diem'):/^#[a-z-]+$/.test(location.hash)&&$(location.hash);
+if(x&&x.matches('section,.nay')&&(performance.getEntriesByType('navigation')[0]||{}).type!=='back_forward'){
+  const ve=()=>x.scrollIntoView({behavior:'instant'}),ro=new ResizeObserver(ve),thoi=()=>ro.disconnect();
+  ro.observe(document.body);['wheel','touchstart','pointerdown','keydown'].forEach(k=>addEventListener(k,thoi,{once:true,passive:true}));setTimeout(thoi,3000)}}
 // Lấy vài sự kiện nổi bật ở trung tâm cho khung mời xem trang sự kiện
 fetch('/su-kien/su-kien.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   const g=n=>new Date(Date.now()+7*36e5+n*864e5).toISOString().slice(0,10),nay=g(0),het=g(10);

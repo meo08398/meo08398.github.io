@@ -195,6 +195,6 @@ const tai=()=>{
   dangTai=om().catch(met).then(k=>{dung(k);try{localStorage.setItem(KHOA,JSON.stringify(k))}catch{}})
     .catch(()=>{if(cu&&cu.d&&cu.d['sai-gon']&&Date.now()-cu.luc<TOI_DA)dung(cu);else trang='loi'}).finally(()=>{dangTai=null;veLai()});return dangTai};
 // Ba giờ tới ở trung tâm, cho khung “Giờ này đi đâu?” của trang du lịch
-const baGio=async()=>{await tai();if(!kho||trang!=='xong')return null;const h=bayGio(),n=Math.floor(h/24),t=tom('sai-gon',n,h%24,h%24+3);return t&&{...t,chu:C.loai[t.loai],nguon:kho.nguon==='met'?['MET Norway','https://www.met.no/en']:['Open-Meteo','https://open-meteo.com/']}};
+const baGio=async()=>{await tai();if(!kho||trang!=='xong')return null;const h=bayGio(),n=Math.floor(h/24),t=tom('sai-gon',n,h%24,h%24+3);if(t&&t.loai==='nang'&&(h%24<6||h%24>=17))t.loai='dem';return t&&{...t,chu:C.loai[t.loai],nguon:kho.nguon==='met'?['MET Norway','https://www.met.no/en']:['Open-Meteo','https://open-meteo.com/']}};
 Object.assign(g.ThoiTiet,{suKien,caNgay,oLich,tai,baGio});
 })(globalThis);
