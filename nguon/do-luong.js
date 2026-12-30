@@ -9,10 +9,14 @@ const chay=function(MA){
   const cd={allow_google_signals:false,allow_ad_personalization_signals:false};
   // Link riêng cho bài đăng: ?b=fb-tet-nguyen-hue. Hai chữ đầu là nền tảng, phần sau là tên bài. Đếm xong thì bỏ khỏi địa chỉ
   const u=new URL(location.href),b=(u.searchParams.get('b')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,60);
+  let nguon='';
   if(b){const n={fb:'facebook',zl:'zalo',tt:'tiktok',yt:'youtube',ig:'instagram',th:'threads'}[b.split('-')[0]];
-    cd.page_location=location.origin+location.pathname+'?utm_source='+(n||'link-rieng')+'&utm_medium='+(n?'social':'referral')+'&utm_campaign='+b;
+    nguon=location.origin+location.pathname+'?utm_source='+(n||'link-rieng')+'&utm_medium='+(n?'social':'referral')+'&utm_campaign='+b;
     u.searchParams.delete('b');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}
+  // Google bỏ qua nguồn đặt trong config, chỉ nhận khi đặt ngay trong sự kiện page_view
+  if(nguon)cd.send_page_view=false;
   gtag('config',MA,cd);
+  if(nguon)gtag('event','page_view',{page_location:nguon});
   // Lượt bấm: chỉ ghi tên nội dung được bấm
   document.addEventListener('click',e=>{
     const q=x=>e.target.closest(x),a=q('a'),o=q('.sk,.lh,.ruot,article'),h=o&&o.querySelector('h2,h3'),ten=h?h.textContent.trim():'';
