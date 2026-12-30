@@ -40,7 +40,8 @@ Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, trien-lam,
 
 - `xu-huong.json`: toàn bộ nội dung. Sửa xong chạy `node xu-huong/nguon/build.js`: lệnh này kiểm tra dữ liệu, tạo lại `index.html` và ghi ngày vào `sitemap.xml`. Nội dung nằm sẵn trong HTML để Google đọc được, nên quên chạy thì trang không đổi
 - `chu_de`: 5–12 chủ đề, mục đứng trước là hạng cao hơn. Mỗi mục có `ten`, `tu_khoa` (1–3 cụm người ta hay tìm), `vi_sao`, `nguon`, tùy chọn `anh` (mã trong `nguon/anh.json` hoặc `phao-hoa`; chỉ dùng cho hai mục đầu) và `den` (qua ngày này thì tự ẩn)
-- Phần cho người làm nội dung trong mỗi chủ đề: `goi_y` (2–3 góc đăng bài), `hashtag` (2–5 cái), tùy chọn `muc` là `["len", căn cứ]` (đang lên) hoặc `["ha", căn cứ]` (sắp hạ nhiệt), chỉ ghi khi nguồn có số liệu hoặc dự báo làm căn cứ
+- `muc` trong mỗi chủ đề (tùy chọn): `["len", căn cứ]` (đang lên) hoặc `["ha", căn cứ]` (sắp hạ nhiệt), chỉ ghi khi nguồn có số liệu hoặc dự báo làm căn cứ
+- `bai-dang.json`: bài mẫu cho người xây kênh, khóa là đúng `ten` của chủ đề. Mỗi chủ đề có đủ 5 nền tảng `tt`, `fb`, `ig`, `yt`, `th` (TikTok, Facebook, Instagram, YouTube Shorts, Threads), mỗi nền tảng là `[cách làm, bài mẫu, [hashtag không có dấu #]]`. `yt` là tiêu đề dưới 100 ký tự. Số hashtag: `tt` và `ig` 2–5, `fb` 1–3, `yt` 2–3, `th` đúng 1 chủ đề. Số liệu trong bài mẫu phải khớp `vi_sao` và nguồn; đổi chủ đề thì xóa bài mẫu cũ
 - `nghe_si.bang`: tổng lượt nghe 7 ngày trên Spotify Việt Nam của nghệ sĩ Việt đứng tên chính trong 100 bài đầu bảng Kworb. Chép bảng ra tệp rồi chạy `node xu-huong/nguon/tinh-nghe.js tep.txt` để cộng. `den_ngay` là ngày của bảng. `dien` là lịch diễn đã được công bố
 - `nghe_si.binh_chon`: giải thưởng đang bình chọn. `su_kien`: xếp theo ngày, có `tu`, `den`, `noi`, `mien_phi`
 - `viec`: `nhieu` (số chỗ cần tuyển), `kho` (số chỗ trên mỗi người tìm việc), `luong` (thu nhập tháng)
