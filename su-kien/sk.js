@@ -93,6 +93,8 @@ const DAI=21; // sự kiện dài hơn số ngày này chỉ tính vào ngày m�
 const NEN=[['th','Threads','https://www.threads.com/intent/post?text='],['fb','Facebook','https://www.facebook.com/'],['zl','Zalo','https://chat.zalo.me/'],['tt','TikTok','https://www.tiktok.com/upload'],['ig','Instagram','https://www.instagram.com/']];
 const THE={'le-hoi':'lehoi','am-nhac':'amnhac','san-khau':'sankhau','trien-lam':'trienlam','gia-dinh':'giadinh','the-thao':'thethao','am-thuc':'amthuc','mua-sam':'muasam','ton-giao':'tongiao'};
 let thang=null,chonNgay=null,nen='th';
+const locLich={mp:false,tt:false}; // bộ lọc của lịch: miễn phí, trung tâm; bật được cả hai
+const qua=e=>(!locLich.mp||e.mien_phi)&&(!locLich.tt||e.khu==='trung-tam');
 const thuDay=n=>{const x=THU[tach(n).w];return x==='Chủ nhật'?'Chủ nhật':x.replace('Thứ','thứ')};
 const dauThang=n=>{const t=tach(n);return ngay(t.y,t.m,1)},themThang=(n,k)=>{const t=tach(n),i=t.y*12+t.m-1+k;return ngay(Math.floor(i/12),i%12+1,1)};
 const leGoc=(l,x)=>({ten:l.ten,loai:l.nhom==='dan-gian'?'le-hoi':'ton-giao',khu:l.khu,a:x[0],b:x[1],dia_diem:l.noi,ban_do:l.ban_do,mo_ta:l.mo_ta,nguon:l.nguon?[l.nguon]:[],noi_bat:!!l.lon,le:true});
@@ -100,7 +102,7 @@ const leGoc=(l,x)=>({ten:l.ten,loai:l.nhom==='dan-gian'?'le-hoi':'ton-giao',khu:
 const trongKhoang=(a,b)=>{
   const bay=luc(),r=ds.filter(e=>e.trang_thai!=='huy'&&!(e.het&&Date.parse(e.het)<bay)).map(e=>({...e,a:so(e.tu),b:so(e.den)})).filter(e=>e.b>=a&&e.a<=b);
   for(const l of LE_HOI)if(!l.q.thang)for(let x=lanToi(l.q,a);x&&x[0]<=b;x=lanToi(l.q,x[1]+1))r.push(leGoc(l,x));
-  return r};
+  return r.filter(qua)};
 const KHU=['trung-tam','lan-can','xa'];
 const cuaNgay=(xs,n)=>{const c=xs.filter(e=>e.a<=n&&e.b>=n),dai=e=>e.b-e.a>DAI&&e.a!==n;
   return{chinh:c.filter(e=>!dai(e)).sort((x,y)=>!!y.noi_bat-!!x.noi_bat||KHU.indexOf(x.khu)-KHU.indexOf(y.khu)||(x.b-x.a)-(y.b-y.a)),dai:c.filter(dai)}};
@@ -110,8 +112,8 @@ const noiGon=e=>e.dia_diem.split(',')[0];
 const baiDang=(n,p,{chinh,dai})=>{
   const t=tach(n),xs=chinh.length?chinh:dai,w=t.w,cuoi=w===0||w===6;
   const loai=[...new Set(xs.map(e=>e.loai))].map(x=>THE[x]).filter(Boolean);
-  const tags=[...new Set(['sukiensaigon','saigon',...(cuoi?['cuoituan']:[]),...loai,'tphcm'])].slice(0,{th:1,fb:3,zl:3,tt:5,ig:5}[p]).map(x=>'#'+x).join(' ');
-  const dau='Sài Gòn '+thuDay(n)+' '+dm(n)+' có gì chơi?',link=U+'?b='+p+'-lich#'+t.d+'-'+t.m;
+  const tags=[...new Set(['sukiensaigon','saigon',...(locLich.mp?['mienphi']:[]),...(cuoi?['cuoituan']:[]),...loai,'tphcm'])].slice(0,{th:1,fb:3,zl:3,tt:5,ig:5}[p]).map(x=>'#'+x).join(' ');
+  const dau='Sài Gòn '+thuDay(n)+' '+dm(n)+' có gì chơi'+(locLich.mp?' miễn phí':'')+(locLich.tt?' ở trung tâm':'')+'?',link=U+'?b='+p+'-lich#'+t.d+'-'+t.m+(locLich.mp?'-mp':'')+(locLich.tt?'-tt':'');
   const dong=e=>{const g=gioNgay(e);return'• '+e.ten+(g?' ('+g+')':'')+'\n'+noiGon(e)+(e.mien_phi?', miễn phí':e.gia&&e.gia.length<32?', '+e.gia.charAt(0).toLowerCase()+e.gia.slice(1):'')};
   const ghep=k=>[dau,'',...xs.slice(0,k).map(dong),...(xs.length>k?['','Còn '+(xs.length-k)+' sự kiện nữa trong ngày:']:['','Xem giờ, giá vé và đường đi:']),link,'',tags].join('\n');
   let k=Math.min(xs.length,p==='th'?xs.length:8);while(k>1&&p==='th'&&[...ghep(k)].length>500)k--;
@@ -123,7 +125,7 @@ const veNgay=()=>{
   const k=$('#ngay');k.hidden=chonNgay===null;if(k.hidden)return;
   const n=chonNgay,c=cuaNgay(trongKhoang(n,n),n);
   k.replaceChildren();const h=el('h3','',THU[tach(n).w]+', '+dmy(n));h.tabIndex=-1;
-  k.append(h,el('p','ph',c.chinh.length?c.chinh.length+' sự kiện, '+c.chinh.filter(e=>e.khu==='trung-tam').length+' ở trung tâm. Bấm vào tên để xem thêm.':'Chưa có sự kiện nào được công bố riêng cho ngày này.'));
+  k.append(h,el('p','ph',c.chinh.length?c.chinh.length+' sự kiện'+(locLich.mp?' miễn phí':'')+(locLich.tt?' ở trung tâm':', '+c.chinh.filter(e=>e.khu==='trung-tam').length+' ở trung tâm')+'. Bấm vào tên để xem thêm.':locLich.mp||locLich.tt?'Không có sự kiện nào khớp bộ lọc trong ngày này.':'Chưa có sự kiện nào được công bố riêng cho ngày này.'));
   const dong=e=>{const li=el('li'),ar=el('article'),d=el('details'),s=el('summary');s.append(el('h3','',e.ten),el('p','',[gioNgay(e),noiGon(e)].filter(Boolean).join(' · ')));
     if(e.mien_phi)s.lastChild.append(' ',el('span','mp','Miễn phí'));d.append(s);if(e.mo_ta)d.append(el('p','mt',e.mo_ta));if(e.gia)d.append(el('p','','Giá: '+e.gia));if(e.gio&&!gioNgay(e))d.append(el('p','','Giờ: '+e.gio));
     const g=el('p','lk');g.append(lien('Chỉ đường','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||e.dia_diem+', TP Hồ Chí Minh')));(e.nguon||[]).forEach(([a,u])=>web(u)&&g.append(lien('Nguồn: '+a,u)));d.append(g);ar.append(d);li.append(ar);return li};
@@ -158,11 +160,13 @@ const veLich=()=>{
 // Trên điện thoại bảng tóm tắt nằm dưới lịch: cuộn tới nếu nó đang ở ngoài màn hình
 const toiNgay=()=>{const r=$('#ngay').getBoundingClientRect();if(r.top>innerHeight*.55||r.top<60)$('#ngay').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
 const doiThang=k=>{thang=themThang(thang,k);veLich()};
+const loc2n=[...document.querySelectorAll('#loc-lich button')],veLoc=()=>loc2n.forEach(b=>b.setAttribute('aria-pressed',locLich[b.dataset.l]));
+loc2n.forEach(b=>b.onclick=()=>{locLich[b.dataset.l]=!locLich[b.dataset.l];veLoc();veLich();veNgay()});
 $('#thang-truoc').onclick=()=>doiThang(-1);$('#thang-sau').onclick=()=>doiThang(1);
 // Link trong bài đăng mở đúng ngày: #9-1 là ngày 9/1 gần nhất sắp tới
 let daMo=false;
-const moNgay=()=>{if(daMo)return;daMo=true;const m=/^#(\d{1,2})-(\d{1,2})$/.exec(location.hash);
-  if(m){const y=tach(nay).y,n=[y,y+1].map(z=>ngay(z,+m[2],+m[1])).find(x=>x>=nay&&tach(x).d===+m[1]);if(n!==undefined&&n<themThang(dauThang(nay),12)){chonNgay=n;thang=dauThang(n);setTimeout(()=>$(matchMedia('(min-width:1001px)').matches?'#lich':'#ngay').scrollIntoView(),60)}}
+const moNgay=()=>{if(daMo)return;daMo=true;const m=/^#(\d{1,2})-(\d{1,2})(-mp)?(-tt)?$/.exec(location.hash);
+  if(m){locLich.mp=!!m[3];locLich.tt=!!m[4];veLoc();const y=tach(nay).y,n=[y,y+1].map(z=>ngay(z,+m[2],+m[1])).find(x=>x>=nay&&tach(x).d===+m[1]);if(n!==undefined&&n<themThang(dauThang(nay),12)){chonNgay=n;thang=dauThang(n);setTimeout(()=>$(matchMedia('(min-width:1001px)').matches?'#lich':'#ngay').scrollIntoView(),60)}}
   if(chonNgay===null&&matchMedia('(min-width:1001px)').matches)chonNgay=nay};
 const ve=()=>{nay=homNay();moNgay();veLich();veNgay();veSapToi();veHangNam()};
 const tai=()=>fetch('su-kien.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{

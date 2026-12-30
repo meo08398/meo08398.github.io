@@ -31,7 +31,7 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 - `nguon/build.js`: chạy `node su-kien/nguon/build.js` khi sửa giao diện, `sk.js`, `sk.css`, `le-hoi.js` hoặc `style.css`
 - Lịch tháng: đếm mọi sự kiện đã biết trong `su-kien.json` (kể cả sau 10 ngày) và lễ hội hàng năm. Sự kiện dài hơn 21 ngày chỉ tính vào ngày mở cửa. Bấm vào ngày thì có bài đăng sẵn cho 5 nền tảng, tạo từ `ten`, `gio`, phần `dia_diem` trước dấu phẩy đầu tiên, `gia`. Vì vậy `dia_diem` nên bắt đầu bằng tên nơi tổ chức, và sự kiện diễn ra vào các ngày rời nhau thì tách thành từng mục
 - Lịch hiện cả tháng, nên khi rà soát hãy thêm luôn sự kiện lớn đã công bố rõ ngày trong hai tháng tới, không chỉ ba tuần
-- Mở thẳng một ngày trong lịch: thêm `#9-1` vào địa chỉ
+- Mở thẳng một ngày trong lịch: thêm `#9-1` vào địa chỉ, `#9-1-mp`, `#9-1-tt`, `#9-1-mp-tt` để bật sẵn bộ lọc miễn phí, trung tâm
 - Xem thử một ngày khác: thêm `?ngay=2027-02-01` vào địa chỉ
 
 Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, trien-lam, gia-dinh, the-thao, am-thuc, mua-sam, ton-giao), `khu`, `tu`, `den`, `dia_diem`, `mo_ta`, `nguon` và tùy chọn `gio`, `gia`, `mien_phi`, `ban_do`, `anh`, `noi_bat`, `nhan_hang` (tên nhãn hàng hoặc trung tâm thương mại tổ chức, để lọc riêng), `chua_ro_den` (true khi chưa công bố ngày kết thúc: `den` chỉ là hạn phải kiểm tra lại, trang không hiện ngày đó), `het` (giờ kết thúc, sau đó tự ẩn), `trang_thai` (`doi` hoặc `huy`).
