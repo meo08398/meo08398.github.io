@@ -44,7 +44,7 @@ nav svg{display:none}nav a:not(.ten):hover,nav a[aria-current]{border-color:var(
 .mn-lam{--nen:#e2ecf5;--net:#12385a}.mn-do{--nen:#fde5e2;--net:#a51812}.mn-vang{--nen:#ffefc2;--net:#7a4300}.mn-luc{--nen:#def1e7;--net:#0b5e3b}
 .mn-dong{position:absolute;right:20px;top:18px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 10px #061a2b33;display:grid;place-items:center}.mn-dong span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* Bìa: chữ và logo nằm trong khoảng trời trống của ảnh, neo theo bề ngang ảnh để không che tòa nhà và tàu thuyền */
-header{position:relative;color:#fff;background:#20213b;height:clamp(500px,calc(100svh - 68px),48vw);overflow:hidden}
+header{position:relative;color:#fff;background:#20213b;height:max(440px,38.5vw);overflow:hidden}
 header>img{position:absolute;left:0;bottom:-12.7vw;width:100%;height:auto}
 header .in{position:static}
 header .in>div{position:absolute;z-index:2;left:20.2%;width:29vw;bottom:19.6vw}
