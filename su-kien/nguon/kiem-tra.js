@@ -2,7 +2,7 @@
 const fs=require('fs'),loi=[],bao=x=>loi.push(x);
 const d=JSON.parse(fs.readFileSync('su-kien/su-kien.json')),anh=[...Object.keys(JSON.parse(fs.readFileSync('nguon/anh.json'))),'phao-hoa','lang-ong'];
 const L=['le-hoi','am-nhac','san-khau','trien-lam','gia-dinh','the-thao','am-thuc','mua-sam','ton-giao'],K=['trung-tam','lan-can','xa'];
-const TRUONG=['id','ten','loai','khu','tu','den','het','gio','dia_diem','ban_do','gia','mien_phi','noi_bat','anh','mo_ta','nguon','trang_thai','nhan_hang','chua_ro_den'];
+const TRUONG=['id','ten','loai','khu','tu','den','het','gio','dia_diem','ban_do','gia','mien_phi','noi_bat','anh','mo_ta','nguon','trang_thai','nhan_hang','chua_ro_den','nghe_si','chuong_trinh'];
 const ngay=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 if(isNaN(Date.parse(d.cap_nhat))||!/\+07:00$/.test(d.cap_nhat))bao('cap_nhat phải là giờ Việt Nam, dạng 2027-01-05T06:00:00+07:00');
 if(!Array.isArray(d.su_kien)||!d.su_kien.length)bao('danh sách trống');
@@ -19,5 +19,7 @@ for(const e of d.su_kien||[]){const t=e.id||e.ten;
  if(e.trang_thai&&!['huy','doi'].includes(e.trang_thai))bao(t+': trang_thai sai');
  if(!Array.isArray(e.nguon)||!e.nguon.length||e.nguon.some(x=>x.length!==2||!/^https:\/\//.test(x[1])))bao(t+': cần nguồn [tên, link https]');
  if(/<|>/.test(JSON.stringify(e)))bao(t+': không dùng thẻ HTML');
+ for(const k of['nghe_si','chuong_trinh'])if(e[k]&&(!Array.isArray(e[k])||!e[k].length||e[k].some(x=>typeof x!=='string'||!x.trim()||x.length>(k==='nghe_si'?45:90))))bao(t+': '+k+' phải là mảng dòng ngắn');
+ if(e.nghe_si&&new Set(e.nghe_si).size<e.nghe_si.length)bao(t+': nghe_si trùng tên');
  if((e.mo_ta||'').length>330)bao(t+': mo_ta quá dài');}
 if(loi.length){console.error(loi.join('\n'));process.exit(1)}console.log('OK,',d.su_kien.length,'sự kiện');

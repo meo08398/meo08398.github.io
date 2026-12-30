@@ -30,6 +30,8 @@
 .gon{display:block;border-top:3px solid var(--vien);padding-top:12px}.gon .o,.gon .mt{display:none}.gon .nd h3{font-size:17px}.gon .nd p{font-size:14.5px}
 #kv-xa>h3,.phu>h3{font-size:22px}
 .trong{margin-top:32px;padding:28px;background:var(--xam);border-radius:var(--r)}
+.tim{display:none;margin-top:22px;max-width:520px}.js .tim{display:block}.tim label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}.tim input{width:100%;min-height:48px;padding:8px 16px;border:1.5px solid #b9c6cb;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.ns b{font-weight:700}.ct{font-size:15px;margin-top:2px}.ct>summary{cursor:pointer;font-weight:700;padding-block:8px;width:fit-content}.ct ul{margin:0 0 6px;padding-left:18px;list-style:disc}.ct li{padding:2px 0;border:0}.tomtat .ct>summary{padding:8px 0;position:static;list-style:revert}.tomtat .ct>summary::after{content:none}.tomtat .ct>summary::-webkit-details-marker{display:revert}.tomtat [open]>summary .ns{display:none}.tomtat summary .ns{color:var(--ink);font-weight:700}
 /* Lịch tháng */
 #lich{padding-top:56px}.lich{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:28px;align-items:start}
 .thang{position:sticky;top:96px}.dt{display:flex;align-items:center;justify-content:space-between}.dt h3{font:700 27px/1.2 Fraunces,Georgia,serif}

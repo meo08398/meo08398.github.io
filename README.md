@@ -35,6 +35,10 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 - Xem thử một ngày khác: thêm `?ngay=2027-02-01` vào địa chỉ
 
 Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, trien-lam, gia-dinh, the-thao, am-thuc, mua-sam, ton-giao), `khu`, `tu`, `den`, `dia_diem`, `mo_ta`, `nguon` và tùy chọn `gio`, `gia`, `mien_phi`, `ban_do`, `anh`, `noi_bat`, `nhan_hang` (tên nhãn hàng hoặc trung tâm thương mại tổ chức, để lọc riêng), `chua_ro_den` (true khi chưa công bố ngày kết thúc: `den` chỉ là hạn phải kiểm tra lại, trang không hiện ngày đó), `het` (giờ kết thúc, sau đó tự ẩn), `trang_thai` (`doi` hoặc `huy`).
+- `gio`: khung giờ đầu và cuối, như `19:00–22:30`. Chỉ biết giờ bắt đầu thì ghi `Từ 19:00`; nguồn ghi dự kiến thì thêm `(dự kiến)`. Bỏ trống thì trang tự ghi "chưa công bố giờ"
+- `nghe_si`: mảng tên người biểu diễn hoặc khách mời, người nổi tiếng nhất đứng đầu vì tên đó thành hashtag. Chỉ ghi người được công bố cho đúng đêm ở đúng thành phố đó. Người xem tìm được theo tên này. Sự kiện `am-nhac` bỏ trống thì trang tự ghi "Nghệ sĩ: chưa công bố"
+- `chuong_trinh`: mảng dòng ngắn dưới 90 ký tự, có giờ thì ghi `20:30: bắt đầu biểu diễn`
+- Đêm nhạc nằm trong lễ hội nhiều ngày, hoặc các vở kịch khác diễn viên, thì tách thành mục riêng đúng ngày để tên nghệ sĩ không hiện sang ngày khác
 `khu` quyết định vị trí: `trung-tam` (Quận 1 cũ, nổi bật nhất), `lan-can` (phần còn lại của thành phố), `xa` (Bình Dương, Vũng Tàu, Cần Giờ, Côn Đảo, xếp phụ). Ba sự kiện `trung-tam` đầu tiên có `noi_bat` và `anh` được hiện ảnh lớn.
 
 ## Trang xu hướng (`xu-huong/`)

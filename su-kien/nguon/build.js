@@ -31,6 +31,7 @@ fs.writeFileSync('su-kien/index.html',`<!DOCTYPE html>
 <div class="ngay" id="ngay" aria-live="polite" hidden></div></div></div></section>
 <section id="sap-toi"><div class="in"><h2>Đang và sắp diễn ra</h2><p class="lead"><span id="dem" aria-live="polite"></span></p>
 <noscript><p class="trong">Trang cần JavaScript để lọc sự kiện theo ngày hôm nay.</p></noscript>
+<form class="tim" role="search"><label for="tim">Tìm nghệ sĩ hoặc sự kiện</label><input type="search" id="tim" list="ds-ten" placeholder="Ví dụ: SOOBIN, Quang Hùng MasterD" autocomplete="off" enterkeyhint="search"><datalist id="ds-ten"></datalist></form>
 <div class="loc" id="loc" role="group" aria-label="Lọc theo loại sự kiện"></div>
 <div class="kv" id="kv-tt" hidden><h3>Trung tâm thành phố</h3><p>Khu Quận 1 cũ: Nguyễn Huệ, bến Bạch Đằng, Bến Thành.</p><ul class="to-luoi" id="tt-to"></ul><ul class="ds" id="tt-nho"></ul></div>
 <div class="kv" id="kv-lc" hidden><h3>Quanh trung tâm</h3><p>Chợ Lớn, Thủ Thiêm, Phú Mỹ Hưng và các khu còn lại trong thành phố.</p><ul class="ds"></ul></div>

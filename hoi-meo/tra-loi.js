@@ -52,7 +52,7 @@ const traMot=(cau,luc,bodau)=>{
   // ---- Thẻ kết quả
   const theDia=p=>({loai:'dia',id:p.id,ten:p.ten,dong:[p.khu,p.tom],duong:p.duong});
   const theDu=p=>({loai:'dia',id:p.id,ten:p.ten,dong:[p.mo_ta],muc:[['Ở đâu',p.dc],['Giờ',p.gio],['Vé',p.ve]],duong:p.duong});
-  const theSk=e=>({loai:'sk',ten:e.ten,dong:[(e.chua_ro_den?(e.a<=nay?'Đang mở cửa':'Từ '+dm(e.a)):khoang(e.a,e.b))+(e.gio?' · '+e.gio:''),e.dia_diem,e.mien_phi?'Miễn phí':e.gia?'Giá: '+e.gia:''].filter(Boolean),duong:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||e.dia_diem+', TP Hồ Chí Minh'),nguon:(e.nguon||[])[0]});
+  const theSk=e=>({loai:'sk',ten:e.ten,dong:[(e.chua_ro_den?(e.a<=nay?'Đang mở cửa':'Từ '+dm(e.a)):khoang(e.a,e.b))+(e.gio?' · '+e.gio:''),e.nghe_si?'Nghệ sĩ: '+e.nghe_si.slice(0,5).join(', ')+(e.nghe_si.length>5?'...':''):'',e.dia_diem,e.mien_phi?'Miễn phí':e.gia?'Giá: '+e.gia:''].filter(Boolean),duong:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||e.dia_diem+', TP Hồ Chí Minh'),nguon:(e.nguon||[])[0]});
   const le=D.le_hoi.map(l=>{const x=lanToi(l.q,nay);return{...l,dia_diem:l.noi,a:x[0],b:x[1],loai:l.nhom==='dan-gian'?'le-hoi':'ton-giao',le:1,gio:'',nguon:l.nguon?[l.nguon]:[]}});
   const sk=[...D.su_kien.filter(e=>e.trang_thai!=='huy').map(e=>({...e,a:so(e.tu),b:so(e.den)})),...le.filter(l=>!l.q.thang)].filter(e=>e.b>=nay&&!(e.het&&Date.parse(e.het)<luc));
   const KHU={'trung-tam':0,'lan-can':1,'xa':2};
@@ -71,11 +71,11 @@ const traMot=(cau,luc,bodau)=>{
 
   // ---- Tìm sự kiện theo tên, nhãn hàng, nơi tổ chức. Từ hiếm nặng hơn từ hay gặp
   const tu=s=>{const x=gon(s);return new Set((bodau?bo(x):x).trim().split(' '))};
-  const ho=sk.map(e=>({e,t:tu(e.ten+' '+(e.nhan_hang||'')),n:tu(e.dia_diem)}));
+  const ho=sk.map(e=>({e,t:tu(e.ten+' '+(e.nhan_hang||'')+' '+(e.nghe_si||[]).join(' ')),n:tu(e.dia_diem)}));
   const bo_=bodau?NOI0:NOI,con=CHUNG.reduce((s,k)=>s.replace(' '+(bodau?bo(k):k)+' ',' | '),q),chu=[...new Set(con.trim().split(' '))].filter(x=>x&&x!=='|'&&!bo_.has(x)&&!/^\d{1,2}(\/\d+)*$/.test(x));
   const nang=x=>Math.log(1+ho.length/(1+ho.filter(h=>h.t.has(x)||h.n.has(x)).length)),tong=chu.reduce((s,x)=>s+nang(x),0);
   // Hai chữ đi liền nhau (Quốc Thiên, Nguyễn Huệ) khớp thì bỏ các kết quả chỉ trùng từng chữ rời
-  const doi=chu.slice(1).map((x,i)=>' '+chu[i]+' '+x+' ').filter(x=>q.includes(x)),cap=e=>{const x=gon(e.ten+' '+(e.nhan_hang||'')+' '+e.dia_diem),y=bodau?bo(x):x;return doi.some(k=>y.includes(k))};
+  const doi=chu.slice(1).map((x,i)=>' '+chu[i]+' '+x+' ').filter(x=>q.includes(x)),cap=e=>{const x=gon(e.ten+' '+(e.nhan_hang||'')+' '+(e.nghe_si||[]).join(' , ')+' '+e.dia_diem),y=bodau?bo(x):x;return doi.some(k=>y.includes(k))};
   const tim=nguong=>!tong?[]:ho.map(h=>({e:h.e,d:chu.reduce((s,x)=>s+(h.t.has(x)?nang(x):h.n.has(x)?nang(x)*.97:0),0)/tong})).filter(x=>x.d>=nguong).sort((a,b)=>b.d-a.d).filter((x,_,xs)=>xs[0].d<.95||x.d>=.95).filter((x,_,xs)=>!xs.some(z=>cap(z.e))||cap(x.e));
 
   const danhSach=(xs,dau,het)=>{
