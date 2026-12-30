@@ -10,7 +10,7 @@ const chay=function(MA){
   // Link riêng cho bài đăng: ?b=fb-tet-nguyen-hue. Hai chữ đầu là nền tảng, phần sau là tên bài. Đếm xong thì bỏ khỏi địa chỉ
   const u=new URL(location.href),b=(u.searchParams.get('b')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,60);
   if(b){const n={fb:'facebook',zl:'zalo',tt:'tiktok',yt:'youtube',ig:'instagram',th:'threads'}[b.split('-')[0]];
-    cd.campaign_source=n||'link-rieng';cd.campaign_medium=n?'social':'referral';cd.campaign_name=b;
+    cd.page_location=location.origin+location.pathname+'?utm_source='+(n||'link-rieng')+'&utm_medium='+(n?'social':'referral')+'&utm_campaign='+b;
     u.searchParams.delete('b');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}
   gtag('config',MA,cd);
   // Lượt bấm: chỉ ghi tên nội dung được bấm

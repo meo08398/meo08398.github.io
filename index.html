@@ -11,7 +11,7 @@ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(argu
 const cd={allow_google_signals:false,allow_ad_personalization_signals:false};
 const u=new URL(location.href),b=(u.searchParams.get('b')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,60);
 if(b){const n={fb:'facebook',zl:'zalo',tt:'tiktok',yt:'youtube',ig:'instagram',th:'threads'}[b.split('-')[0]];
-cd.campaign_source=n||'link-rieng';cd.campaign_medium=n?'social':'referral';cd.campaign_name=b;
+cd.page_location=location.origin+location.pathname+'?utm_source='+(n||'link-rieng')+'&utm_medium='+(n?'social':'referral')+'&utm_campaign='+b;
 u.searchParams.delete('b');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}
 gtag('config',MA,cd);
 document.addEventListener('click',e=>{
