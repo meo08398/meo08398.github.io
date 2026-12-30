@@ -65,7 +65,7 @@ const ve=d=>{
   $('#o-so').replaceChildren(...o.map(([a,b,e,k])=>{const x=tao('div','the '+(k||'')),dd=tao('dd','',b);dd.append(tao('small','',e));x.append(tao('dt','',a),dd);return x}));
   cot('#xem-ngay',d.ngay,1,'Lượt xem');cot('#nguoi-ngay',d.ngay,2,'Người xem');
   xep('#trang',d.trang,x=>TRANG[x[0]]||x[0],'lượt');xep('#nguon',d.nguon,x=>NGUON[x[0]]||x[0],'lần');
-  xep('#noi',d.noi,([a,b])=>(NOI[a]||a)+(b&&b!=='Vietnam'&&b!=='(not set)'?`, ${b}`:''),'người');xep('#may',d.may,x=>MAY[x[0]]||x[0],'người');
+  xep('#noi',d.noi,([a,b])=>(NOI[a]||a)+(b&&b!=='Vietnam'&&b!=='(not set)'&&b!==a?`, ${b}`:''),'người');xep('#may',d.may,x=>MAY[x[0]]||x[0],'người');
   $('#hang').replaceChildren(...[...d.ngay].reverse().map(([a,b,e])=>{const r=tao('tr');r.append(tao('td','',`${ngayChu(a)}/${a.slice(0,4)}`),tao('td','',so(b)),tao('td','',so(e)));return r}));
 };
 
