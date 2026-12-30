@@ -36,6 +36,19 @@ Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ
 - Chỉ ghi giờ, giá, tuyến đọc được ở nguồn chính thức hoặc báo. Không tìm được thì bỏ, không đoán
 - Mỗi tối chủ nhật soát lại: giờ và giá metro, tuyến buýt được miễn vé (đang tới hết 31/12/2027), tuyến 109 và 152 đón ở nhà ga nào, bảng giờ buýt sông (ảnh trên saigonwaterbus.com/lich-khoi-hanh), giá xe đạp TNGo. Ngày lễ có giờ riêng hoặc miễn vé thì ghi vào `metro.bao`, có `den` để tự ẩn; hết hạn thì thay bằng thông báo mới, không có thì giữ nguyên vì trang đã tự ẩn
 
+## Gần bạn lúc này (`gan-ban.js`)
+
+Chủ trang yêu cầu (30/12/2026): định vị người xem và gợi ý chỗ gần nhất hợp với giờ đang xem.
+
+- Nút nằm đầu bảng Menu ở mọi trang và ngay dưới ảnh bìa trang du lịch. `gan-ban.js`, `gan-ban.css` và dữ liệu chỉ tải khi bấm
+- **Vị trí:** chỉ hỏi khi người xem bấm nút, chỉ nằm trong bộ nhớ của trang đang mở. Không gửi đi, không lưu, không ghi vào Google Analytics; lượt bấm trong bảng này cũng không ghi tên chỗ (`nguon/do-luong.js`), vì tên chỗ gần nhất cho biết người xem đang ở đâu. Không cho phép vị trí hoặc ở xa hơn 25 km thì tính từ Nhà hát Thành phố
+- Dữ liệu: địa điểm từ `nguon/build.js` và `nguon/toa-do.json`, chỗ chơi từ `nguon/vui.json` (hai phần này ghi ra `gan-ban.json`), quán ăn đọc thẳng `mon` trong `xu-huong.json`, sự kiện đọc thẳng `su-kien.json`
+- **Cập nhật hằng ngày phải làm thêm hai việc**, lệnh kiểm tra báo lỗi nếu thiếu:
+  - Sự kiện ở nơi mới: thêm tọa độ vào `su-kien/noi.json`, dạng `"Tên nơi": [vĩ độ, kinh độ]`, tên là một đoạn có trong `dia_diem`. Lấy tọa độ: tìm nơi đó trên Google Maps, bấm chuột phải vào ghim. Tìm không ra thì ghi `null`, sự kiện đó không hiện trong bảng này. Sự kiện khu `xa` không cần
+  - Quán mới trong `mon`: thêm `toa_do` như trên, và `gio` dạng `6:00–21:30`
+- Giờ được đọc từ chính trường `gio`. Đọc được: `10:00–21:00`, hai khung `8:00–11:30 và 13:30–17:00`, `nghỉ thứ Hai`, qua nửa đêm `19:00–1:00`, `Từ 8:00`, giờ kèm ngày `19:00 ngày 2/2`, `Trưng bày ngoài trời`. Ghi "chưa công bố giờ" thì không hiện, vì trang không đoán giờ
+- Xem thử giờ khác: thêm `?luc=2027-01-02T00:40` vào địa chỉ rồi bấm nút
+
 ## Ăn uống và buổi tối ở trang du lịch
 
 - Mục Ăn uống lấy thẳng từ `mon` trong `xu-huong/xu-huong.json`: chạy `node xu-huong/nguon/build.js` là trang du lịch dựng lại theo

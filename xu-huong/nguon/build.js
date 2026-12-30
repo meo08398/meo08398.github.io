@@ -9,6 +9,7 @@ const GOC='https://meo08398.github.io/',U=GOC+'xu-huong/';
 const T='Top xu hướng hiện tại: từ khóa, bài hát, ca sĩ, phim, show, quán hot',H='Top xu hướng hiện tại',D='Từ khóa hot, tin nổi bật, trend mạng xã hội, top bài hát, ca sĩ được fan quan tâm, show, phim chiếu rạp, món và quán hot gần trung tâm TP.HCM. Có lý do vì sao hot, bài mẫu và hashtag cho TikTok, Facebook, Instagram, YouTube, Threads.';
 const h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8),g=f=>'../'+f+'?v='+h(f),s=f=>f+'?v='+h('xu-huong/'+f);
 const e=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const SAO=require('../../nguon/sao.js'),GB=require('../../gan-ban.js');
 const ANH={'phao-hoa':['../su-kien/phao-hoa-nho.webp',760,1139,'Pháo hoa nổ trên đỉnh tòa Bitexco, soi bóng xuống sông Sài Gòn','50% 24%',{tg:'trungydang',page:'https://commons.wikimedia.org/wiki/File:Ban_phao_hoa_giao_thua_,_2015._Saigon_vietnam_-_panoramio.jpg',L:'CC BY 3.0',lu:'https://creativecommons.org/licenses/by/3.0'}]};
 for(const[k,a]of Object.entries(anh))ANH[k]=[`../anh/${k}-nho.webp`,640,Math.round(640*a.h/a.w),a.alt,a.pos||'50% 50%',a];
 
@@ -53,7 +54,7 @@ if(d.bai_hat.bang.length!==10)bao('bai_hat.bang cần đúng 10 bài');giam(d.ba
 for(const x of d.fan.bang){if(x.den&&!ngay(x.den))bao(x.ten+': den sai');dai(x,'danh',32);dai(x,'tom',170);ktNguon(x.ten,x.nguon)}ktNguon('fan.dan_dau',[d.fan.dan_dau.nguon]);if(!ngay(d.fan.dan_dau.ngay)||!ngay(d.fan.dan_dau.den))bao('fan.dan_dau: ngày sai');
 if(!/^\d{4}-\d\d$/.test(d.show.thang)||d.show.thang>=d.cap_nhat.slice(0,7))bao('show.thang là tháng đã trọn');if(d.show.bang.length!==10)bao('show.bang cần đúng 10 show');giam(d.show.bang,'diem','show.bang');ktNguon('show',[d.show.nguon]);for(const x of d.show.dang_chieu){dai(x,'khi',20);dai(x,'tom',130);ktNguon(x.ten,x.nguon);if(x.den&&!ngay(x.den))bao(x.ten+': den sai')}
 if(d.mon.length<4||d.mon.length>8)bao('mon cần 4–8 quán');for(const x of d.su_kien)if('gan'in x&&x.gan!==true)bao(x.ten+': gan chỉ ghi true');
-for(const x of d.mon){if(x.gan!==true)bao(x.ten+': quán phải gần trung tâm, xem quy tắc ngôi sao trong README rồi ghi gan: true');dai(x,'mon',40);dai(x,'dc',70);dai(x,'gia',40);dai(x,'tom',170);ktNguon(x.ten,x.nguon);if(!HINH[x.hinh])bao(x.ten+': hinh là một trong '+Object.keys(HINH))}
+for(const x of d.mon){if(x.gan!==true)bao(x.ten+': quán phải gần trung tâm, xem quy tắc ngôi sao trong README rồi ghi gan: true');dai(x,'mon',40);dai(x,'dc',70);dai(x,'gia',40);dai(x,'tom',170);ktNguon(x.ten,x.nguon);if(!Array.isArray(x.toa_do)||x.toa_do.length!==2||SAO.km(x.toa_do)>3)bao(x.ten+': cần toa_do [vĩ độ, kinh độ] gần trung tâm, xem README phần Gần bạn lúc này');if(!GB.khung(x.gio,'2027-01-05').length)bao(x.ten+': gio phải đọc được, dạng 6:00–21:30');if(!HINH[x.hinh])bao(x.ten+': hinh là một trong '+Object.keys(HINH))}
 for(const x of[...d.chu_de,...d.su_kien,...d.fan.bang,...d.fan.binh_chon,...d.show.dang_chieu])if(x.den&&x.den<nay10)bao(x.ten+': đã qua ngày, xóa khỏi danh sách');for(const x of d.phim.sap)if(x.tu<nay10)bao(x.ten+': đã ra rạp, bỏ khỏi phim.sap');
 if(loi.length){console.error(loi.join('\n'));process.exit(1)}
 

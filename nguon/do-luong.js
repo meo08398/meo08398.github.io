@@ -20,6 +20,7 @@ const chay=function(MA){
   gtag('config',MA,cd);
   // Lượt bấm: chỉ ghi tên nội dung được bấm
   document.addEventListener('click',e=>{
+    if(e.target.closest('#gan-ban'))return; // tên chỗ gần người xem cho biết họ đang ở đâu, nên không ghi
     const q=x=>e.target.closest(x),a=q('a'),o=q('.sk,.lh,.muc,.ruot,article'),h=o&&o.querySelector('h2,h3'),ten=h?h.textContent.trim():'';
     const ghi=(loai,t)=>t&&gtag('event','select_content',{content_type:loai,content_id:t.trim().slice(0,90)});
     if(q('.gui')||q('.go button'))return gtag('event','share',{method:'gui-link',content_type:ten?'dia-diem':'trang',item_id:ten||location.pathname});

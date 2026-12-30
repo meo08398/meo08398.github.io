@@ -12,6 +12,7 @@ const NHOM=[
 const SAO='M12 3.200l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 17l-5.400 2.900 1.100-6.100-4.500-4.200 6.100-.8z',GHIM='M12 21.500s7.500-6.500 7.500-12a7.500 7.500 0 0 0-15 0c0 5.500 7.500 12 7.500 12z';
 const SONG='M2.500 21c1.600 0 1.600-1 3.200-1s1.600 1 3.200 1 1.600-1 3.100-1 1.600 1 3.200 1 1.600-1 3.200-1 1.600 1 3.100 1',tron=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0-${2*r} 0z`;
 const HINH={
+'dinh-vi':[tron(12,12,3.2),tron(12,12,7)+'M12 2v3M12 19v3M2 12h3M19 12h3'],
 ly:['M6.500 9h11l-1.300 12H7.800z','M5.500 9h13M12.500 9 14 3h3'],
 'banh-mi':['M3.500 14.500c0-4.500 4.500-7.500 10-8 4-.4 7 1.500 7 4.500 0 4.500-5 7.500-10.500 7.500-4 0-6.500-1.300-6.500-4z','M8.500 10l2 3M12.500 8.700l2 3M6 12.700l1.500 2.500'],
 dia:[tron(12,12.5,8.5),tron(12,12.5,4.5)],
@@ -49,9 +50,11 @@ const hinh=k=>{const[a,b]=HINH[k];return`<svg viewBox="0 0 24 24" aria-hidden="t
 const BA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></svg>';
 // Nút trên thanh điều hướng, đặt ngay sau logo
 const nut=`<button type="button" class="mn-mo" aria-haspopup="dialog" aria-controls="menu">${BA}<span>Menu</span></button>`;
+// Nút mở "Gần bạn lúc này" (gan-ban.js). Tệp chỉ tải khi bấm, menu.js lo phần đó. ngay: hỏi vị trí luôn, chỉ dùng khi cạnh nút có câu nói rõ
+const gan=(lop,chu='Gần bạn lúc này',phu='Chỗ đang mở và sự kiện đang diễn ra',ngay)=>`<button type="button" class="${lop}" data-gan="/gan-ban.js?v=${h('gan-ban.js')}" data-kieu="/gan-ban.css?v=${h('gan-ban.css')}"${ngay?' data-ngay="1"':''}><i>${hinh('dinh-vi')}</i><span><b>${chu}</b>${phu?`<small>${phu}</small>`:''}</span></button>`;
 // Bảng Menu. trang: '' (du lịch), 'su-kien/', 'xu-huong/', 'bi-quyet/', 'di-lai/'
 const bang=trang=>{const goc=trang?'../':'',di=(t,p)=>t===trang?'#'+(p||'top'):goc+t+(p&&p!=='top'?'#'+p:'')||'./';
  return`<dialog id="menu" class="mn" aria-labelledby="mn-ten"><div class="mn-dau"><h2 id="mn-ten">Bạn cần tìm gì?</h2></div>
-<div class="mn-ruot">${NHOM.map(([ten,mau,ds],i)=>`<div class="mn-nhom mn-${mau}"><h3 id="mn-${i}">${ten}</h3><ul aria-labelledby="mn-${i}">${ds.map(([a,k,t,p])=>`<li><a href="${di(t,p)}"><i>${hinh(k)}</i>${a}</a></li>`).join('')}</ul></div>`).join('')}</div>
+<div class="mn-ruot">${gan('mn-gan')}${NHOM.map(([ten,mau,ds],i)=>`<div class="mn-nhom mn-${mau}"><h3 id="mn-${i}">${ten}</h3><ul aria-labelledby="mn-${i}">${ds.map(([a,k,t,p])=>`<li><a href="${di(t,p)}"><i>${hinh(k)}</i>${a}</a></li>`).join('')}</ul></div>`).join('')}</div>
 <button type="button" class="mn-dong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Đóng menu</span></button></dialog><script src="${goc}menu.js?v=${h('menu.js')}" defer></script>`};
-module.exports={nut,bang,hinh,NHOM};
+module.exports={nut,bang,hinh,gan,NHOM};

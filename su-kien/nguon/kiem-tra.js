@@ -7,7 +7,8 @@ const NN=require('../../ngon-ngu/en.js'),an=[];
 const ngay=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 if(isNaN(Date.parse(d.cap_nhat))||!/\+07:00$/.test(d.cap_nhat))bao('cap_nhat phải là giờ Việt Nam, dạng 2027-01-05T06:00:00+07:00');
 if(!Array.isArray(d.su_kien)||!d.su_kien.length)bao('danh sách trống');
-const id=new Set(),ten=new Set();
+// Gần bạn lúc này: mỗi nơi tổ chức cần có tọa độ trong su-kien/noi.json (hoặc null khi thật sự không tìm được)
+const GB=require('../../gan-ban.js'),NOI=JSON.parse(fs.readFileSync('su-kien/noi.json'));const id=new Set(),ten=new Set();
 for(const e of d.su_kien||[]){const t=e.id||e.ten;
  for(const k of['id','ten','loai','khu','tu','den','dia_diem','mo_ta'])if(!e[k]||typeof e[k]!=='string')bao(t+': thiếu '+k);
  for(const k in e)if(!TRUONG.includes(k))bao(t+': trường lạ '+k);
@@ -29,6 +30,7 @@ for(const e of d.su_kien||[]){const t=e.id||e.ten;
  // Tiếng Anh: thiếu thì sự kiện không hiện ở bản tiếng Anh, chỉ cảnh báo chứ không chặn
  if(e.en&&(typeof e.en!=='object'||Object.keys(e.en).some(k=>!['ten','mo_ta','gio','gia','dia_diem','chuong_trinh'].includes(k))))bao(t+': en chỉ gồm ten, mo_ta và tùy chọn gio, gia, dia_diem, chuong_trinh, hoặc ghi false');
  else{const th=NN.THIEU(e);if(e.en!==false&&th.length)an.push('  - '+t+': thiếu '+th.join(', '))}
+ if(e.khu!=='xa'&&!e.chua_ro_noi&&GB.timNoi(NOI,e)===undefined)bao(t+': thêm tọa độ của "'+e.dia_diem.split(',')[0]+'" vào su-kien/noi.json, xem README phần Gần bạn lúc này');
  if((e.mo_ta||'').length>330)bao(t+': mo_ta quá dài');}
 if(loi.length){console.error(loi.join('\n'));process.exit(1)}if(an.length)console.warn('CẢNH BÁO: '+an.length+' sự kiện đang bị ẩn ở bản tiếng Anh:\n'+an.join('\n'));
 console.log('OK,',d.su_kien.length,'sự kiện,',d.su_kien.filter(e=>!NN.THIEU(e).length).length,'có tiếng Anh');

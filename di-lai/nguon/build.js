@@ -21,7 +21,7 @@ const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>
 const ng=x=>`<p class="lk">${x.nguon.map(([a,u])=>`<a href="${e(u)}" target="_blank" rel="noopener">Nguồn: ${e(a)}</a>`).join('')}</p>`;
 const y=ds=>`<dl>${ds.map(([a,b])=>`<dt>${e(a)}</dt><dd>${e(b)}</dd>`).join('')}</dl>`;
 const dau=(x,i)=>`<div class="dl-dau"><i>${menu.hinh(i)}</i><div><h2>${e(x.ten)}</h2><p class="lead">${e(x.tom)}</p></div></div>`;
-const NOI=JSON.parse(fs.readFileSync('hoi-meo/du-lieu.json')).dia,tenNoi=Object.fromEntries([...NOI.map(x=>[x.id,x.ten]),...d.toi_noi.them]);
+const NOI=JSON.parse(fs.readFileSync('hoi-meo/du-lieu.json')).dia,tenNoi=Object.fromEntries([...NOI.map(x=>[x.id,x.ten]),...d.toi_noi.them,...TU.diem.map(x=>[x,d.tuyen.diem[x][0]])]);
 const duong=(id,them)=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent((tenNoi[id]||id)+', TP Hồ Chí Minh')+(them||'&travelmode=walking');
 const trong=new Set(NOI.map(x=>x.id)),lien=(id,chu)=>trong.has(id)?`<a href="../#${id}">${e(chu)}</a>`:e(chu);
 
