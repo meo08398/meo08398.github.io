@@ -179,50 +179,6 @@
    ]
   ]
  },
- "Phim Avengers: Ngày tận thế": {
-  "tt": [
-   "Quay mặt lúc bước ra khỏi rạp, chấm điểm bằng ngón tay, không tiết lộ nội dung.",
-   "Chấm điểm Avengers: Ngày tận thế trong 10 giây, không tiết lộ nội dung. Bạn cho mấy điểm?",
-   [
-    "avengers",
-    "doomsday",
-    "reviewphim"
-   ]
-  ],
-  "fb": [
-   "Bài so sánh hai phim đang chiếu, hỏi người xem chọn phim nào.",
-   "Cuối tuần này xem gì? Avengers: Ngày tận thế đang đứng đầu phòng vé Việt với hơn 151 tỷ đồng, phim Việt “Huyết thống” xếp thứ hai. Bạn chọn phim nào? Nhớ đừng kể nội dung nhé!",
-   [
-    "reviewphim",
-    "phimviet"
-   ]
-  ],
-  "ig": [
-   "Ảnh cầm vé trước rạp hoặc ảnh trượt chấm điểm hình, tiếng, truyện.",
-   "Vé đã xé, cảm xúc chưa nguôi 🎬 Chấm điểm phim ở bình luận, không kể nội dung nha.",
-   [
-    "avengers",
-    "doomsday",
-    "phimchieurap"
-   ]
-  ],
-  "yt": [
-   "Video dọc: nên xem lại phim nào trước khi ra rạp, theo ý của bạn.",
-   "Xem gì trước khi ra rạp xem Avengers: Ngày tận thế?",
-   [
-    "avengers",
-    "doomsday",
-    "Shorts"
-   ]
-  ],
-  "th": [
-   "Mở cuộc tranh luận nhẹ, nhắc mọi người giấu nội dung phim.",
-   "Avengers phần này có đáng tiền vé không? Trả lời có hoặc không thôi, đừng kể nội dung.",
-   [
-    "Avengers"
-   ]
-  ]
- },
  "Lịch nghỉ Tết Nguyên đán": {
   "tt": [
    "Lật từng tờ lịch từ 4/2 đến 10/2, mỗi ngày một việc muốn làm.",
@@ -269,7 +225,7 @@
  "Giá vàng": {
   "tt": [
    "Quay bảng giá, chữ lớn ghi rõ ngày giờ. Chỉ đưa tin, không khuyên mua bán.",
-   "Vàng SJC sáng 30/12: mua vào 130,4, bán ra 134,4 triệu đồng một lượng. Nhà bạn hay mua vàng dịp nào?",
+   "Vàng SJC sáng 31/12: mua vào 129,2, bán ra 133,2 triệu đồng một lượng. Nhà bạn hay mua vàng dịp nào?",
    [
     "giavang",
     "vangsjc"
@@ -277,7 +233,7 @@
   ],
   "fb": [
    "Ảnh ghi giá và ngày giờ, đăng cùng một khung giờ mỗi sáng để người xem quen.",
-   "Giá vàng SJC sáng 30/12:\n• Mua vào: 130,4 triệu đồng một lượng\n• Bán ra: 134,4 triệu đồng một lượng\nGiá thay đổi trong ngày, xem lại tại tiệm trước khi giao dịch.",
+   "Giá vàng SJC sáng 31/12:\n• Mua vào: 129,2 triệu đồng một lượng\n• Bán ra: 133,2 triệu đồng một lượng\nGiá thay đổi trong ngày, xem lại tại tiệm trước khi giao dịch.",
    [
     "giavang"
    ]
@@ -305,50 +261,6 @@
    "Món vàng đầu tiên bạn tự mua là khi nào?",
    [
     "Giá vàng"
-   ]
-  ]
- },
- "Nắng nóng trở lại TP.HCM": {
-  "tt": [
-   "Quay cảnh bước từ ngoài nắng vào chỗ mát, làm 3 lần ở 3 nơi.",
-   "Sài Gòn lên 35–36 độ rồi. 3 chỗ trốn nắng ngay trung tâm, chỗ nào bạn hay tới?",
-   [
-    "saigon",
-    "nangnong",
-    "dichoisaigon"
-   ]
-  ],
-  "fb": [
-   "Danh sách chỗ chơi trong nhà, phù hợp nhóm cha mẹ có con nhỏ.",
-   "Dự báo TP.HCM lên 35–36 độ từ 30/12. Đi chơi ngoài trời nên chọn sáng sớm hoặc chiều tối, nhớ mang nước và mũ.\nBạn biết chỗ nào mát ở trung tâm? Chỉ cho mọi người với!",
-   [
-    "thoitiet",
-    "saigon"
-   ]
-  ],
-  "ig": [
-   "Ảnh ly nước mát trên nền phố nắng, màu tươi.",
-   "36 độ và một ly nước sâm 🧊 Quán nước ruột của bạn ở đâu?",
-   [
-    "saigon",
-    "nangnong",
-    "saigonfood"
-   ]
-  ],
-  "yt": [
-   "Video dọc đi thử 3 chỗ mát, ghi địa chỉ trên màn hình.",
-   "3 chỗ trốn nắng ở trung tâm Sài Gòn",
-   [
-    "saigon",
-    "nangnong",
-    "Shorts"
-   ]
-  ],
-  "th": [
-   "Một câu đùa về thời tiết.",
-   "Tháng 12 ở Sài Gòn: sáng nghĩ là mùa đông, trưa biết mình nhầm.",
-   [
-    "Sài Gòn"
    ]
   ]
  },
@@ -613,50 +525,6 @@
    ]
   ]
  },
- "Ảnh tuyết rơi ở Sa Pa là ảnh AI": {
-  "tt": [
-   "Đưa hai ảnh cạnh nhau, đố người xem tấm nào là AI rồi giải đáp.",
-   "Tấm tuyết rơi trắng Sa Pa hóa ra là ảnh AI, người đăng bị phạt 12,5 triệu đồng. Trước khi bấm chia sẻ, nhớ xem nguồn chính thức. Bạn có từng bị ảnh AI lừa chưa?",
-   [
-    "sapa",
-    "anhAI",
-    "dulich"
-   ]
-  ],
-  "fb": [
-   "Bài nhắc nhau ngắn, hợp nhóm du lịch và nhóm gia đình.",
-   "Ảnh Sa Pa tuyết rơi trắng xóa là ảnh AI, người đăng bị phạt 12,5 triệu đồng.\nTrước khi đặt vé đi săn tuyết:\n• Xem dự báo thời tiết chính thức\n• Hỏi nơi mình sẽ ở\n• Đừng chia sẻ ảnh chưa rõ nguồn\nGắn tên người hay rủ đi Sa Pa vào đây nhé!",
-   [
-    "sapa",
-    "dulich"
-   ]
-  ],
-  "ig": [
-   "Bài ảnh trượt: ảnh Sa Pa bạn tự chụp, ghi rõ ngày chụp.",
-   "Sa Pa thật, không cần thêm tuyết ☁️ Ảnh tự chụp, không AI.",
-   [
-    "sapa",
-    "dulich",
-    "vietnam"
-   ]
-  ],
-  "yt": [
-   "Video dọc chỉ 3 điểm cần soi khi gặp ảnh lạ.",
-   "Ảnh Sa Pa tuyết rơi là AI: 3 cách kiểm tra trước khi chia sẻ",
-   [
-    "sapa",
-    "anhAI",
-    "Shorts"
-   ]
-  ],
-  "th": [
-   "Một câu đùa nhẹ về ảnh AI.",
-   "Năm nay đi săn tuyết phải săn thêm một thứ: ảnh thật.",
-   [
-    "Sa Pa"
-   ]
-  ]
- },
  "Bài hát tiễn năm 2026": {
   "tt": [
    "Quay màn hình lúc gõ tìm, rồi chuyển sang clip trong năm theo nhạc.",
@@ -736,6 +604,93 @@
    "Mục tiêu 2027 của tôi gói trong đúng ba chữ. Của bạn thì sao?",
    [
     "Năm mới"
+   ]
+  ]
+ },
+ "Ăn 12 quả nho đêm giao thừa": {
+  "tt": [
+   "Quay một lần, để đồng hồ 36 giây chạy trên góc màn hình. Chọn nho nhỏ, không hạt, đừng cố nuốt nhanh.",
+   "12 quả nho, 36 giây, 12 điều ước. Bạn ăn kịp tới quả thứ mấy? Nhai kỹ nha, trễ một nhịp cũng không sao.",
+   [
+    "12quanho",
+    "giaothua",
+    "countdown"
+   ]
+  ],
+  "fb": [
+   "Ảnh đĩa 12 quả nho kèm danh sách điều ước, rủ người xem viết tiếp.",
+   "Giao thừa này nhà mình thử ăn 12 quả nho, mỗi tiếng chuông một quả, một điều ước.\nMẹo nhỏ: chọn nho nhỏ, không hạt, vỏ mỏng, và cứ ăn từ tốn cho an toàn.\nĐiều ước đầu tiên của bạn là gì?",
+   [
+    "giaothua"
+   ]
+  ],
+  "ig": [
+   "Ảnh trượt: đĩa nho, chỗ ngồi dưới gầm bàn, ảnh cả nhóm lúc 0:00.",
+   "12 quả nho cho 12 tháng 🍇 Lưu lại để nhớ mình đã ước gì.",
+   [
+    "12quanho",
+    "giaothua",
+    "newyear"
+   ]
+  ],
+  "yt": [
+   "Video dọc kể nguồn gốc tục ăn nho, cuối video thử ăn thật.",
+   "Vì sao nhiều người ăn 12 quả nho lúc giao thừa?",
+   [
+    "giaothua",
+    "12quanho",
+    "Shorts"
+   ]
+  ],
+  "th": [
+   "Hỏi một câu dễ trả lời.",
+   "Nếu chỉ được một quả nho, một điều ước cho năm mới, bạn ước gì?",
+   [
+    "Giao thừa"
+   ]
+  ]
+ },
+ "Thời tiết TP.HCM dịp Tết Dương lịch": {
+  "tt": [
+   "Quay cảnh bước từ ngoài nắng vào chỗ mát, làm 3 lần ở 3 nơi.",
+   "Nghỉ lễ Sài Gòn nắng 31–34 độ, đêm không mưa. 3 chỗ trốn nắng ngay trung tâm, chỗ nào bạn hay tới?",
+   [
+    "saigon",
+    "thoitiet",
+    "dichoisaigon"
+   ]
+  ],
+  "fb": [
+   "Danh sách việc nên làm theo buổi, hợp nhóm cha mẹ có con nhỏ.",
+   "Dự báo Nam Bộ từ 31/12 đến 3/1: ngày nắng, đêm không mưa, cao nhất phần lớn 31–34 độ.\n• Sáng sớm, chiều tối: đi dạo, chụp ảnh\n• Trưa: vào chỗ mát, uống đủ nước\nNhà bạn định đi đâu mấy ngày lễ?",
+   [
+    "thoitiet",
+    "saigon"
+   ]
+  ],
+  "ig": [
+   "Ảnh ly nước mát trên nền phố nắng, màu tươi.",
+   "Nắng đẹp, đêm không mưa, còn thiếu mỗi bạn 🧊 Quán nước ruột của bạn ở đâu?",
+   [
+    "saigon",
+    "dichoisaigon",
+    "saigonfood"
+   ]
+  ],
+  "yt": [
+   "Video dọc đi thử 3 chỗ mát, ghi địa chỉ trên màn hình.",
+   "Nghỉ Tết Dương lịch ở Sài Gòn: 3 chỗ trốn nắng ngay trung tâm",
+   [
+    "saigon",
+    "thoitiet",
+    "Shorts"
+   ]
+  ],
+  "th": [
+   "Một câu đùa về thời tiết.",
+   "Miền Bắc mặc áo phao đón năm mới, Sài Gòn mặc áo thun mà vẫn đổ mồ hôi.",
+   [
+    "Sài Gòn"
    ]
   ]
  }
