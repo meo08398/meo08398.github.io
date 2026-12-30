@@ -79,7 +79,7 @@ const ve=d=>{
   xep('#nuoc',d.nuoc,x=>chua(NUOC,x[0]),'người');xep('#kenh',d.kenh,x=>chua(KENH,x[0]),'lần',giu);
   const bam=(id,loai)=>xep(id,(d.bam||[]).filter(x=>x.t[0]===loai).slice(0,10),x=>x[1],'lần bấm',0,'Chưa có lượt bấm nào. Bắt đầu đếm từ ngày 30/12/2026.');
   bam('#bam-dd','dia-diem');bam('#bam-sk','su-kien');bam('#bam-loc','bo-loc');bam('#bam-duong','chi-duong');
-  xep('#chia-se',d.chia_se,x=>chua(CHIA,x[0]),'lần');
+  xep('#cach-chia',d.chia_se,x=>chua(CHIA,x[0]),'lần');
   xep('#bai',(d.bai||[]).filter(x=>!/^\(|^$/.test(x.t[0])).slice(0,10),x=>{const[a,...b]=x[0].split('-');return NEN[a]&&b.length?`${b.join(' ')} (${NEN[a]})`:x[0]},'lần ghé',giu,'Chưa có ai vào từ link riêng. Tạo link ở khung bên dưới rồi dán vào bài đăng.');
   xep('#dan',(d.dan||[]).filter(x=>x.t[0]&&x.t[0]!=='(not set)'&&!x.t[0].includes('meo08398.github.io')).slice(0,10),x=>x[0].replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),'lượt');
   xep('#thu',(d.thu||[]).slice().sort((a,b)=>(+a.t[0]+6)%7-(+b.t[0]+6)%7),x=>THU[x[0]]||x[0],'lượt');xep('#hanh-dong',d.hanh_dong,x=>chua(HD,x[0]),'lần');xep('#truc-tiep',d.truc_tiep_trang,x=>chua({},x[0]),'lượt');theoGio(d);
