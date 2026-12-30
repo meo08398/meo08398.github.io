@@ -3,7 +3,7 @@
 const SO_NGAY=10,$=(s,r=document)=>r.querySelector(s),{ngay,tach,lanToi}=Lich;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const THU=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
-const LOAI={'le-hoi':'Lễ hội','am-nhac':'Âm nhạc','trien-lam':'Triển lãm, sách','gia-dinh':'Gia đình','the-thao':'Thể thao','am-thuc':'Ẩm thực','ton-giao':'Tôn giáo'};
+const LOAI={'le-hoi':'Lễ hội','am-nhac':'Âm nhạc','trien-lam':'Triển lãm, sách','gia-dinh':'Gia đình','the-thao':'Thể thao','am-thuc':'Ẩm thực','mua-sam':'Mua sắm','ton-giao':'Tôn giáo'};
 const NHOM={'dan-gian':'Lễ hội, ngày lễ lớn','chua':'Chùa, miếu','cong-giao':'Công giáo','hoi-giao':'Hồi giáo','an-giao':'Ấn giáo'};
 const thu=new URLSearchParams(location.search).get('ngay');             // ?ngay=2027-02-01 để xem thử một ngày khác
 const luc=()=>thu&&/^\d{4}-\d\d-\d\d$/.test(thu)?Date.parse(thu+'T08:00:00+07:00'):Date.now();
@@ -27,6 +27,7 @@ const muc=(e,kieu)=>{
   else o.append(el('small','',e.a<=nay?'Hôm nay':THU[t.w]),el('b','',t.d),el('small','','tháng '+t.m));
   const n=el('div','nd');
   const tag=el('p','tag');tag.append(el('span','tt',nhan(e.a,e.b)),el('span','',LOAI[e.loai]||'Sự kiện'));if(e.mien_phi)tag.append(el('span','mp','Miễn phí'));
+  if(e.nhan_hang)tag.append(el('span','','Tổ chức: '+e.nhan_hang));
   if(e.trang_thai==='doi')tag.append(el('span','bao','Đã đổi lịch'));
   n.append(tag,el('h3','',e.ten));
   const g=el('p','khi',khoang(e.a,e.b)+(e.gio?' · '+e.gio:''));
@@ -45,9 +46,10 @@ const veSapToi=()=>{
   const le=LE_HOI.filter(l=>!l.q.thang).map(l=>{const x=lanToi(l.q,nay);return{ten:l.ten,loai:l.nhom==='dan-gian'?'le-hoi':'ton-giao',khu:l.khu,a:x[0],b:x[1],gio:/âm|Giêng|Hồi/.test(l.khi)?l.khi:'',dia_diem:l.noi,ban_do:l.ban_do,mo_ta:l.mo_ta,nguon:l.nguon?[l.nguon]:[],anh:l.anh,noi_bat:!!l.lon}}).filter(e=>e.a<=het);
   const tat=[...co,...le].sort((x,y)=>Math.max(x.a,nay)-Math.max(y.a,nay)||x.b-y.b);
   const loai=[...new Set(tat.map(e=>e.loai))].sort((a,b)=>Object.keys(LOAI).indexOf(a)-Object.keys(LOAI).indexOf(b)),mp=tat.some(e=>e.mien_phi);
-  if(loc&&loc!=='mp'&&!loai.includes(loc))loc='';
-  const L=$('#loc');L.replaceChildren(...[['','Tất cả'],...(mp?[['mp','Miễn phí']]:[]),...loai.map(x=>[x,LOAI[x]||'Khác'])].map(([v,c])=>{const b=el('button','',c);b.type='button';b.setAttribute('aria-pressed',v===loc);b.onclick=()=>{loc=v;veSapToi();[...$('#loc').children].find(x=>x.getAttribute('aria-pressed')==='true').focus({preventScroll:true})};return b}));
-  const xem=tat.filter(e=>!loc||(loc==='mp'?e.mien_phi:e.loai===loc));
+  const nh=tat.some(e=>e.nhan_hang);
+  if(loc&&loc!=='mp'&&!(loc==='nh'&&nh)&&!loai.includes(loc))loc='';
+  const L=$('#loc');L.replaceChildren(...[['','Tất cả'],...(mp?[['mp','Miễn phí']]:[]),...(nh?[['nh','Nhãn hàng tổ chức']]:[]),...loai.map(x=>[x,LOAI[x]||'Khác'])].map(([v,c])=>{const b=el('button','',c);b.type='button';b.setAttribute('aria-pressed',v===loc);b.onclick=()=>{loc=v;veSapToi();[...$('#loc').children].find(x=>x.getAttribute('aria-pressed')==='true').focus({preventScroll:true})};return b}));
+  const xem=tat.filter(e=>!loc||(loc==='mp'?e.mien_phi:loc==='nh'?e.nhan_hang:e.loai===loc));
   const tt=xem.filter(e=>e.khu==='trung-tam'),to=[...co,...le].filter(e=>tt.includes(e)&&e.noi_bat&&ANH[e.anh]);
   // Ở trung tâm: tối đa ba sự kiện nổi bật có ảnh lớn, theo thứ tự trong su-kien.json; còn lại xếp thành danh sách
   const lon=to.slice(0,3),nho=tt.filter(e=>!lon.includes(e));
