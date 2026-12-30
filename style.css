@@ -82,7 +82,7 @@ article{position:relative;background:#fff;border-radius:var(--r);overflow:hidden
 .js article{box-shadow:0 1px 3px #14252e1f;transition:box-shadow .2s}.js article:hover{box-shadow:0 8px 24px #14252e2e}
 .anh{aspect-ratio:4/3;overflow:hidden;margin-bottom:14px}article>:not(.anh){margin-inline:18px}
 .khu{color:var(--do);font-weight:700;font-size:14px;margin-block:0 2px}
-h3 a{text-decoration:none}.js h3 a::after{content:"";position:absolute;inset:0}h3 a:focus-visible{outline:0}h3 a:focus-visible::after{outline:3px solid #1673c4;outline-offset:-3px;border-radius:var(--r)}
+h3 a{text-decoration:none}.js article h3 a::after{content:"";position:absolute;inset:0}.js article h3 a:focus-visible{outline:0}.js article h3 a:focus-visible::after{outline:3px solid #1673c4;outline-offset:-3px;border-radius:var(--r)}
 .sum{margin-block:6px 0;font-size:15px;color:var(--mo);line-height:1.45}.js article .more{display:none}
 dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0}dt{font-weight:700}dd{margin:0}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}.go .sang{border-color:var(--ink)}.go .sang:hover{border-color:var(--sun)}.cr{font-size:14px;color:var(--mo);line-height:1.8;margin:20px 0 0}
