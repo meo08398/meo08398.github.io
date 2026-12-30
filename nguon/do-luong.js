@@ -1,6 +1,31 @@
 // Mã đo lượt xem Google Analytics, dùng chung cho hai trang. Để trống MA thì trang không đo gì.
 // Chỉ đo trên trang thật, không đo khi xem thử ở nơi khác. Tắt tín hiệu quảng cáo của Google.
 const MA='G-8Y5FKGYDS3';
-module.exports=MA?`<script>if(location.hostname==='meo08398.github.io'){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${MA}';document.head.append(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${MA}',{allow_google_signals:false,allow_ad_personalization_signals:false})}</script>`:'';
+// Chạy trong trang: đếm lượt mở trang, lượt bấm và nguồn của link riêng cho từng bài đăng.
+const chay=function(MA){
+  if(location.hostname!=='meo08398.github.io')return;
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MA;document.head.append(s);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
+  const cd={allow_google_signals:false,allow_ad_personalization_signals:false};
+  // Link riêng cho bài đăng: ?b=fb-tet-nguyen-hue. Hai chữ đầu là nền tảng, phần sau là tên bài. Đếm xong thì bỏ khỏi địa chỉ
+  const u=new URL(location.href),b=(u.searchParams.get('b')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,60);
+  if(b){const n={fb:'facebook',zl:'zalo',tt:'tiktok',yt:'youtube',ig:'instagram',th:'threads'}[b.split('-')[0]];
+    cd.campaign_source=n||'link-rieng';cd.campaign_medium=n?'social':'referral';cd.campaign_name=b;
+    u.searchParams.delete('b');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}
+  gtag('config',MA,cd);
+  // Lượt bấm: chỉ ghi tên nội dung được bấm
+  document.addEventListener('click',e=>{
+    const q=x=>e.target.closest(x),a=q('a'),o=q('.sk,.lh,.ruot,article'),h=o&&o.querySelector('h2,h3'),ten=h?h.textContent.trim():'';
+    const ghi=(loai,t)=>t&&gtag('event','select_content',{content_type:loai,content_id:t.trim().slice(0,90)});
+    if(q('.gui')||q('.go button'))return gtag('event','share',{method:'gui-link',content_type:ten?'dia-diem':'trang',item_id:ten||location.pathname});
+    if(q('.loc button,.chon button')){const n=q('button'),t=(n.querySelector('span')||n).firstChild.textContent;return t!=='Tất cả'&&ghi('bo-loc',t)}
+    if(!a)return;
+    if(a.href.includes('facebook.com/sharer'))return gtag('event','share',{method:'facebook',content_type:'trang',item_id:location.pathname});
+    if(a.href.includes('google.com/maps'))return ghi('chi-duong',ten);
+    if(a.closest('.lk'))return ghi('su-kien',ten);
+    if(a.hash&&a.pathname===location.pathname){const d=document.getElementById(a.hash.slice(1));if(d&&d.matches('article'))ghi('dia-diem',d.querySelector('h3').textContent)}
+  },true);
+};
+const the=MA?`<script>(${chay.toString().replace(/^\s*\/\/.*$/gm,'').replace(/\n\s*/g,'\n').replace(/\n+/g,'\n')})('${MA}')</script>`:'';
 // Điều khoản Google Analytics yêu cầu báo cho người xem biết trang có dùng công cụ này.
-module.exports={the:module.exports,ghiChu:MA?'<p>Trang dùng Google Analytics và cookie để đếm lượt xem, không hỏi tên hay số điện thoại của bạn. <a href="https://policies.google.com/technologies/partner-sites?hl=vi" rel="noopener">Google dùng dữ liệu này thế nào</a>.</p>':''};
+module.exports={the,ghiChu:MA?'<p>Trang dùng Google Analytics và cookie để đếm lượt xem và lượt bấm, không hỏi tên hay số điện thoại của bạn. <a href="https://policies.google.com/technologies/partner-sites?hl=vi" rel="noopener">Google dùng dữ liệu này thế nào</a>.</p>':''};

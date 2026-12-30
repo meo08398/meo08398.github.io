@@ -31,13 +31,14 @@ const NGU={Vietnamese:'Tiếng Việt',English:'Tiếng Anh',Chinese:'Tiếng Tr
 const NUOC={Vietnam:'Việt Nam','United States':'Mỹ',Singapore:'Singapore',Japan:'Nhật Bản','South Korea':'Hàn Quốc',China:'Trung Quốc',Taiwan:'Đài Loan',Thailand:'Thái Lan',Australia:'Úc',Germany:'Đức',France:'Pháp','United Kingdom':'Anh',Canada:'Canada',Russia:'Nga'};
 const KENH={Direct:'Mở thẳng link','Organic Search':'Tìm kiếm (Google, Cốc Cốc...)','Organic Social':'Mạng xã hội',Referral:'Link từ trang khác',Unassigned:'Chưa xếp loại',Email:'Email','Organic Video':'Video','Paid Social':'Quảng cáo mạng xã hội','Paid Search':'Quảng cáo tìm kiếm'};
 const HD={page_view:'Mở trang',session_start:'Bắt đầu ghé trang',first_visit:'Ghé lần đầu',user_engagement:'Ở lại xem',scroll:'Cuộn tới cuối trang',click:'Bấm link ra ngoài',file_download:'Tải tệp',form_start:'Bắt đầu nhập ô',form_submit:'Gửi ô nhập',view_search_results:'Tìm trong trang'};
+const THU=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'],CHIA={'gui-link':'Chép hoặc gửi link',facebook:'Nút Facebook'},NEN={fb:'Facebook',zl:'Zalo',tt:'TikTok',yt:'YouTube',ig:'Instagram',th:'Threads'};
 const chua=(B,x)=>B[x]||(!x||x==='(not set)'?'Chưa rõ':x),lau=g=>{g=Math.round(g);return g>=60?`${Math.floor(g/60)} phút ${g%60} giây`:`${g} giây`};
 const ngayChu=d=>`${+d.slice(6)}/${+d.slice(4,6)}`;
 const sosanh=(a,b)=>!b?'Chưa có kỳ trước để so':a===b?'Bằng kỳ trước':`${a>b?'▲ Tăng':'▼ Giảm'} ${so(Math.abs(a-b)/b*100)}% so với kỳ trước`;
 
-const xep=(id,ds,ten,donVi,them)=>{
+const xep=(id,ds,ten,donVi,them,rong)=>{
   const o=$(id);o.replaceChildren();
-  if(!ds||!ds.length){o.append(tao('p','rong','Chưa có số liệu trong khoảng này.'));return}
+  if(!ds||!ds.length){o.append(tao('p','rong',rong||'Chưa có số liệu trong khoảng này.'));return}
   const max=Math.max(...ds.map(x=>x.s[0]),1),ul=tao('ul','xep');
   for(const x of ds){const li=tao('li'),d=tao('div'),i=tao('i');d.append(tao('span','',ten(x.t)),tao('b','',`${so(x.s[0])} ${donVi}`));i.style.width=x.s[0]/max*100+'%';li.append(d,i);if(them&&them(x))li.append(tao('small','',them(x)));ul.append(li)}
   o.append(ul);
@@ -63,6 +64,7 @@ const cot=(id,ds,k,donVi,truc=ngayChu,noi=x=>`Ngày ${ngayChu(x)}`,ten='ngày')=
   g.addEventListener('pointermove',xem);g.addEventListener('pointerdown',xem);g.addEventListener('pointerleave',bo);
 };
 
+const giu=x=>x.s[1]!=null?`${so(x.s[1]*100)}% ở lại xem, trung bình ${lau(x.s[2])}`:'';
 const theoGio=d=>cot('#gio',d.gio,1,'Lượt xem',x=>x+'h',x=>`Từ ${x}h đến ${x+1}h`,'giờ');
 const ve=d=>{
   cuoi=d;const t=d.tong,c=d.truoc;
@@ -71,16 +73,26 @@ const ve=d=>{
   const o=[['Đang xem trong 30 phút qua',so(d.truc_tiep[0]),`${so(d.truc_tiep[1])} lượt xem`,'song'],['Người xem',so(t.activeUsers),sosanh(t.activeUsers,c.activeUsers)],['Lượt xem trang',so(t.screenPageViews),sosanh(t.screenPageViews,c.screenPageViews)],['Người xem mới',so(t.newUsers),sosanh(t.newUsers,c.newUsers)],['Số lần ghé trang',so(t.sessions),sosanh(t.sessions,c.sessions)],['Thời gian mỗi lần ghé',giay>=60?`${Math.floor(giay/60)}p ${giay%60}s`:`${giay}s`,'Trung bình'],['Tỷ lệ ở lại xem',so(t.engagementRate*100)+'%','Xem trên 10 giây hoặc từ 2 trang'],['Trang mỗi lần ghé',t.sessions?(t.screenPageViews/t.sessions).toLocaleString('vi-VN',{maximumFractionDigits:1}):'0','Trung bình']];
   $('#o-so').replaceChildren(...o.map(([a,b,e,k])=>{const x=tao('div','the '+(k||'')),dd=tao('dd','',b);dd.append(tao('small','',e));x.append(tao('dt','',a),dd);return x}));
   cot('#xem-ngay',d.ngay,1,'Lượt xem');cot('#nguoi-ngay',d.ngay,2,'Người xem');
-  xep('#trang',d.trang,x=>TRANG[x[0]]||x[0],'lượt',x=>x.s[1]&&x.s[2]!=null?`${so(x.s[1])} người, mỗi người xem khoảng ${lau(x.s[2]/x.s[1])}`:'');xep('#nguon',d.nguon,x=>NGUON[x[0]]||x[0],'lần');
+  xep('#trang',d.trang,x=>TRANG[x[0]]||x[0],'lượt',x=>x.s[1]&&x.s[2]!=null?`${so(x.s[1])} người, mỗi người xem khoảng ${lau(x.s[2]/x.s[1])}`:'');xep('#nguon',d.nguon,x=>NGUON[x[0]]||x[0],'lần',giu);
   xep('#noi',d.noi,([a,b])=>(NOI[a]||a)+(b&&b!=='Vietnam'&&b!=='(not set)'&&b!==a?`, ${b}`:''),'người');xep('#may',d.may,x=>MAY[x[0]]||x[0],'người');
   xep('#moi-cu',d.moi_cu,x=>chua(MOI,x[0]),'người');xep('#trinh-duyet',d.trinh_duyet,x=>chua({},x[0]),'người');xep('#he-dh',d.he_dieu_hanh,x=>chua({},x[0]),'người');xep('#ngon-ngu',d.ngon_ngu,x=>chua(NGU,x[0]),'người');
-  xep('#nuoc',d.nuoc,x=>chua(NUOC,x[0]),'người');xep('#kenh',d.kenh,x=>chua(KENH,x[0]),'lần');xep('#hanh-dong',d.hanh_dong,x=>chua(HD,x[0]),'lần');xep('#truc-tiep',d.truc_tiep_trang,x=>chua({},x[0]),'lượt');theoGio(d);
+  xep('#nuoc',d.nuoc,x=>chua(NUOC,x[0]),'người');xep('#kenh',d.kenh,x=>chua(KENH,x[0]),'lần',giu);
+  const bam=(id,loai)=>xep(id,(d.bam||[]).filter(x=>x.t[0]===loai).slice(0,10),x=>x[1],'lần bấm',0,'Chưa có lượt bấm nào. Bắt đầu đếm từ ngày 30/12/2026.');
+  bam('#bam-dd','dia-diem');bam('#bam-sk','su-kien');bam('#bam-loc','bo-loc');bam('#bam-duong','chi-duong');
+  xep('#chia-se',d.chia_se,x=>chua(CHIA,x[0]),'lần');
+  xep('#bai',(d.bai||[]).filter(x=>!/^\(|^$/.test(x.t[0])).slice(0,10),x=>{const[a,...b]=x[0].split('-');return NEN[a]&&b.length?`${b.join(' ')} (${NEN[a]})`:x[0]},'lần ghé',giu,'Chưa có ai vào từ link riêng. Tạo link ở khung bên dưới rồi dán vào bài đăng.');
+  xep('#dan',(d.dan||[]).filter(x=>x.t[0]&&x.t[0]!=='(not set)'&&!x.t[0].includes('meo08398.github.io')).slice(0,10),x=>x[0].replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),'lượt');
+  xep('#thu',(d.thu||[]).slice().sort((a,b)=>(+a.t[0]+6)%7-(+b.t[0]+6)%7),x=>THU[x[0]]||x[0],'lượt');xep('#hanh-dong',d.hanh_dong,x=>chua(HD,x[0]),'lần');xep('#truc-tiep',d.truc_tiep_trang,x=>chua({},x[0]),'lượt');theoGio(d);
   $('#hang-gio').replaceChildren(...(d.gio||[]).map(([a,b,e])=>{const r=tao('tr');r.append(tao('td','',`${a}h đến ${a+1}h`),tao('td','',so(b)),tao('td','',so(e)));return r}));
   $('#hang').replaceChildren(...[...d.ngay].reverse().map(([a,b,e])=>{const r=tao('tr');r.append(tao('td','',`${ngayChu(a)}/${a.slice(0,4)}`),tao('td','',so(b)),tao('td','',so(e)));return r}));
 };
 
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=$('#mk').value.trim();if(!v){$('#bao').textContent='Hãy nhập mật khẩu.';return}lay(v)});
 $('#ky').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ngay=+b.dataset.n;for(const x of $('#ky').children)x.setAttribute('aria-pressed',x===b);lay()});
+// Tạo link riêng cho từng bài đăng, để biết bài nào kéo khách về
+const link=()=>{const t=$('#ten-bai').value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40).replace(/-$/,'');$('#link').value=t?`https://meo08398.github.io${$('#toi').value}?b=${$('#nen').value}-${t}`:'';$('#chep').disabled=!t};
+$('#tao').addEventListener('input',link);$('#tao').addEventListener('submit',e=>e.preventDefault());link();
+$('#chep').addEventListener('click',async()=>{const b=$('#chep');$('#link').select();try{await navigator.clipboard.writeText($('#link').value);b.textContent='Đã chép'}catch{b.textContent='Hãy chép tay'}setTimeout(()=>b.textContent='Chép link',2500)});
 $('#thoat').addEventListener('click',()=>{luot++;kho.set(null);cong();$('#mo').disabled=false;$('#mo').textContent='Xem báo cáo';$('#mk').focus()});
 let cho;addEventListener('resize',()=>{clearTimeout(cho);cho=setTimeout(()=>{if(cuoi&&!$('#so').hidden){cot('#xem-ngay',cuoi.ngay,1,'Lượt xem');cot('#nguoi-ngay',cuoi.ngay,2,'Người xem');theoGio(cuoi)}},150)});
 if(kho.get())lay();

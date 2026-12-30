@@ -29,3 +29,5 @@
 .so .bao:empty{display:none}
 .rong-ca{margin-top:16px}.nhom{margin-top:40px;font-size:28px}.xep small{display:block;color:var(--mo);font-size:14px;margin-top:5px}
 .xep b{white-space:nowrap}.hai>:last-child:nth-child(odd){grid-column:1/-1}
+.tao{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:14px 16px;margin-top:16px;align-items:end}.tao label{font-weight:700;font-size:15px}.tao select,.tao input{display:block;width:100%;min-height:48px;margin-top:6px;padding:8px 12px;border:2px solid #7b8b93;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:400}.tao .dai{grid-column:span 2}.tao [readonly]{background:var(--xam)}
+@media(max-width:640px){.tao{grid-template-columns:1fr}.tao .dai{grid-column:auto}}

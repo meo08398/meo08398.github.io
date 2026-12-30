@@ -59,7 +59,7 @@ function moKhoa(nhap) {
 }
 
 function soLieu(n) {
-  const nho = CacheService.getScriptCache(), cu = nho.get('so-lieu-2-' + n);
+  const nho = CacheService.getScriptCache(), cu = nho.get('so-lieu-3-' + n);
   if (cu) return JSON.parse(cu);
   const ky = [{ startDate: (n - 1) + 'daysAgo', endDate: 'today' }];
   const m = ds => ds.map(x => ({ name: x }));
@@ -70,7 +70,7 @@ function soLieu(n) {
     { dateRanges: [{ startDate: (2 * n - 1) + 'daysAgo', endDate: n + 'daysAgo' }], metrics: m(TONG) },
     { dateRanges: ky, dimensions: m(['date']), metrics: m(['screenPageViews', 'activeUsers']), limit: 100 },
     top(['pagePath'], ['screenPageViews', 'activeUsers', 'userEngagementDuration'], 10),
-    top(['sessionSource'], ['sessions'], 10)
+    top(['sessionSource'], ['sessions', 'engagementRate', 'averageSessionDuration'], 10)
   ] }, TAI_SAN).reports;
   const lo2 = AnalyticsData.Properties.batchRunReports({ requests: [
     top(['city', 'country'], ['activeUsers'], 10),
@@ -83,8 +83,16 @@ function soLieu(n) {
     top(['language'], ['activeUsers'], 10),
     top(['operatingSystem'], ['activeUsers'], 10),
     top(['country'], ['activeUsers'], 10),
-    top(['sessionDefaultChannelGroup'], ['sessions'], 10),
+    top(['sessionDefaultChannelGroup'], ['sessions', 'engagementRate', 'averageSessionDuration'], 10),
     top(['eventName'], ['eventCount'], 15)
+  ] }, TAI_SAN).reports;
+  const chi = (yc, ten) => Object.assign(yc, { dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { value: ten } } } });
+  const lo4 = AnalyticsData.Properties.batchRunReports({ requests: [
+    chi(top(['contentType', 'contentId'], ['eventCount'], 200), 'select_content'),
+    chi(top(['method'], ['eventCount'], 10), 'share'),
+    top(['sessionCampaignName', 'sessionSource'], ['sessions', 'engagementRate', 'averageSessionDuration'], 50),
+    top(['pageReferrer'], ['screenPageViews'], 50),
+    top(['dayOfWeek'], ['screenPageViews'], 7)
   ] }, TAI_SAN).reports;
   const truc = AnalyticsData.Properties.runRealtimeReport({ metrics: m(['activeUsers', 'screenPageViews']) }, TAI_SAN);
   const trucTrang = AnalyticsData.Properties.runRealtimeReport({ dimensions: m(['unifiedScreenName']), metrics: m(['screenPageViews']), limit: 5, orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }] }, TAI_SAN);
@@ -108,9 +116,10 @@ function soLieu(n) {
     trang: hang(lo1[3]), nguon: hang(lo1[4]), noi: hang(lo2[0]), may: hang(lo2[1]),
     moi_cu: hang(lo2[2]), gio: gio, trinh_duyet: hang(lo2[4]), ngon_ngu: hang(lo3[0]), he_dieu_hanh: hang(lo3[1]),
     nuoc: hang(lo3[2]), kenh: hang(lo3[3]), hanh_dong: hang(lo3[4]), truc_tiep_trang: hang(trucTrang),
+    bam: hang(lo4[0]), chia_se: hang(lo4[1]), bai: hang(lo4[2]), dan: hang(lo4[3]), thu: hang(lo4[4]),
     mui_gio: (lo2[3].metadata || {}).timeZone
   };
-  nho.put('so-lieu-2-' + n, JSON.stringify(kq), 60);
+  nho.put('so-lieu-3-' + n, JSON.stringify(kq), 60);
   return kq;
 }
 

@@ -37,4 +37,6 @@ Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, trien-lam,
 - Đổi mật khẩu: mở dự án đó, vào Cài đặt dự án > Thuộc tính của tập lệnh > `MAT_KHAU`. Có hiệu lực ngay, không cần sửa trang
 - Nhập sai 5 lần thì khóa 15 phút, sai 20 lần trong ngày thì khóa tới hôm sau
 - `nguon/may-chu.gs`, `nguon/appsscript.json`: bản sao mã chạy trên Apps Script. Sửa ở đây thì phải chép sang dự án rồi triển khai phiên bản mới
+- Lượt bấm (địa điểm, sự kiện, bộ lọc, chỉ đường, chia sẻ) do `nguon/do-luong.js` ghi bằng sự kiện `select_content` và `share` của Google Analytics. Đổi tên lớp CSS `.lk`, `.gui`, `.loc`, `.chon`, `.go` trong hai trang thì phải sửa cả ở đó
+- Link riêng cho bài đăng: thêm `?b=fb-ten-bai` (fb, zl, tt, yt, ig, th). Trang ghi nguồn rồi tự bỏ phần này khỏi địa chỉ
 - `bc.js`, `bc.css`: phần hiển thị. Sửa xong chạy `node bao-cao/nguon/build.js`
