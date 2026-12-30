@@ -7,16 +7,17 @@ const chay=function(MA){
   const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MA;document.head.append(s);
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
   const cd={allow_google_signals:false,allow_ad_personalization_signals:false};
-  // Link riêng cho bài đăng: ?b=fb-tet-nguyen-hue. Hai chữ đầu là nền tảng, phần sau là tên bài. Đếm xong thì bỏ khỏi địa chỉ
+  // Link riêng cho bài đăng: ?b=fb-tet-nguyen-hue. Hai chữ đầu là nền tảng, phần sau là tên bài.
+  // Google chỉ nhận nguồn chắc chắn khi utm nằm trên địa chỉ thật, nên đổi sang utm, đợi đếm xong rồi mới dọn địa chỉ cho gọn
   const u=new URL(location.href),b=(u.searchParams.get('b')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,60);
-  let nguon='';
   if(b){const n={fb:'facebook',zl:'zalo',tt:'tiktok',yt:'youtube',ig:'instagram',th:'threads'}[b.split('-')[0]];
-    nguon=location.origin+location.pathname+'?utm_source='+(n||'link-rieng')+'&utm_medium='+(n?'social':'referral')+'&utm_campaign='+b;
-    u.searchParams.delete('b');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}
-  // Google bỏ qua nguồn đặt trong config, chỉ nhận khi đặt ngay trong sự kiện page_view
-  if(nguon)cd.send_page_view=false;
+    const them={utm_source:n||'link-rieng',utm_medium:n?'social':'referral',utm_campaign:b};
+    u.searchParams.delete('b');for(const k in them)u.searchParams.set(k,them[k]);history.replaceState(history.state,'',u);
+    let xong=false;
+    const don=()=>{if(xong)return;xong=true;const v=new URL(location.href);for(const k in them)v.searchParams.delete(k);history.replaceState(history.state,'',v)};
+    try{new PerformanceObserver((l,o)=>{if(l.getEntries().some(x=>x.name.includes('/collect'))){o.disconnect();don()}}).observe({type:'resource'})}catch{}
+    setTimeout(don,10000)}
   gtag('config',MA,cd);
-  if(nguon)gtag('event','page_view',{page_location:nguon});
   // Lượt bấm: chỉ ghi tên nội dung được bấm
   document.addEventListener('click',e=>{
     const q=x=>e.target.closest(x),a=q('a'),o=q('.sk,.lh,.ruot,article'),h=o&&o.querySelector('h2,h3'),ten=h?h.textContent.trim():'';
