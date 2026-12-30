@@ -1,6 +1,6 @@
 // Trang này chỉ hiển thị. Mật khẩu được kiểm tra ở Google Apps Script (nguon/may-chu.gs), số liệu chỉ gửi về sau khi đúng.
 {
-const API='';
+const API='https://script.google.com/macros/s/AKfycbyD6GMlzC3DGi2E_wn8LUSu-hbSYeR7CxpNrvgiouoVWJya__Tej-VFzM6NZ9pyD-hg/exec';
 const $=s=>document.querySelector(s),tao=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const so=n=>Math.round(n).toLocaleString('vi-VN');
 const kho={get:()=>{try{return sessionStorage.getItem('phien')}catch{return bien}},set:v=>{bien=v;try{v?sessionStorage.setItem('phien',v):sessionStorage.removeItem('phien')}catch{}}};let bien=null;
