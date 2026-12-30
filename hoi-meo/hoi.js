@@ -9,7 +9,7 @@ const nut=(c,nhan,d)=>{const b=el('button',c);b.type='button';b.setAttribute('ar
 const mo=nut('hm-mo','Hỏi Mèo Siêu Quậy');mo.append(logo(),el('span','','Hỏi Mèo'));mo.setAttribute('aria-expanded','false');
 const hop=el('section','hm-hop');hop.hidden=true;hop.setAttribute('role','dialog');hop.setAttribute('aria-label','Hỏi Mèo Siêu Quậy');
 const dau=el('div','hm-dau'),dt=el('div');dt.append(el('b','','Hỏi Mèo Siêu Quậy'),el('small','','Robot trả lời tự động'));
-const tat=nut('hm-tat','Đóng khung chat','M6 6l12 12M18 6L6 18');dau.append(logo(),dt,tat);
+const tat=nut('hm-tat','Đóng khung chat','M6 6l12 12M18 6L6 18');dau.append(logo(),dt);if(document.querySelector('#menu')){const b=el('button','mn-mo mn-nho','Menu');b.type='button';dau.append(b)}dau.append(tat);
 const ds=el('div','hm-ds');ds.setAttribute('role','log');ds.setAttribute('aria-live','polite');ds.tabIndex=0;
 const goi=el('div','hm-goi');
 const f=el('form','hm-go'),o=el('input');o.type='text';o.maxLength=300;o.placeholder='Hỏi về địa điểm, sự kiện...';o.setAttribute('aria-label','Câu hỏi của bạn');o.autocomplete='off';o.enterKeyHint='send';
@@ -81,5 +81,7 @@ const moRa=()=>{
 };
 const dong=(tra=true)=>{hop.hidden=true;mo.hidden=false;mo.setAttribute('aria-expanded','false');if(tra)mo.focus({preventScroll:true})};
 mo.addEventListener('click',moRa);tat.addEventListener('click',()=>dong());
+// Chọn một mục trong Menu thì thu khung chat lại trên điện thoại
+document.addEventListener('menu-di',()=>{if(!hop.hidden&&innerWidth<=640)dong(false)});
 hop.addEventListener('keydown',e=>{if(e.key==='Escape')dong()});
 }

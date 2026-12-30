@@ -15,6 +15,16 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 
 Ảnh địa điểm lấy từ Wikimedia Commons, đã cắt và nén lại. Mỗi ảnh giữ giấy phép riêng, ghi trên trang và trong `nguon/anh.json`.
 
+## Menu (mọi trang công khai)
+
+Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ và đi phương tiện công cộng, tra được mọi phần chính từ một nút Menu ở bất cứ đâu trên trang.
+
+- `nguon/menu.js`: nơi duy nhất sửa Menu. `NHOM` là các nhóm theo thứ tự khách cần: tham quan, ăn, chơi, sự kiện, đi lại, lịch trình, phần còn lại. Mỗi mục là `[tên, hình, trang, phần]`, hình vẽ nằm ở `HINH`. Tên dưới 22 ký tự để vừa ô trên điện thoại
+- `menu.js` ở thư mục gốc: mở và đóng bảng. Kiểu dáng: phần `.mn` trong `style.css`
+- Sửa xong chạy lại cả bốn tệp `build.js` (`nguon/`, `su-kien/nguon/`, `xu-huong/nguon/`, `bi-quyet/nguon/`). Đổi `id` của một phần trong trang thì sửa cả ở `NHOM`
+- Thêm trang công khai mới thì gọi `menu.nut` trong `<nav>` ngay sau logo và `menu.bang('ten-trang/')` sau `<footer>`. Không đưa `bao-cao/` vào Menu
+- Phần dạng `loc-...` mở sẵn bộ lọc địa điểm của trang du lịch, ví dụ `#loc-gan`, `#loc-toi`, `#loc-tre`
+
 ## Ngôi sao “Gần trung tâm”
 
 Chủ trang yêu cầu (30/12/2026): trang phục vụ chủ yếu người ở trung tâm TP.HCM, nên nơi nào gần trung tâm Quận 1 thì gắn sao, và món ngon phải chọn quán gần trung tâm.

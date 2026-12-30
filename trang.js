@@ -36,6 +36,7 @@ const xet=()=>{
 };
 document.addEventListener('click',e=>{
   const l=e.target.closest('a[href^="#"]');if(!l)return;
+  if(l.hash.startsWith('#loc-')){e.preventDefault();history.pushState(null,'',l.hash);xet();theoLoc();return}
   const a=document.getElementById(l.hash.slice(1));
   if(!a||!a.matches('article'))return;
   e.preventDefault();history.pushState(null,'',l.hash);tuMo=true;xet();
@@ -61,6 +62,9 @@ const loc=b=>{
   $('.dem').textContent=n+' địa điểm'+(ten?': '+ten:'');
 };
 nuts.forEach(b=>b.addEventListener('click',()=>loc(b)));
+// Địa chỉ dạng #loc-toi (từ Menu) mở sẵn bộ lọc
+const theoLoc=()=>{const m=/^#loc-([a-z-]+)$/.exec(location.hash),b=m&&$(`.loc button[data-loc="${m[1]}"]`);if(!b)return;loc(b);b.scrollIntoView({block:'nearest',inline:'center'});$('#dia-diem').scrollIntoView()};
+addEventListener('hashchange',theoLoc);theoLoc();
 
 // Băng ảnh nổi bật
 const bang=$('.bang'),mui=$$('.mui button');

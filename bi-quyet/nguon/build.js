@@ -1,4 +1,5 @@
 // Kiểm tra bi-quyet.json rồi tạo bi-quyet/index.html, ghi ngày vào sitemap.xml. Chạy từ thư mục gốc của kho: node bi-quyet/nguon/build.js
+const menu=require('../../nguon/menu.js');
 const fs=require('fs'),d=JSON.parse(fs.readFileSync('bi-quyet/bi-quyet.json')),U='https://meo08398.github.io/bi-quyet/';
 const H='Bí quyết xây kênh',T='Bí quyết xây kênh TikTok, Facebook, Instagram, YouTube, Threads',D='Nên đăng mấy bài một tuần, giờ nào, bao nhiêu hashtag và khung bài mẫu cho từng nền tảng. Chọn từ hướng dẫn chính thức và khảo sát hàng triệu bài đăng, có nguồn và ngày.';
 const h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8),g=f=>'../'+f+'?v='+h(f),s=f=>f+'?v='+h('bi-quyet/'+f);
@@ -18,14 +19,14 @@ const ng=ks=>`<p class="lk">${ks.map(k=>`<a href="${e(d.nguon[k][1])}" target="_
 const cot=(x,m)=>`<span class="vach"><i style="width:${(x/m*100).toFixed(1)}%"></i></span>`;
 const meo=([t,c,n])=>`<li><h4>${e(t)}</h4><p>${e(c)}</p>${ng(n)}</li>`;
 const mN=Math.max(...d.nen.map(x=>x.nguoi)),mT=d.tra_loi[0][1],ngay=d.soat.split('-').reverse().map(Number).join('/');
-const nav=[['#chung','Cần nhớ','M12 3l2.700 5.600 6.100.900-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.900z'],['#nen-tang','Nền tảng','M7 3h10v18H7zM11 18h2'],['../xu-huong/','Xu hướng','M4 17l6-6 4 4 6-8M15 7h5v5'],['../su-kien/','Sự kiện','M12 3v5M12 16v5M3 12h5M16 12h5M5.600 5.600l3.500 3.500M14.900 14.900l3.500 3.500M5.600 18.400l3.500-3.500M14.900 9.100l3.500-3.500'],['../','Du lịch','M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z']];
+const nav=[['#chung','Cần nhớ','M12 3l2.700 5.600 6.100.900-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.900z'],['#nen-tang','Nền tảng','M7 3h10v18H7zM11 18h2'],['../xu-huong/','Xu hướng','M4 17l6-6 4 4 6-8M15 7h5v5'],['../su-kien/','Sự kiện','M12 3v5M12 16v5M3 12h5M16 12h5M5.600 5.600l3.500 3.500M14.900 14.900l3.500 3.500M5.600 18.400l3.500-3.500M14.900 9.100l3.500-3.500','rong'],['../','Du lịch','M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z']];
 fs.writeFileSync('bi-quyet/index.html',`<!DOCTYPE html>
 <html lang="vi" class="js"><head><meta charset="utf-8"><title>${T}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffc93c"><meta name="description" content="${D}">
 <meta property="og:title" content="${H} cùng Mèo Siêu Quậy"><meta property="og:description" content="${D}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="${U}chia-se.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon.png" type="image/png"><link rel="stylesheet" href="${g('style.css')}"><link rel="stylesheet" href="${s('bq.css')}"><noscript><style>.nen[hidden]{display:block!important}</style></noscript>${require('../../nguon/do-luong.js').the}</head><body id="top" class="bq">
 <a class="skip" href="#nen-tang">Tới bí quyết từng nền tảng</a>
-<nav aria-label="Các phần của trang"><div class="in"><a class="ten" href="#top"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt=""><span>Mèo Siêu Quậy</span></a>${nav.map(([a,b,p])=>`<a href="${a}">${svg(p)}<span>${b}</span></a>`).join('')}</div></nav>
+<nav aria-label="Các phần của trang"><div class="in"><a class="ten" href="#top"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt=""><span>Mèo Siêu Quậy</span></a>${menu.nut}${nav.map(([a,b,p,lop],i)=>`<a class="${lop||(i>1?'sau':'')}" href="${a}">${svg(p)}<span>${b}</span></a>`).join('')}</div></nav>
 <div class="bia-bq"><div class="in"><div><h1>${H}</h1><p>Đăng mấy bài, giờ nào, mở đầu ra sao để nhiều người xem hơn. Chỉ chọn mẹo có nguồn rõ ràng.</p><p class="luc">Soát lại ngày ${ngay}</p></div><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt="Logo Mèo Siêu Quậy: chú mèo nháy mắt, giơ chân vẫy chào"></div></div>
 <main>
 <section id="chung"><div class="in"><h2>Ba điều đúng ở nhiều nền tảng</h2><ul class="ba">${d.chung.map(x=>meo(x).replace(/h4>/g,'h3>')).join('')}</ul>
@@ -42,6 +43,7 @@ ${d.nen.map((x,i)=>`<div class="nen" id="${x.id}"${i?' hidden':''}><h3 class="tn
 <section id="mot-tuan" class="xam"><div class="in"><h2>Một tuần mẫu cho kênh mới</h2><p class="lead">Lịch gợi ý của Mèo Siêu Quậy, vừa sức một người làm.</p><ol class="tuan">${d.tuan.map(([a,b,c])=>`<li><small>${e(a)}</small><h3>${e(b)}</h3><p>${e(c)}</p></li>`).join('')}</ol><p class="nuts"><a class="nut" href="../xu-huong/">Chọn chủ đề đang hot</a></p></div></section>
 <section id="chia-se"><div class="in"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt="" loading="lazy"><div><h2>Gửi cho bạn đang xây kênh</h2><p class="nuts"><a class="nut" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(U)}" target="_blank" rel="noopener">Chia sẻ lên Facebook</a><button type="button" class="nut sang gui">Chép link</button></p></div></div></section></main>
 <footer><div class="in"><h2>Mèo Siêu Quậy</h2>${require('../../nguon/do-luong.js').ghiChu}<p><a href="../xu-huong/">Top xu hướng hiện tại</a></p><p><a href="../">Trang du lịch Sài Gòn</a></p></div></footer>
+${menu.bang('bi-quyet/')}
 <script src="${s('bq.js')}"></script>${require('../../hoi-meo/nguon/du-lieu.js').the('../')}</body></html>`);
 const sm=fs.readFileSync('sitemap.xml','utf8'),dong=`<url><loc>${U}</loc><lastmod>${d.soat}</lastmod></url>`,cu=/<url><loc>[^<]*\/bi-quyet\/<\/loc>.*?<\/url>/;
 fs.writeFileSync('sitemap.xml',cu.test(sm)?sm.replace(cu,dong):sm.replace('</urlset>',dong+'\n</urlset>'));

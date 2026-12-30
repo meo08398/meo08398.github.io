@@ -1,7 +1,7 @@
 // Kiểm tra xu-huong.json rồi tạo xu-huong/index.html, ghi ngày vào sitemap.xml. Chạy từ thư mục gốc của kho: node xu-huong/nguon/build.js
 // Nội dung nằm sẵn trong HTML để máy tìm kiếm đọc được, nên mỗi lần sửa xu-huong.json phải chạy lại tệp này.
 const fs=require('fs'),d=JSON.parse(fs.readFileSync('xu-huong/xu-huong.json')),anh=JSON.parse(fs.readFileSync('nguon/anh.json'));
-const sao=require('../../nguon/sao.js');
+const sao=require('../../nguon/sao.js'),menu=require('../../nguon/menu.js');
 const bai=JSON.parse(fs.readFileSync('xu-huong/bai-dang.json'));
 // Nền tảng: mã, tên, lưu ý, số hashtag ít nhất và nhiều nhất. TikTok và Instagram chỉ nhận tối đa 5, Threads chỉ gắn một chủ đề mỗi bài
 const NEN=[['tt','TikTok','Tối đa 5 hashtag',2,5],['fb','Facebook','1–2 hashtag là đủ',1,3],['ig','Instagram','Tối đa 5 hashtag',2,5],['yt','YouTube Shorts','Dùng làm tiêu đề, dưới 100 ký tự',2,3],['th','Threads','Mỗi bài chỉ gắn được một chủ đề',1,1]];
@@ -66,7 +66,7 @@ const den=x=>x.den?` data-den="${x.den}"`:'',cot=(x,max)=>`<span class="vach"><i
 const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
 const S_='M12 3v5M12 16v5M3 12h5M16 12h5M5.600 5.600l3.500 3.500M14.900 14.900l3.500 3.500M5.600 18.400l3.500-3.500M14.900 9.100l3.500-3.500',GHIM='M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z';
 // nav: thanh chính (dưới cùng trên điện thoại, 'dt' là chỉ hiện trên điện thoại). ml: mục lục dính ở trên, đủ mọi phần
-const nav=[['#chu-de','Từ khóa','M4 17l6-6 4 4 6-8M15 7h5v5','dt'],['#bai-hat','Bài hát','M9 18V6l10-2v12M9 18a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM19 16a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0z','dt'],['#phim','Phim','M4 5h16v14H4zM8 5v14M16 5v14M4 9.700h4M4 14.300h4M16 9.700h4M16 14.300h4','dt'],['../su-kien/','Sự kiện',S_],['../bi-quyet/','Bí quyết xây kênh','','rong'],['../','Du lịch',GHIM]];
+const nav=[['#chu-de','Từ khóa','M4 17l6-6 4 4 6-8M15 7h5v5','dt'],['#mon','Món ngon',HINH.to,'dt'],['../su-kien/','Sự kiện',S_,'sau'],['../bi-quyet/','Bí quyết xây kênh','','rong'],['../','Du lịch',GHIM,'sau']];
 const ml=[['chu-de','Từ khóa'],['tin','Tin nổi bật'],['trend','Trend'],['bai-hat','Bài hát'],['nghe-si','Nghe nhiều'],['fan','Fan bầu'],['nguoi','Bàn luận'],['show','Show'],['phim','Phim rạp'],['mon','Món ngon'],['su-kien','Sự kiện']];
 // Danh sách dài: hiện n mục đầu, phần còn lại nằm sau nút Xem thêm. Số thứ hạng nối tiếp nhau
 const xep=(xs,n,lop,the,chu,tag='ol')=>`<div class="xep"><${tag} class="${lop}">${xs.slice(0,n).map(the).join('')}</${tag}>${xs.length>n?`<details class="them"><summary><span>Xem thêm ${xs.length-n} ${chu}</span><span>Thu gọn</span></summary><${tag} class="${lop}">${xs.slice(n).map(the).join('')}</${tag}></details>`:''}</div>`;
@@ -92,7 +92,7 @@ fs.writeFileSync('xu-huong/index.html',`<!DOCTYPE html>
 <meta property="og:title" content="${H} cùng Mèo Siêu Quậy"><meta property="og:description" content="${D}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="${U}chia-se.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon.png" type="image/png"><link rel="stylesheet" href="${g('style.css')}"><link rel="stylesheet" href="${s('xh.css')}">${require('../../nguon/do-luong.js').the}</head><body id="top" class="xh">
 <a class="skip" href="#chu-de">Tới bảng xu hướng</a>
-<nav aria-label="Các phần của trang"><div class="in"><a class="ten" href="#top"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt=""><span>Mèo Siêu Quậy</span></a>${nav.map(([a,b,p,lop])=>`<a${lop?` class="${lop}"`:''} href="${a}">${p?svg(p):''}<span>${b}</span></a>`).join('')}</div></nav>
+<nav aria-label="Các phần của trang"><div class="in"><a class="ten" href="#top"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt=""><span>Mèo Siêu Quậy</span></a>${menu.nut}${nav.map(([a,b,p,lop])=>`<a${lop?` class="${lop}"`:''} href="${a}">${p?svg(p):''}<span>${b}</span></a>`).join('')}</div></nav>
 <div class="bia-xh"><img src="${g('anh/nha-hat.webp')}" width="1280" height="853" alt="${e(ANH['nha-hat'][3])}" fetchpriority="high"><div class="in"><h1>${H}</h1><p>Mọi người đang nói về điều gì, nghe bài gì, xem gì, ăn ở đâu, và vì sao.</p><p class="luc">Cập nhật lúc ${luc}</p>
 <ul class="dau">${dau.map(([a,b,xs])=>`<li><a href="${a}"><small>${b}</small>${xs.slice(0,6).map(([t,x])=>`<b${x?` data-den="${x}"`:''}>${e(t)}</b>`).join('')}</a></li>`).join('')}</ul></div></div>
 <div class="ml" role="navigation" aria-label="Mục lục"><div class="in">${ml.map(([a,b])=>`<a href="#${a}">${b}</a>`).join('')}</div></div>
@@ -123,6 +123,7 @@ ${xep(P.chieu,5,'ns',phim,'phim')}<p class="lk"><a href="${e(P.nguon[1])}" targe
 ${xep(d.su_kien,4,'sk-ds',suKien,'sự kiện','ul')}<p class="trong" id="het-sk" hidden>Danh sách đang chờ cập nhật.</p><p class="nuts"><a class="nut" href="../su-kien/">Xem mọi sự kiện trong 10 ngày tới</a></p></div></section>
 <section id="chia-se"><div class="in"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt="" loading="lazy"><div><h2>Gửi cho hội bạn hóng hớt</h2><p class="nuts"><a class="nut" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(U)}" target="_blank" rel="noopener">Chia sẻ lên Facebook</a><button type="button" class="nut sang gui">Chép link</button></p></div></div></section></main>
 <footer><div class="in"><h2>Mèo Siêu Quậy</h2><details class="anh-cr"><summary>Nguồn ảnh</summary>${A.join('<br>')}<br>Ảnh chụp khu vực hoặc các mùa trước, không phải ảnh của chính tin đó. Các ảnh được cắt, chỉnh màu và nén lại từ bản gốc.</details>${require('../../nguon/do-luong.js').ghiChu}<p class="nuts"><a class="nut sang" href="../bao-cao/">Xem báo cáo lượt xem</a></p><p><a href="../">Trang du lịch Sài Gòn</a></p></div></footer>
+${menu.bang('xu-huong/')}
 <script src="${s('xh.js')}"></script>${require('../../hoi-meo/nguon/du-lieu.js').the('../')}</body></html>`);
 // Ngày cập nhật trong sitemap.xml ở gốc kho (chỉ sửa dòng của trang này)
 const sm=fs.readFileSync('sitemap.xml','utf8'),dong=`<url><loc>${U}</loc><lastmod>${c.slice(0,10)}</lastmod></url>`,cu=/<url><loc>[^<]*\/xu-huong\/<\/loc>.*?<\/url>/;
