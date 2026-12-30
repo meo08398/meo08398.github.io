@@ -3,7 +3,7 @@
 const SO_NGAY=10,$=(s,r=document)=>r.querySelector(s),{ngay,tach,lanToi}=Lich;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const THU=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
-const LOAI={'le-hoi':'Lễ hội','am-nhac':'Âm nhạc','san-khau':'Sân khấu','phim':'Ra mắt phim, liên hoan phim','trien-lam':'Triển lãm, sách','gia-dinh':'Gia đình','the-thao':'Thể thao','am-thuc':'Ẩm thực','mua-sam':'Mua sắm','ton-giao':'Tôn giáo'};
+const LOAI={'le-hoi':'Lễ hội','am-nhac':'Âm nhạc','san-khau':'Sân khấu','ra-mat':'Premiere ra mắt phim','phim':'Liên hoan phim','trien-lam':'Triển lãm, sách','gia-dinh':'Gia đình','the-thao':'Thể thao','am-thuc':'Ẩm thực','mua-sam':'Mua sắm','ton-giao':'Tôn giáo'};
 const NHOM={'dan-gian':'Lễ hội, ngày lễ lớn','chua':'Chùa, miếu','cong-giao':'Công giáo','hoi-giao':'Hồi giáo','an-giao':'Ấn giáo'};
 const thu=new URLSearchParams(location.search).get('ngay');             // ?ngay=2027-02-01 để xem thử một ngày khác
 const luc=()=>thu&&/^\d{4}-\d\d-\d\d$/.test(thu)?Date.parse(thu+'T08:00:00+07:00'):Date.now();
@@ -13,7 +13,7 @@ const dm=n=>{const t=tach(n);return t.d+'/'+t.m},dmy=n=>dm(n)+'/'+tach(n).y;
 const web=u=>/^https:\/\//.test(u)?u:null;
 const U=location.origin+location.pathname;
 const HIEN=8; // số sự kiện hiện sẵn ở mỗi khu, còn lại nằm sau nút Xem thêm
-let nay=homNay(),ds=[],loc=new URLSearchParams(location.search).get('loai')||'',tim=''; // ?loai=phim mở sẵn bộ lọc
+let nay=homNay(),ds=[],loc=new URLSearchParams(location.search).get('loai')||'',tim=''; // ?loai=ra-mat mở sẵn bộ lọc
 // So chữ không phân biệt dấu, hoa thường: gõ "soobin" hay "toc tien" đều ra
 const tron=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 const gioXem=e=>e.gio||(e.le?'':'ban tổ chức chưa công bố giờ');
@@ -60,14 +60,15 @@ const veSapToi=()=>{
   // Sự kiện báo chí công bố + lễ hội hàng năm rơi vào 10 ngày tới
   // Khi tìm theo tên thì tìm hết mọi sự kiện đã biết, kể cả sau 10 ngày
   const q=tron(tim),sap=ds.filter(e=>e.trang_thai!=='huy').map(e=>({...e,a:so(e.tu),b:so(e.den)})).filter(e=>e.b>=nay&&!(e.het&&Date.parse(e.het)<bay));
-  const co=sap.filter(e=>q||e.a<=het);
+  // Premiere công bố trước nhiều tuần: bấm bộ lọc này thì hiện hết, không giới hạn 10 ngày
+  const RM='ra-mat',co=sap.filter(e=>q||e.a<=het||loc===RM&&e.loai===RM);
   $('#ds-ten').replaceChildren(...[...new Set(sap.flatMap(e=>e.nghe_si||[]))].sort((a,b)=>a.localeCompare(b,'vi')).map(x=>{const o=el('option');o.value=x;return o}));
   const le=LE_HOI.filter(l=>!l.q.thang).map(l=>{const x=lanToi(l.q,nay);return{ten:l.ten,loai:l.nhom==='dan-gian'?'le-hoi':'ton-giao',khu:l.khu,a:x[0],b:x[1],gio:/âm|Giêng|Hồi/.test(l.khi)?l.khi:'',dia_diem:l.noi,ban_do:l.ban_do,mo_ta:l.mo_ta,nguon:l.nguon?[l.nguon]:[],anh:l.anh,noi_bat:!!l.lon,le:true}}).filter(e=>e.a<=het);
   // Triển lãm dài ngày đã mở từ trước xếp cuối, nhường chỗ cho sự kiện sắp hết hoặc sắp tới
   const moc=e=>e.a<nay&&e.b>het?het+1:Math.max(e.a,nay);
   const w=tach(nay).w,t7=w?nay+6-w:nay-1,cuoi=e=>e.b>=Math.max(nay,t7)&&e.a<=t7+1;
   const tat=[...co,...le].sort((x,y)=>moc(x)-moc(y)||x.b-y.b);
-  const loai=[...new Set(tat.map(e=>e.loai))].sort((a,b)=>Object.keys(LOAI).indexOf(a)-Object.keys(LOAI).indexOf(b)),mp=tat.some(e=>e.mien_phi);
+  const loai=[...new Set([...tat.map(e=>e.loai),...(sap.some(e=>e.loai===RM)?[RM]:[])])].sort((a,b)=>Object.keys(LOAI).indexOf(a)-Object.keys(LOAI).indexOf(b)),mp=tat.some(e=>e.mien_phi);
   const nh=tat.some(e=>e.nhan_hang),ns=tat.some(e=>e.nghe_si);
   if(loc&&!['mp','hn','ct'].includes(loc)&&!(loc==='nh'&&nh)&&!(loc==='ns'&&ns)&&!loai.includes(loc))loc='';
   const L=$('#loc');L.replaceChildren(...[['','Tất cả'],['hn','Hôm nay'],['ct','Cuối tuần'],...(ns?[['ns','Có nghệ sĩ']]:[]),...(mp?[['mp','Miễn phí']]:[]),...(nh?[['nh','Nhãn hàng tổ chức']]:[]),...loai.map(x=>[x,LOAI[x]||'Khác'])].map(([v,c])=>{const b=el('button','',c);b.type='button';b.setAttribute('aria-pressed',v===loc);b.onclick=()=>{loc=v;veSapToi();[...$('#loc').children].find(x=>x.getAttribute('aria-pressed')==='true').focus({preventScroll:true})};return b}));
@@ -89,7 +90,7 @@ const veSapToi=()=>{
   $('#khoang').textContent='Từ '+dm(nay)+' đến '+dmy(het);
   $('#trong').textContent=q?'Chưa thấy sự kiện sắp tới nào có “'+tim.trim()+'”. Bạn thử gõ ngắn hơn, hoặc quay lại sau vì danh sách cập nhật mỗi ngày.':'Chưa có sự kiện nào được công bố cho mục này trong 10 ngày tới.';
   $('#loc').hidden=!!q;
-  $('#dem').textContent=q?xem.length+' sự kiện sắp tới có “'+tim.trim()+'”':xem.length+' sự kiện, trong đó '+tt.length+' ở trung tâm';
+  $('#dem').textContent=q?xem.length+' sự kiện sắp tới có “'+tim.trim()+'”':xem.length+' sự kiện'+(tt.length?', trong đó '+tt.length+' ở trung tâm':'');
 };
 $('#tim').addEventListener('input',e=>{tim=e.target.value;veSapToi()});
 $('#tim').form.addEventListener('submit',e=>{e.preventDefault();$('#tim').blur()});
@@ -111,7 +112,7 @@ const veHangNam=()=>{
 // ---- Lịch tháng: số sự kiện mỗi ngày, bấm vào ngày để xem tóm tắt và chép bài đăng ----
 const DAI=21; // sự kiện dài hơn số ngày này chỉ tính vào ngày mở cửa, các ngày sau nằm ở dòng "Đang mở dài ngày"
 const NEN=[['th','Threads','https://www.threads.com/intent/post?text='],['fb','Facebook','https://www.facebook.com/'],['zl','Zalo','https://chat.zalo.me/'],['tt','TikTok','https://www.tiktok.com/upload'],['ig','Instagram','https://www.instagram.com/']];
-const THE={'le-hoi':'lehoi','am-nhac':'amnhac','san-khau':'sankhau','phim':'phimchieurap','trien-lam':'trienlam','gia-dinh':'giadinh','the-thao':'thethao','am-thuc':'amthuc','mua-sam':'muasam','ton-giao':'tongiao'};
+const THE={'le-hoi':'lehoi','am-nhac':'amnhac','san-khau':'sankhau','ra-mat':'ramatphim','phim':'phimchieurap','trien-lam':'trienlam','gia-dinh':'giadinh','the-thao':'thethao','am-thuc':'amthuc','mua-sam':'muasam','ton-giao':'tongiao'};
 let thang=null,chonNgay=null,nen='th';
 const locLich={mp:false,tt:false}; // bộ lọc của lịch: miễn phí, trung tâm; bật được cả hai
 const qua=e=>(!locLich.mp||e.mien_phi)&&(!locLich.tt||e.khu==='trung-tam');

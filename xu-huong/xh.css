@@ -41,11 +41,12 @@
 .sk-ds{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 28px;margin-top:32px}.sk-ds li{border-top:3px solid var(--ink);padding-top:12px}
 .sk-ds .khi{margin:0;font:700 24px/1.2 Fraunces,Georgia,serif;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.sk-ds .khi span{font:700 14px/1.4 "Be Vietnam Pro",sans-serif;color:#0b6b43}
 .sk-ds h3{margin-top:8px}.sk-ds .noi{color:var(--mo);font-size:15px;margin-top:2px}
+.sk-ds .khi .do{color:var(--do)}.sk-ds.ba{grid-template-columns:repeat(3,1fr)}.sk-ds .khach{font-weight:600}.sk-ds .khach span{font-weight:400;color:var(--mo)}
 .trong{margin-top:32px;padding:28px;background:#fff;border-radius:var(--r)}
 /* Phim chiếu rạp: dùng lại bảng nghệ sĩ và lưới sự kiện */
 .muc .loai{margin:0;font-size:15px;color:var(--mo)}.loai b{color:#0b6b43;margin-right:10px}
 
-@media(max-width:1000px){.dau,.sk-ds{grid-template-columns:1fr 1fr;row-gap:24px}.cd,.bc{grid-template-columns:1fr}.ns>li{grid-template-columns:52px 1fr}.ns .nd{grid-column:2}}
+@media(max-width:1000px){.dau,.sk-ds,.sk-ds.ba{grid-template-columns:1fr 1fr;row-gap:24px}.cd,.bc{grid-template-columns:1fr}.ns>li{grid-template-columns:52px 1fr}.ns .nd{grid-column:2}}
 @media(max-width:640px){
 .nt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px}.nt::-webkit-scrollbar{display:none}.nt button{flex:none}.cho-ai .nt{margin-inline:-17px;padding-inline:17px}.bai small{display:block;margin:0 0 6px}
 .bia-xh>img{width:100%;height:330px}.bia-xh::after{background:linear-gradient(#0d0d1000 60px,#0d0d10 330px)}
@@ -53,5 +54,5 @@
 .dau{gap:18px 18px;margin-top:26px}.dau b{font-size:18px}
 .cd{margin-top:24px}.cd>li{padding-left:52px}.cd>li::before,.ns>li::before{font-size:38px}.cd>li:nth-child(n+10)::before{font-size:32px}.xh .cd h3{font-size:20px}.cd .co-anh{padding:0 0 18px}.cd .co-anh img{height:210px}.cd .co-anh .nd{padding-left:52px}.cd .co-anh::before{top:228px}.xh .cd .co-anh h3{font-size:24px}
 .ns>li{grid-template-columns:40px 1fr;gap:0 12px}.xh .ns h3{font-size:24px}
-.sk-ds{grid-template-columns:1fr;gap:24px;margin-top:24px}.lk a{padding-block:11px}.xh .phu-de{margin-top:38px;font-size:25px}
+.sk-ds,.sk-ds.ba{grid-template-columns:1fr;gap:24px;margin-top:24px}.lk a{padding-block:11px}.xh .phu-de{margin-top:38px;font-size:25px}
 }

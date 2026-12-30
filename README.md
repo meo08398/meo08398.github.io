@@ -34,11 +34,12 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 - Mở thẳng một ngày trong lịch: thêm `#9-1` vào địa chỉ, `#9-1-mp`, `#9-1-tt`, `#9-1-mp-tt` để bật sẵn bộ lọc miễn phí, trung tâm
 - Xem thử một ngày khác: thêm `?ngay=2027-02-01` vào địa chỉ
 
-Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, phim, trien-lam, gia-dinh, the-thao, am-thuc, mua-sam, ton-giao), `khu`, `tu`, `den`, `dia_diem`, `mo_ta`, `nguon` và tùy chọn `gio`, `gia`, `mien_phi`, `ban_do`, `anh`, `noi_bat`, `nhan_hang` (tên nhãn hàng hoặc trung tâm thương mại tổ chức, để lọc riêng), `chua_ro_den` (true khi chưa công bố ngày kết thúc: `den` chỉ là hạn phải kiểm tra lại, trang không hiện ngày đó), `het` (giờ kết thúc, sau đó tự ẩn), `trang_thai` (`doi` hoặc `huy`).
+Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, ra-mat, phim, trien-lam, gia-dinh, the-thao, am-thuc, mua-sam, ton-giao), `khu`, `tu`, `den`, `dia_diem`, `mo_ta`, `nguon` và tùy chọn `gio`, `gia`, `mien_phi`, `ban_do`, `anh`, `noi_bat`, `nhan_hang` (tên nhãn hàng hoặc trung tâm thương mại tổ chức, để lọc riêng), `chua_ro_den` (true khi chưa công bố ngày kết thúc: `den` chỉ là hạn phải kiểm tra lại, trang không hiện ngày đó), `het` (giờ kết thúc, sau đó tự ẩn), `trang_thai` (`doi` hoặc `huy`).
 - `gio`: khung giờ đầu và cuối, như `19:00–22:30`. Chỉ biết giờ bắt đầu thì ghi `Từ 19:00`; nguồn ghi dự kiến thì thêm `(dự kiến)`. Không viết "Buổi tối" trơ trọi: chưa có giờ thì ghi mốc đã biết trước rồi thêm `ban tổ chức chưa công bố giờ mở màn` (cụm này tự bỏ khỏi bài đăng). Bỏ trống thì trang tự ghi "ban tổ chức chưa công bố giờ"
-- `phim`: buổi ra mắt phim (premiere) có thảm đỏ và khách mời nổi tiếng, liên hoan phim ở TP.HCM. Không đưa các suất đoàn phim tới rạp gặp khán giả (cinetour): chủ trang đã yêu cầu bỏ. Chỉ ghi `nghe_si` khi có nguồn nói rõ ai tới. Buổi chỉ dành cho khách mời thì ghi rõ trong `mo_ta`. Suất chiếu thường không đưa vào sự kiện
+- `ra-mat`: premiere, tức buổi ra mắt phim có thảm đỏ và khách mời nổi tiếng ở TP.HCM. Chỉ thêm khi hãng phim hoặc báo đã công bố ngày. `nghe_si` chỉ ghi người được nêu tên là khách mời. Chưa rõ rạp, thảm đỏ hay chỗ cho khán giả thì nói rõ trong `mo_ta`. Bộ lọc này hiện mọi buổi sắp tới, không giới hạn 10 ngày. Không đưa các suất đoàn phim tới rạp gặp khán giả (cinetour): chủ trang đã yêu cầu bỏ
+- `phim`: liên hoan phim, tuần phim. Suất chiếu thường không đưa vào sự kiện
 - `chua_ro_noi`: true khi chưa công bố địa điểm, trang sẽ bỏ nút Chỉ đường
-- Mở trang với bộ lọc có sẵn: thêm `?loai=phim` (hoặc mã `loai` khác) vào địa chỉ
+- Mở trang với bộ lọc có sẵn: thêm `?loai=ra-mat` (hoặc mã `loai` khác) vào địa chỉ
 - `nghe_si`: mảng tên người biểu diễn hoặc khách mời, người nổi tiếng nhất đứng đầu vì tên đó thành hashtag. Chỉ ghi người được công bố cho đúng đêm ở đúng thành phố đó. Người xem tìm được theo tên này. Sự kiện `am-nhac` bỏ trống thì trang tự ghi "Nghệ sĩ: chưa công bố"
 - `chuong_trinh`: mảng dòng ngắn dưới 90 ký tự, có giờ thì ghi `20:30: bắt đầu biểu diễn`
 - Đêm nhạc nằm trong lễ hội nhiều ngày, hoặc các vở kịch khác diễn viên, thì tách thành mục riêng đúng ngày để tên nghệ sĩ không hiện sang ngày khác
@@ -56,10 +57,11 @@ Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, phim, trie
 - `nguoi`: 10 người được bàn luận nhiều nhất theo bảng BSI Top10 Influencers hằng tháng của Buzzmetrics. `thang` là tháng của bảng, dạng `2026-10`. Bảng ra khoảng cuối tháng sau, xem ở buzzmetrics.com/en/phan-loai-bai-viet-bsi/bang-xep-hang-bsi-top10
   - `diem` là cột BSI trong ảnh bảng số liệu cuối bài, xếp giảm dần. Phần chữ của bài không ghi thứ hạng nên phải mở ảnh bảng. Giữ đủ 10 tên và đúng thứ tự của một bảng, không trộn với bảng của nơi khác
   - `vi_sao` dưới 160 ký tự, nói chuyện của đúng tháng đó và chỉ về công việc, bỏ chuyện gia đình, tình cảm. Mỗi người có `nguon`. Không dùng ảnh người vì chưa có giấy phép
-- `nghe_si.binh_chon`: giải thưởng đang bình chọn. `su_kien`: xếp theo ngày, có `tu`, `den`, `noi`, `mien_phi`
+- `nghe_si.binh_chon`: giải thưởng đang bình chọn. `su_kien`: xếp theo ngày, có `tu`, `den`, `noi`, `mien_phi`, `nhan` (nhãn ngắn như `Premiere`)
 - `phim`: phim chiếu rạp. `ngay` là ngày của số liệu, luôn lấy ngày gần nhất đã trọn, không lấy hôm nay vì số còn đang chạy. Nguồn: momo.vn/cinema/doanh-thu, chọn đúng ngày rồi chép
   - `chieu`: 5–10 phim, xếp theo `ngay_thu` (doanh thu ngày đó, triệu đồng). `tong` là tổng doanh thu (tỷ đồng), không có thì bỏ. Không tính buổi phát concert. `loai` ghi thể loại, độ tuổi, thời lượng; nguồn ghi độ tuổi khác nhau thì bỏ độ tuổi. `tom` dưới 160 ký tự, không lộ kết phim. `viet`: true với phim Việt
   - `sap`: phim sắp ra rạp, `tu` là ngày khởi chiếu, qua ngày đó thì tự ẩn. Phim vừa ra rạp thì chuyển sang `chieu`
+  - `premiere`: các buổi ra mắt phim đã diễn ra ở TP.HCM trong khoảng một tháng, mới nhất trước, quá 45 ngày tự ẩn. `khach` là 1–6 khách nổi tiếng được báo nêu tên có mặt, không ghi diễn viên của phim trừ khi nguồn nói tới dự. Premiere trong `su-kien.json` qua ngày thì tìm bài tường thuật rồi chuyển vào đây
   - Không dùng áp phích hay ảnh cắt từ phim vì chưa có giấy phép
 - Không ghi năm trong tên trang. Không đăng tin đồn đời tư, tai nạn, vụ án
 
