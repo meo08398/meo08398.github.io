@@ -1,5 +1,6 @@
 // Không có JavaScript thì mọi thông tin vẫn hiện đủ ngay dưới từng địa điểm.
 {
+const T=window.T||((s,v)=>v?s.replace(/\{(\w+)\}/g,(_,k)=>v[k]):s); // chữ hiện cho người xem đi qua T để có bản tiếng Anh (ngon-ngu/)
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 document.documentElement.classList.add('js');
 const hop=$('#xem'),ruot=$('.ruot',hop),items=$$('article'),goc=document.title;
@@ -8,11 +9,11 @@ const hop=$('#xem'),ruot=$('.ruot',hop),items=$$('article'),goc=document.title;
 const gui=async(nut,url,title)=>{
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,url})}catch{}return}
   const cu=nut.textContent;
-  try{await navigator.clipboard.writeText(url);nut.textContent='Đã chép link'}catch{nut.textContent=url}
+  try{await navigator.clipboard.writeText(url);nut.textContent=T('Đã chép link')}catch{nut.textContent=url}
   setTimeout(()=>nut.textContent=cu,2500);
 };
 const trang=location.origin+location.pathname;
-$$('.gui').forEach(b=>{if(navigator.share&&matchMedia('(pointer:coarse)').matches)b.textContent='Gửi qua Zalo, Messenger';b.addEventListener('click',()=>gui(b,trang,goc))});
+$$('.gui').forEach(b=>{if(navigator.share&&matchMedia('(pointer:coarse)').matches)b.textContent=T('Gửi qua Zalo, Messenger');b.addEventListener('click',()=>gui(b,trang,goc))});
 
 // Khung chi tiết: mỗi địa điểm có link riêng (#cu-chi), nút Quay lại của điện thoại sẽ đóng khung
 let tuMo=false;
@@ -20,7 +21,7 @@ const mo=a=>{
   const h=document.createElement('h2');h.id='xem-ten';h.textContent=$('h3',a).textContent;
   const img=$('img',a).cloneNode();img.loading='eager';img.sizes='(max-width:640px) 100vw, 760px';
   const khu=$('.khu',a).cloneNode(true),more=$('.more',a).cloneNode(true);
-  const b=document.createElement('button');b.type='button';b.className='nut sang';b.textContent='Chia sẻ nơi này';
+  const b=document.createElement('button');b.type='button';b.className='nut sang';b.textContent=T('Chia sẻ nơi này');
   b.addEventListener('click',()=>gui(b,trang+'#'+a.id,h.textContent+' | '+goc));
   $('.go',more).append(b);
   const sao=$('.sao',a);if(sao)khu.append(' ',sao.cloneNode(true));
@@ -59,7 +60,7 @@ const loc=b=>{
     a.hidden=!ok;n+=ok;
   }
   const ten=b.dataset.khu?$('span',b).firstChild.textContent:b.dataset.loc?b.textContent:'';
-  $('.dem').textContent=n+' địa điểm'+(ten?': '+ten:'');
+  $('.dem').textContent=T('{n} địa điểm',{n})+(ten?': '+ten:'');
 };
 nuts.forEach(b=>b.addEventListener('click',()=>loc(b)));
 // Địa chỉ dạng #loc-toi (từ Menu) mở sẵn bộ lọc
@@ -82,13 +83,13 @@ const mark=()=>{
 addEventListener('scroll',mark,{passive:true});new ResizeObserver(mark).observe(document.body);mark();
 
 // Lấy vài sự kiện nổi bật ở trung tâm cho khung mời xem trang sự kiện
-fetch('su-kien/su-kien.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+fetch('/su-kien/su-kien.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   const g=n=>new Date(Date.now()+7*36e5+n*864e5).toISOString().slice(0,10),nay=g(0),het=g(10);
-  const x=d.su_kien.filter(e=>(e.khu==='trung-tam'||e.gan)&&e.trang_thai!=='huy'&&e.den>=nay&&e.tu<=het&&!(e.het&&Date.parse(e.het)<Date.now())).sort((a,b)=>!!b.noi_bat-!!a.noi_bat||(a.tu<b.tu?-1:1)).slice(0,3);
-  if(x.length)$('#sk-tin').textContent='Trong 10 ngày tới: '+x.map(e=>e.ten).join('; ')+'.';
+  const x=(window.NN?NN.suKien(d.su_kien):d.su_kien).filter(e=>(e.khu==='trung-tam'||e.gan)&&e.trang_thai!=='huy'&&e.den>=nay&&e.tu<=het&&!(e.het&&Date.parse(e.het)<Date.now())).sort((a,b)=>!!b.noi_bat-!!a.noi_bat||(a.tu<b.tu?-1:1)).slice(0,3);
+  if(x.length)$('#sk-tin').textContent=T('Trong 10 ngày tới: ')+x.map(e=>e.ten).join('; ')+'.';
 }).catch(()=>{});
 // Vài chủ đề đang hot cho khung mời xem trang xu hướng
-fetch('xu-huong/xu-huong.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+if($('#xh-tin'))fetch('/xu-huong/xu-huong.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   const nay=new Date(Date.now()+7*36e5).toISOString().slice(0,10),x=d.chu_de.filter(c=>!c.den||c.den>=nay).slice(0,3);
   if(x.length)$('#xh-tin').textContent='Đang hot: '+x.map(c=>c.ten).join('; ')+'.';
 }).catch(()=>{});

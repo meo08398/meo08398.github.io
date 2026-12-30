@@ -2,7 +2,8 @@
 const TT=require('../thoi-tiet.js'),fs=require('fs'),loi=[],bao=x=>loi.push(x);
 const d=JSON.parse(fs.readFileSync('su-kien/su-kien.json')),anh=[...Object.keys(JSON.parse(fs.readFileSync('nguon/anh.json'))),'phao-hoa','lang-ong','phap-hoa'];
 const L=['le-hoi','am-nhac','san-khau','ra-mat','phim','trien-lam','gia-dinh','the-thao','am-thuc','mua-sam','ton-giao'],K=['trung-tam','lan-can','xa'];
-const TRUONG=['id','ten','loai','khu','tu','den','het','gio','dia_diem','ban_do','gia','mien_phi','noi_bat','anh','mo_ta','nguon','trang_thai','nhan_hang','chua_ro_den','chua_ro_noi','nghe_si','chuong_trinh','gan','cho'];
+const TRUONG=['id','ten','loai','khu','tu','den','het','gio','dia_diem','ban_do','gia','mien_phi','noi_bat','anh','mo_ta','nguon','trang_thai','nhan_hang','chua_ro_den','chua_ro_noi','nghe_si','chuong_trinh','gan','cho','en'];
+const NN=require('../../ngon-ngu/en.js'),an=[];
 const ngay=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 if(isNaN(Date.parse(d.cap_nhat))||!/\+07:00$/.test(d.cap_nhat))bao('cap_nhat phải là giờ Việt Nam, dạng 2027-01-05T06:00:00+07:00');
 if(!Array.isArray(d.su_kien)||!d.su_kien.length)bao('danh sách trống');
@@ -25,5 +26,9 @@ for(const e of d.su_kien||[]){const t=e.id||e.ten;
  for(const k of['nghe_si','chuong_trinh'])if(e[k]&&(!Array.isArray(e[k])||!e[k].length||e[k].some(x=>typeof x!=='string'||!x.trim()||x.length>(k==='nghe_si'?45:90))))bao(t+': '+k+' phải là mảng dòng ngắn');
  if(e.nghe_si&&new Set(e.nghe_si).size<e.nghe_si.length)bao(t+': nghe_si trùng tên');
  if(e.gio&&!/\d:\d\d|chưa công bố|ngoài trời/.test(e.gio))bao(t+': gio phải có giờ cụ thể, hoặc ghi rõ ban tổ chức chưa công bố giờ');
+ // Tiếng Anh: thiếu thì sự kiện không hiện ở bản tiếng Anh, chỉ cảnh báo chứ không chặn
+ if(e.en&&(typeof e.en!=='object'||Object.keys(e.en).some(k=>!['ten','mo_ta','gio','gia','dia_diem','chuong_trinh'].includes(k))))bao(t+': en chỉ gồm ten, mo_ta và tùy chọn gio, gia, dia_diem, chuong_trinh, hoặc ghi false');
+ else{const th=NN.THIEU(e);if(e.en!==false&&th.length)an.push('  - '+t+': thiếu '+th.join(', '))}
  if((e.mo_ta||'').length>330)bao(t+': mo_ta quá dài');}
-if(loi.length){console.error(loi.join('\n'));process.exit(1)}console.log('OK,',d.su_kien.length,'sự kiện');
+if(loi.length){console.error(loi.join('\n'));process.exit(1)}if(an.length)console.warn('CẢNH BÁO: '+an.length+' sự kiện đang bị ẩn ở bản tiếng Anh:\n'+an.join('\n'));
+console.log('OK,',d.su_kien.length,'sự kiện,',d.su_kien.filter(e=>!NN.THIEU(e).length).length,'có tiếng Anh');

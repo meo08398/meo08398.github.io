@@ -1,1 +1,47 @@
-globalThis.NN={ma:'en',chu:{}};if(typeof module!=='undefined')module.exports=globalThis.NN;
+// Tiếng Anh cho phần do mã trong trình duyệt tạo ra: chữ (chu), ngày tháng, giờ, giá, nơi tổ chức. Các tệp build.js và kiem-tra.js cũng dùng.
+// Thêm ngôn ngữ khác: chép tệp này, đổi nội dung, rồi khai báo trong dich.js.
+(g=>{
+const THANG=['January','February','March','April','May','June','July','August','September','October','November','December'],T3=THANG.map(x=>x.slice(0,3));
+const DAU=/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
+// 19:30 → 7:30 pm
+const gio1=(h,m)=>{h=+h;if((h===24||h===0)&&m==='00')return'midnight';if(h===12&&m==='00')return'noon';const s=h>=12&&h<24?'pm':'am',x=h%12||12;return x+(m==='00'?'':'∶'+m)+' '+s};
+const doi=s=>s.replace(/(\d{1,2}):(\d\d)(?:\s*[–-]\s*|\s+đến\s+|\s+tới\s+)(\d{1,2}):(\d\d)/g,(_,a,b,c,d)=>gio1(a,b)+'–'+gio1(c,d)).replace(/\b(\d{1,2}):(\d\d)\b/g,(_,a,b)=>gio1(a,b))
+  .replace(/(?:ngày )?\b(\d{1,2})\/(\d{1,2})\b(?!\/)/g,(m,d,t)=>+t>=1&&+t<=12?+d+' '+T3[t-1]:m).replace(/∶/g,':');
+// Cụm hay gặp trong giờ và giá. Cụm dài đứng trước
+const CUM=[[/ban tổ chức chưa công bố giờ( mở màn| chiếu| các tối trước)?/gi,'time not announced yet'],[/truyền hình trực tiếp từ/gi,'live on TV from'],[/mở cửa từ/gi,'doors open from'],[/nhận khách từ/gi,'doors open from'],[/chiếu mở màn/gi,'opening film'],[/khai mạc/gi,'opens'],[/\(dự kiến\)/g,'(expected)'],[/dự kiến đến/gi,'expected to run until'],[/bật đèn từ/gi,'lights on from'],[/rạng sáng( ngày)?/g,'just after midnight on'],[/1 am sáng/g,'1 am'],[/hằng ngày|mỗi ngày/g,'daily'],[/nghỉ thứ hai/gi,'closed Mondays'],[/trưng bày ngoài trời/gi,'outdoor display, any time'],[/khoảng (\d+) phút/g,'about $1 minutes'],[/mở đến/gi,'open until'],[/buổi tối/gi,'evening'],[/^đến /i,'until '],[/ đến /g,' to '],[/\btừ /gi,'from '],[/ và /g,' and '],[/khoảng /gi,'about '],
+ [/miễn phí/gi,'free'],[/trẻ em/gi,'children'],[/mỗi suất/g,'per film'],[/vé bảo tàng/gi,'museum ticket'],[/vé vào cổng/gi,'entrance ticket'],[/đợt khai trương/g,'opening offer'],[/(\d)\s*đ(?![\p{L}])/gu,'$1₫']];
+const tien=s=>s.replace(/\d{1,3}(?:\.\d{3})+/g,x=>x.replace(/\./g,','));
+const hoa=s=>s.charAt(0).toUpperCase()+s.slice(1);
+// Trả về null khi còn chữ Việt chưa dịch được: khi đó mục cần ghi en.gio hoặc en.gia
+const cum=s=>{if(!s)return s;let x=tien(doi(s));for(const[a,b]of CUM)x=x.replace(a,b);return DAU.test(x)?null:hoa(x)};
+// Nơi tổ chức: giữ tên và địa chỉ tiếng Việt như trên biển, thêm nghĩa cho những nơi hay gặp
+const NOI={'Phố đi bộ Nguyễn Huệ':'Nguyễn Huệ Walking Street','Nhà hát Bến Thành':'Bến Thành Theatre','Nhà hát Hòa Bình':'Hòa Bình Theatre','Nhà hát kịch IDECAF':'IDECAF Theatre','Nhà hát kịch 5B':'5B Theatre','Nhà thi đấu Phú Thọ':'Phú Thọ Arena','Nhà thi đấu Tân Bình':'Tân Bình Arena','Thảo Cầm Viên':'Saigon Zoo','Dinh Độc Lập':'Independence Palace','Nhà thờ Đức Bà':'Notre-Dame Cathedral','Công viên Lê Văn Tám':'Lê Văn Tám Park','Công viên Bến Bạch Đằng':'Bạch Đằng Wharf Park','Công viên 30/4':'30 April Park','Công viên Sáng tạo':'Creative Park','Công viên Sáng Tạo':'Creative Park','Công viên Gia Định':'Gia Định Park','Công viên Phú Lâm':'Phú Lâm Park','Đường sách TP.HCM':'Book Street','Bảo tàng Lịch sử TP.HCM':'Museum of History','Bảo tàng Tôn Đức Thắng':'Tôn Đức Thắng Museum','Nhà ga metro Bến Thành':'Bến Thành metro station','Cung Văn hóa Lao động':'Labour Culture Palace','Nhà Thiếu nhi TP.HCM':'Children’s House','Hội Mỹ thuật TP.HCM':'Fine Arts Association','Quảng trường Tháp Tam Thắng':'Tam Thắng Tower Square','Quảng trường Tân Mỹ':'Tân Mỹ Square','Công viên nước Đầm Sen':'Đầm Sen Water Park','Khu du lịch Đại Nam':'Đại Nam park','Bến Bình Đông':'Bình Đông Wharf','Nhà hát Truyền hình HTV':'HTV Television Theatre'};
+const noi=s=>{const[a,...b]=s.split(', ');return[(NOI[a]?NOI[a]+' ('+a+')':a),...b].join(', ').replace(/phường ([^,()]+)/g,'$1 Ward').replace(/xã ([^,()]+)/g,'$1 Commune').replace(/\bTầng (\w+)/g,'Floor $1').replace(/\btầng (\w+)/g,'floor $1').replace(/\blầu (\d+)/g,'floor $1').replace(/đường (3\/2|3 Tháng 2)/g,'$1 Street').replace(/đường (\p{Lu}[\p{L} ]+)/gu,'$1 Street').replace(/, gần /g,', near ').replace(/, cạnh /g,', next to ').replace(/next to ga metro ([^,()]+)/g,'next to $1 metro station').replace(/\bcầu (\p{Lu}[\p{L} ]+)/gu,'$1 Bridge')};
+// Sự kiện: lấy phần en, tự dịch giờ, giá và nơi tổ chức. Thiếu phần nào thì mục đó không hiện ở bản tiếng Anh. en: false là cố ý chỉ để tiếng Việt
+const THIEU=e=>{if(e.en===false)return['en:false'];const n=e.en||{},r=[];if(!n.ten)r.push('en.ten');if(!n.mo_ta)r.push('en.mo_ta');if(e.gio&&!n.gio&&cum(e.gio)===null)r.push('en.gio');if(e.gia&&!n.gia&&cum(e.gia)===null)r.push('en.gia');return r};
+const suKien=ds=>ds.filter(e=>!THIEU(e).length).map(e=>{const n=e.en,{chuong_trinh,...r}=e;return{...r,goc:{ten:e.ten,dia_diem:e.dia_diem,gio:e.gio,ban_do:e.ban_do},ten:n.ten,mo_ta:n.mo_ta,ban_do:e.ban_do||e.dia_diem+', TP Hồ Chí Minh',dia_diem:n.dia_diem||noi(e.dia_diem),...(e.gio?{gio:n.gio||cum(e.gio)}:{}),...(e.gia?{gia:n.gia||cum(e.gia)}:{}),...(n.chuong_trinh?{chuong_trinh:n.chuong_trinh}:{})}});
+// Quán: như sự kiện
+const THIEUQ=x=>{if(x.en===false)return['en:false'];const n=x.en||{},r=[];if(!n.mon)r.push('en.mon');if(!n.tom)r.push('en.tom');if(x.gio&&!n.gio&&cum(x.gio)===null)r.push('en.gio');if(x.gia&&!n.gia&&cum(x.gia)===null)r.push('en.gia');return r};
+const quan=ds=>ds.filter(x=>!THIEUQ(x).length).map(x=>({...x,mon:x.en.mon,tom:x.en.tom,dcVi:x.dc,dc:noi(x.dc),...(x.gio?{gio:x.en.gio||cum(x.gio)}:{}),gia:x.en.gia||cum(x.gia)}));
+// Đường dẫn trong trang: tiếng Việt → tiếng Anh. Trang chỉ có tiếng Việt thì về trang tiếng Anh gần nhất
+const duong=u=>{const m=/^([^#?]*)(.*)$/.exec(u),M={'/':'/en/','/su-kien/':'/en/events/','/cam-nang/':'/en/guide/','/di-lai/':'/en/getting-around/'};if(/^\/xu-huong\/#mon/.test(u))return'/en/#food';return M[m[1]]?M[m[1]]+m[2]:'/en/'};
+const chu={
+'Hôm nay':'Today','Ngày mai':'Tomorrow','Còn {n} ngày':'In {n} days','Ngày cuối':'Last day','Đang diễn ra':'On now','đang':'open','mở':'now','cửa':'','đến':'until','tháng':'in','Từ {x}':'From {x}','Từ {a} đến {b}':'{a} to {b}',
+'Lễ hội':'Festival','Âm nhạc':'Music','Sân khấu':'Theatre','Premiere ra mắt phim':'Film premiere','Liên hoan phim':'Film festival','Triển lãm, sách':'Exhibitions & books','Gia đình':'Family','Thể thao':'Sport','Ẩm thực':'Food','Mua sắm':'Markets & shopping','Tôn giáo':'Religious','Sự kiện':'Event','Khác':'Other',
+'Lễ hội, ngày lễ lớn':'Big holiday','Ngày hội văn hóa':'Culture festival','Chùa, miếu':'Pagoda','Công giáo':'Catholic','Hồi giáo':'Muslim','Ấn giáo':'Hindu',
+'ban tổ chức chưa công bố giờ':'time not announced yet','Nghệ sĩ: ':'With: ','chưa công bố':'to be announced',' và {n} người nữa':' and {n} more','Xem chương trình và đủ nghệ sĩ':'See the programme and full line-up','Xem chương trình':'See the programme','Xem đủ nghệ sĩ':'See the full line-up',
+'Miễn phí':'Free','Tổ chức: ':'By ','Đã đổi lịch':'Rescheduled','Giá: ':'Price: ','Giờ: ':'Time: ','Chỉ đường':'Directions','Nguồn: ':'Source: ',
+'Tất cả':'All','Cuối tuần':'This weekend','Có nghệ sĩ':'Named artists','Nhãn hàng tổ chức':'Brand events',
+'Xem thêm {n} sự kiện':'Show {n} more','{n} sự kiện':'{n} events',', trong đó {n} gần trung tâm':', {n} of them near the centre','{n} sự kiện sắp tới có “{x}”':'{n} upcoming events with “{x}”',
+'Chưa thấy sự kiện sắp tới nào có “{x}”. Bạn thử gõ ngắn hơn, hoặc quay lại sau vì danh sách cập nhật mỗi ngày.':'Nothing coming up with “{x}”. Try a shorter word, or check back: the list is updated every evening.',
+'Chưa có sự kiện nào được công bố cho mục này trong 10 ngày tới.':'Nothing announced here for the next 10 days.',
+' (năm {y}: {a} – {b})':' (in {y}: {a} – {b})','Xem thêm {n} ngày lễ trong năm':'Show {n} more through the year',' · còn {n} ngày':' · in {n} days',
+' miễn phí':', all free',' gần trung tâm':', all near the centre',', {n} gần trung tâm':', {n} near the centre','. Bấm vào tên để xem thêm.':'. Tap a name for details.','Không có sự kiện nào khớp bộ lọc trong ngày này.':'Nothing matches the filter on this day.','Chưa có sự kiện nào được công bố riêng cho ngày này.':'Nothing announced for this day yet.','{n} nơi đang mở dài ngày':'{n} long-running shows also open',', hôm nay':', today','chưa có sự kiện':'no events yet',
+'Danh sách cập nhật ngày {x}.':'Listings updated {x}.','Chưa tải được danh sách sự kiện mới. Bạn thử mở lại trang nhé.':'Could not load the latest events. Please reload the page.',
+'Đã chép link':'Link copied','Gửi qua Zalo, Messenger':'Share with friends','Chia sẻ nơi này':'Share this place','{n} địa điểm':'{n} places','Trong 10 ngày tới: ':'Coming up: ',
+'Hỏi Mèo Siêu Quậy':'Ask the cat','Hỏi Mèo':'Ask the cat','Robot trả lời tự động':'Automatic answers','Đóng khung chat':'Close chat','Hỏi về địa điểm, sự kiện...':'Ask about places, events...','Câu hỏi của bạn':'Your question','Gửi câu hỏi':'Send','Xem ảnh':'Photo and details',
+'Mèo chưa tải được dữ liệu. Bạn xem lại mạng rồi hỏi lại giúp mình nhé.':'I couldn’t load my notes. Please check your connection and ask again.',
+'Meo! Mình là robot Mèo Siêu Quậy. Bạn muốn đi đâu, xem gì ở Sài Gòn? Gõ không dấu mình cũng hiểu.':'Meow! I’m the cat who lives here. Where would you like to go in Saigon? Ask me about places, events, food, getting around or staying safe.'};
+g.NN={ma:'en',chu,thang:THANG,thu:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],dm:t=>t.d+' '+T3[t.m-1],goi:['What’s on today?','Free things to do','How do I get from the airport?','One day in the centre'],cum,noi,suKien,quan,THIEU,THIEUQ,duong,doi,tien,DAU};
+if(typeof module!=='undefined')module.exports=g.NN;
+})(globalThis);

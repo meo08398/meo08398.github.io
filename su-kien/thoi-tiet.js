@@ -24,10 +24,11 @@ const VI={
  mau:'Số liệu mẫu để xem thử, không phải dự báo thật.',
  rieng:'Dự báo thời tiết tải thẳng từ Open-Meteo. Trang chỉ gửi tọa độ khu tổ chức sự kiện, không gửi vị trí của bạn. Như mọi trang web, Open-Meteo thấy địa chỉ mạng của máy bạn.',
  link:'https://www.nchmf.gov.vn/kttv/'};
+const gioEn=h=>(h%12||12)+(h>=12&&h<24?' pm':' am');
 const EN={
  thu:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
  loai:{'mua-to':'Heavy rain','dong':'Thunderstorms possible','mua':'Rain likely','mua-nhe':'Rain possible','nang-gat':'Strong sun','nang':'Sunny','may':'Cloudy','dem':'Mostly dry'},
- kha:p=>p+'% chance of rain',mm:m=>'about '+m+' mm',do_:VI.do_,gio:(a,b)=>a+':00–'+b+':00',caNgay:'daytime',gioGiat:'strong gusts',
+ kha:p=>p+'% chance of rain',mm:m=>'about '+m+' mm',do_:VI.do_,gio:(a,b)=>gioEn(a)+'–'+gioEn(b),caNgay:'daytime',gioGiat:'strong gusts',
  xa:'Still far off, may change.',chua:d=>'No forecast for this day yet. Check again from '+d+'.',dang:'Checking the forecast…',
  meo:{trong:'Indoors, so no weather worries.',trongMua:'Indoors. Just bring a raincoat for the way there.',gio:'Strong gusts, so keep away from trees and billboards.',dong:'Bring a raincoat. If you hear thunder, go indoors and stay away from trees.',muaTo:'Bring a raincoat, keep your phone dry and check with the organiser before you go.',mua:'Bring an umbrella or raincoat.',muaNhe:'Pack a folding umbrella.',nangMua:'Bring a hat, water and an umbrella.',gat:'Wear a hat and sunscreen, carry water and avoid the midday sun.',nang:'Bring a hat and water.',nong:'It will be hot, so drink plenty of water.',mat:'Pleasantly cool for walking.',thuong:'Good for walking, no raincoat needed.'},
  canh:'See official storm and heavy rain bulletins',

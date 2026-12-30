@@ -1,1 +1,1 @@
-module.exports={chu:{},mau:[],giu:new Set(),them:()=>({})};
+module.exports={san:false,chu:{},mau:[],giu:new Set(),them:()=>({})};
