@@ -3,7 +3,9 @@
 const fs=require('fs'),anh=JSON.parse(fs.readFileSync('nguon/anh.json'));
 const h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8);
 const s=f=>f+'?v='+h('su-kien/'+f),g=f=>'../'+f+'?v='+h(f),U='https://meo08398.github.io/su-kien/';
-const T='Sự kiện Sài Gòn cùng Mèo Siêu Quậy',D='Sự kiện đang và sắp diễn ra trong 10 ngày tới ở TP Hồ Chí Minh, cùng lịch lễ hội và ngày lễ tôn giáo hàng năm.';
+const T='Sự kiện Sài Gòn cùng Mèo Siêu Quậy',D='Hôm nay và cuối tuần này Sài Gòn có gì chơi? Hòa nhạc, triển lãm, sự kiện miễn phí ở TP Hồ Chí Minh trong 10 ngày tới, cùng lịch lễ hội hàng năm.',
+// Tiêu đề hiện trên Google, viết theo cách người ta hay tìm
+TG='Sự kiện Sài Gòn hôm nay, cuối tuần này | Mèo Siêu Quậy';
 const moi={'phao-hoa':{f:s('phao-hoa-nho.webp'),w:760,h:1139,alt:'Pháo hoa nổ trên đỉnh tòa Bitexco, soi bóng xuống sông Sài Gòn',pos:'50% 24%',page:'https://commons.wikimedia.org/wiki/File:Ban_phao_hoa_giao_thua_,_2015._Saigon_vietnam_-_panoramio.jpg',tg:'trungydang',L:'CC BY 3.0',lu:'https://creativecommons.org/licenses/by/3.0'},
 'lang-ong':{f:s('lang-ong-nho.webp'),w:760,h:570,alt:'Khuôn viên Lăng Ông Bà Chiểu với mái ngói đỏ và cây cổ thụ',page:'https://commons.wikimedia.org/wiki/File:Phong_c%E1%BA%A3nh_L%C4%83ng_%C3%94ng_B%C3%A0_Chi%E1%BB%83u.jpg',tg:'Bùi Thụy Đào Nguyên',L:'CC BY-SA 3.0',lu:'https://creativecommons.org/licenses/by-sa/3.0'}};
 // Ảnh có thể dùng trong su-kien.json: mọi mã trong nguon/anh.json và hai mã ở trên
@@ -13,7 +15,7 @@ const cr=a=>`${a.alt}: <a href="${a.page}" rel="noopener">${a.tg}</a>, ${a.lu?`<
 const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const nav=[['#sap-toi','Sắp tới','M12 3v5M12 16v5M3 12h5M16 12h5M5.600 5.600l3.500 3.500M14.900 14.900l3.500 3.500M5.600 18.400l3.500-3.500M14.900 9.100l3.500-3.500'],['#hang-nam','Hàng năm','M5 6h14v14H5zM5 11h14M9 3v5M15 3v5'],['../','Du lịch','M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z'],['#chia-se','Chia sẻ','M12 15V4M8 7.500 12 3.500l4 4M6 11H5v9h14v-9h-1']];
 fs.writeFileSync('su-kien/index.html',`<!DOCTYPE html>
-<html lang="vi" class="js"><head><meta charset="utf-8"><title>${T}</title>
+<html lang="vi" class="js"><head><meta charset="utf-8"><title>${TG}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#150303"><meta name="description" content="${D}">
 <meta property="og:title" content="${T}"><meta property="og:description" content="${D}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="${U}chia-se.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon.png" type="image/png"><link rel="stylesheet" href="${g('style.css')}"><link rel="stylesheet" href="${s('sk.css')}">${require('../../nguon/do-luong.js').the}</head><body id="top" class="sk-trang">

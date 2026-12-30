@@ -14,6 +14,11 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 
 Ảnh địa điểm lấy từ Wikimedia Commons, đã cắt và nén lại. Mỗi ảnh giữ giấy phép riêng, ghi trên trang và trong `nguon/anh.json`.
 
+## Google Tìm kiếm
+
+- `sitemap.xml`: danh sách trang gửi cho Google. Thêm trang mới thì thêm một dòng `<url>` ở đây. Không đưa `bao-cao/` vào
+- `robots.txt`: cho phép mọi máy tìm kiếm và chỉ tới `sitemap.xml`
+
 ## Trang sự kiện (`su-kien/`)
 
 Địa chỉ: https://meo08398.github.io/su-kien/
