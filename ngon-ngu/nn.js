@@ -12,7 +12,7 @@ let chon=null;try{chon=nho()}catch{}
 if(ma==='vi'&&chon==='en'&&!choXem){
   if(chiVi&&location.hash!=='#mon')try{kho('tu-trang',sessionStorage,location.pathname)}catch{}
   document.documentElement.style.visibility='hidden';
-  location.replace(chiVi?kia+(location.hash==='#mon'?'#food':''):kia+location.search+location.hash);
+  location.replace(chiVi?kia+(location.hash==='#mon'?'#an-uong':''):kia+location.search+location.hash);
 }
 addEventListener('pageshow',e=>{if(e.persisted)document.documentElement.style.visibility=''});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-nn]');if(!a)return;

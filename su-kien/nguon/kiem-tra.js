@@ -32,5 +32,8 @@ for(const e of d.su_kien||[]){const t=e.id||e.ten;
  else{const th=NN.THIEU(e);if(e.en!==false&&th.length)an.push('  - '+t+': thiếu '+th.join(', '))}
  if(e.khu!=='xa'&&!e.chua_ro_noi&&GB.timNoi(NOI,e)===undefined)bao(t+': thêm tọa độ của "'+e.dia_diem.split(',')[0]+'" vào su-kien/noi.json, xem README phần Gần bạn lúc này');
  if((e.mo_ta||'').length>330)bao(t+': mo_ta quá dài');}
-if(loi.length){console.error(loi.join('\n'));process.exit(1)}if(an.length)console.warn('CẢNH BÁO: '+an.length+' sự kiện đang bị ẩn ở bản tiếng Anh:\n'+an.join('\n'));
+// Lễ hội hằng năm và chữ do mã tạo ra cũng cần tiếng Anh
+{const co=require('../../ngon-ngu/en-le-hoi.js');for(const l of require('../le-hoi.js'))if(!co[l.id])an.push('  - lễ hội '+l.id+': thêm vào ngon-ngu/en-le-hoi.js');
+ for(const t of['.','su-kien','xu-huong','di-lai','hoi-meo','cam-nang'].filter(t=>fs.existsSync(t)))for(const f of fs.readdirSync(t).filter(x=>x.endsWith('.js')&&x!=='tra-loi-en.js'))for(const m of fs.readFileSync(t+'/'+f,'utf8').matchAll(/\bT\('((?:[^'\\]|\\.)*)'/g))if(NN.chu[m[1]]===undefined)an.push('  - '+t+'/'+f+': chữ “'+m[1]+'” thêm vào ngon-ngu/en.js')}
+if(loi.length){console.error(loi.join('\n'));process.exit(1)}if(an.length)console.warn('CẢNH BÁO: '+an.length+' mục chưa có tiếng Anh, đang bị ẩn ở bản tiếng Anh:\n'+an.join('\n'));
 console.log('OK,',d.su_kien.length,'sự kiện,',d.su_kien.filter(e=>!NN.THIEU(e).length).length,'có tiếng Anh');

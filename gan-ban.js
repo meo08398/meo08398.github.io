@@ -65,7 +65,7 @@ const goc=new URL(document.currentScript.src).origin,el=(t,c,x)=>{const e=docume
 const THU=[T('Chủ nhật'),T('thứ Hai'),T('thứ Ba'),T('thứ Tư'),T('thứ Năm'),T('thứ Sáu'),T('thứ Bảy')];
 const TEN={an:T('Ăn uống'),choi:T('Vui chơi, sự kiện'),'tham-quan':T('Tham quan')};
 const lucNay=()=>{const g=new URL(location.href).searchParams.get('luc'),d=g?new Date(g+':00Z'):new Date(Date.now()+7*36e5);return{ngay:d.toISOString().slice(0,10),phut:d.getUTCHours()*60+d.getUTCMinutes(),thu:d.getUTCDay(),ms:d-7*36e5}};
-const gio=p=>{p=(p+2880)%1440;return Math.floor(p/60)+':'+String(p%60).padStart(2,'0')};
+const EN=window.NN,gio=p=>{p=(p+2880)%1440;const s=Math.floor(p/60)+':'+String(p%60).padStart(2,'0');return EN?EN.doi(s):s};
 const xa=k=>k<.95?T('{n} m',{n:Math.max(50,Math.round(k*20)*50)}):T('{n} km',{n:(k<10?Math.round(k*10)/10:Math.round(k)).toLocaleString(document.documentElement.lang)});
 const loi=(x,p)=>{const t=x.t,mot=x.suat||x.suKien&&(x.tu===x.den||t.b&&t.b-t.a<=300||/ngày \d|rạng sáng/.test(x.gio)); // mot: diễn một suất, không phải chỗ mở cửa cả ngày
   if(x.dong)return t.k==='mo'?T('Đông vui tới khoảng {g}',{g:gio(t.b)}):T('Đông vui từ khoảng {g}',{g:gio(t.a)});
@@ -77,8 +77,10 @@ let ds=null,hop=null,vt=null,than=null; // vt chỉ sống tới khi rời trang
 const tai=async()=>{
   const j=u=>fetch(goc+u,{cache:'no-cache'}).then(r=>r.json());
   const[g,s,n,x]=await Promise.all([j('/gan-ban.json'),j('/su-kien/su-kien.json'),j('/su-kien/noi.json'),j('/xu-huong/xu-huong.json')]);
+  // Bản tiếng Anh: chỉ lấy mục đã có trường en, giờ vẫn đọc từ trường gio gốc
+  if(EN){g.noi=g.noi.filter(a=>a.en).map(a=>({...a,...a.en}));x.mon=EN.quan(x.mon).map((m,i)=>({...x.mon.find(a=>a.ten===m.ten),mon:m.mon,gia:m.gia}));s.su_kien=s.su_kien.filter(e=>!EN.THIEU(e).length)}
   ds=[...g.noi,...x.mon.map(m=>({nhom:'an',ten:m.ten,tom:m.mon+', '+m.gia,gio:m.gio,td:m.toa_do,hinh:m.hinh,dich:m.ten+', '+m.dc})),
-   ...s.su_kien.filter(e=>e.trang_thai!=='huy'&&!e.chua_ro_noi&&e.gio).map(e=>({nhom:'choi',suKien:true,...(/ngoài trời/i.test(e.gio)?{luon:true}:{}),ten:e.ten,tom:e.dia_diem.split(',')[0]+(e.mien_phi?', '+T('miễn phí'):''),gio:e.gio,tu:e.tu,den:e.den,het:e.het,td:timNoi(n,e)||null,hinh:'su-kien',dich:e.ban_do||e.dia_diem}))];
+   ...s.su_kien.filter(e=>e.trang_thai!=='huy'&&!e.chua_ro_noi&&e.gio).map(e=>({nhom:'choi',suKien:true,...(/ngoài trời/i.test(e.gio)?{luon:true}:{}),ten:EN?e.en.ten:e.ten,tom:(EN?e.en.dia_diem||EN.noi(e.dia_diem):e.dia_diem).split(',')[0]+(e.mien_phi?', '+T('miễn phí'):''),gio:e.gio,tu:e.tu,den:e.den,het:e.het,td:timNoi(n,e)||null,hinh:'su-kien',dich:e.ban_do||e.dia_diem}))];
   ds.hinh=g.hinh};
 const ve=tin=>{
   const luc=lucNay(),r=chon(ds,luc,vt),p=luc.phut,o=than;o.replaceChildren();

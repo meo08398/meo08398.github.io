@@ -6,7 +6,7 @@ const U='https://meo08398.github.io';
 // Trang có bản tiếng Anh: đường dẫn tiếng Việt → tiếng Anh. Trang không có ở đây thì người đang xem tiếng Anh được đưa về /en/
 const EN={'/':'/en/','/su-kien/':'/en/events/','/cam-nang/':'/en/guide/','/di-lai/':'/en/getting-around/'};
 // Phần của trang chỉ có tiếng Việt nhưng nội dung đó nằm ở chỗ khác trong bản tiếng Anh
-const RIENG={'/xu-huong/#mon':'/en/#food'};
+const RIENG={'/xu-huong/#mon':'/en/#an-uong'};
 // Trang công khai nào cũng có nút đổi ngôn ngữ; hai trang này chỉ có tiếng Việt
 const CHI_VI=['/xu-huong/','/bi-quyet/'];
 
@@ -57,7 +57,7 @@ const dichTrang=(html,duong,nn)=>{
    const r=tra(n.chu.replace(/&amp;/g,'&'));if(r===null){thieu.push(n.chu.trim());const k=khoi(a,['li','button','a','dt','dd','p','h3','summary','article','option']);an.push(k)}else n.chu=r.replace(/&(?!\w+;)/g,'&amp;');return}
   if(n.tho!=null)return;
   if(n.ma!=null){const s=lay(n,'src');if(s!==null){const r=sua(s);dat(n,'src',r);if(lay(n,'data-goc')!==null)dat(n,'data-goc','/');return}
-   if(!n.ma.includes('gtag('))n.ma=n.ma.replace(/"(?:[^"\\]|\\.)*"/g,q=>{let v;try{v=JSON.parse(q)}catch{return q}if(!DAU.test(v))return q;const m=/^(<em class="sao">.*<\/svg>)(.*)(<\/em>)$/.exec(v);const r=m?m[1]+tra(m[2])+m[3]:tra(v);if(r===null){thieu.push(v);return q}return JSON.stringify(r)});return}
+   if(!n.ma.includes('gtag('))n.ma=n.ma.replace(/"(?:[^"\\]|\\.)*"/g,q=>{let v;try{v=JSON.parse(q)}catch{return q}if(/^[\w./-]+\.(webp|jpg|png)\?v=\w+$/.test(v))return JSON.stringify(sua(v));if(!DAU.test(v))return q;const m=/^(<em class="sao">.*<\/svg>)(.*)(<\/em>)$/.exec(v);const r=m?m[1]+tra(m[2])+m[3]:tra(v);if(r===null){thieu.push(v);return q}return JSON.stringify(r)});return}
   for(const k of['alt','aria-label','title','placeholder']){const v=lay(n,k);if(v&&/\p{L}/u.test(v)){const r=tra(v);if(r===null)thieu.push(k+': '+v);else dat(n,k,r)}}
   if(n.ten==='meta'&&/name="(description|claude:search)"|property="og:(title|description)"/.test(n.tt)){const r=tra(lay(n,'content'));if(r===null)thieu.push('meta: '+lay(n,'content'));else dat(n,'content',r)}
   if(n.ten==='html')n.tt=n.tt.replace('lang="vi"','lang="en"');
@@ -109,7 +109,11 @@ const ghi=(tep,html)=>{
  fs.mkdirSync(path.dirname(ra),{recursive:true});
  let x=gan(r.html,duong,'en');
  if(x.includes('/su-kien/le-hoi.js'))x=x.replace(/(<script src="\/su-kien\/le-hoi\.js[^>]*><\/script>)/,(_,a)=>a+`<script src="/ngon-ngu/en-le-hoi.js?v=${h('ngon-ngu/en-le-hoi.js')}"></script>`);
+ // Ghi trang tiếng Anh vào sitemap.xml, cùng ngày với trang tiếng Việt
+ {const sm=fs.readFileSync('sitemap.xml','utf8'),tim=u=>new RegExp('<url><loc>'+(U+u).replace(/[.]/g,'\\.')+'</loc>(.*?)</url>\\n?'),goc=tim(duong).exec(sm);
+  if(goc){const dong=`<url><loc>${U+EN[duong]}</loc>${goc[1]}</url>\n`,co=tim(EN[duong]);fs.writeFileSync('sitemap.xml',co.test(sm)?sm.replace(co,dong):sm.replace('</urlset>',dong+'</urlset>'))}}
+ if(!fs.existsSync('hoi-meo/tra-loi-en.js'))x=x.replace(/<link[^>]*hoi-meo\/hoi\.css[^>]*>|<script[^>]*hoi-meo\/hoi\.js[^>]*><\/script>/g,'');
  fs.writeFileSync(ra,x);
  if(r.thieu.length)console.warn(`\nCẢNH BÁO: ${ra} đang ẩn ${r.thieu.length} chỗ chưa có tiếng Anh. Thêm vào ngon-ngu/en-trang.js (chữ của trang) hoặc trường en của mục đó:\n`+r.thieu.map(t=>'  - '+t).join('\n'));
 };
-module.exports={ghi,EN,U,DAU,doc,viet};
+module.exports={ghi,tuDien,EN,U,DAU,doc,viet};

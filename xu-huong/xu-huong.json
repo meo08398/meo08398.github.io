@@ -1371,7 +1371,12 @@
      "https://thanhnien.vn/goc-ban-cong-ngam-nha-tho-hong-o-tphcm-len-den-moi-ngay-don-100-khach-check-in-185261224194012534.htm"
     ]
    ],
-   "gan": true
+   "gan": true,
+   "en": {
+    "mon": "Coffee, beer, light bites",
+    "tom": "A balcony facing the pink Tân Định Church, made famous by a TikTok clip. Busiest at sunset when the church lights up; you may wait nearly half an hour for a photo.",
+    "gia": "see the menu"
+   }
   },
   {
    "ten": "Bánh mì Út Trâm",
@@ -1387,7 +1392,12 @@
      "https://thanhnien.vn/xe-banh-mi-hon-60-nam-o-tphcm-xin-phep-khach-tang-gia-5000-dong-o-185261227083708919.htm"
     ]
    ],
-   "gan": true
+   "gan": true,
+   "en": {
+    "mon": "Bánh mì, the Vietnamese baguette",
+    "tom": "A bánh mì cart more than 60 years old, much talked about for asking customers’ permission before raising its price by 5,000₫.",
+    "gia": "25,000–30,000₫ from 1 Jan"
+   }
   },
   {
    "ten": "Cơm tấm số 1 Nguyễn Trãi",
@@ -1407,7 +1417,12 @@
      "https://znews.vn/quan-com-tam-ban-6-thang-nghi-6-thang-o-tphcm-post1694371.html"
     ]
    ],
-   "gan": true
+   "gan": true,
+   "en": {
+    "mon": "Cơm tấm, broken rice with grilled pork",
+    "tom": "Open since 1968 and known for selling only about six months a year, then the owner flies to Australia to see her family. It reopened in November.",
+    "gio": "about 6 am to noon, takeaway only"
+   }
   },
   {
    "ten": "Oanh Cua",
@@ -1427,7 +1442,12 @@
      "https://oanhcua.vn/"
     ]
    ],
-   "gan": true
+   "gan": true,
+   "en": {
+    "mon": "Steamed crab, crab in garlic butter",
+    "tom": "A crab restaurant popular on Douyin and Xiaohongshu, where Chinese visitors arrive with its photo in hand. Guests praise the fresh, firm crab.",
+    "gia": "steamed crab from 69,000₫"
+   }
   },
   {
    "ten": "Phở Phát Tài",
@@ -1443,7 +1463,12 @@
      "https://thanhnien.vn/quan-pho-bac-canh-pho-tay-bui-vien-ban-toi-2-gio-sang-thu-hut-khach-nuoc-ngoai-185260729085005833.htm"
     ]
    ],
-   "gan": true
+   "gan": true,
+   "en": {
+    "mon": "Phở, northern style",
+    "tom": "Late-night northern phở next to Bùi Viện, where about half the guests are foreigners. The beef broth simmers for around 16 hours.",
+    "gio": "6 am–2 am"
+   }
   },
   {
    "ten": "Bánh cuốn Tây Hồ 127",
@@ -1463,7 +1488,11 @@
      "https://tayho127.com/lien-he"
     ]
    ],
-   "gan": true
+   "gan": true,
+   "en": {
+    "mon": "Bánh cuốn, steamed rice rolls",
+    "tom": "On the Michelin Bib Gourmand 2026 list for good food at a fair price. Rolls are steamed on the spot, with a vegetarian filling too."
+   }
   }
  ],
  "su_kien": [

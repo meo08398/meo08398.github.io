@@ -90,7 +90,7 @@ const html=`<!DOCTYPE html>
 <div class="loc" role="group" aria-label="Lọc theo sở thích"><button type="button" data-loc="" aria-pressed="true">Tất cả</button><button type="button" data-loc="gan" aria-pressed="false">Gần trung tâm</button>${thich.map(x=>`<button type="button" data-loc="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div>
 <p class="dem" aria-live="polite">${n} địa điểm</p>
 <div class="luoi">${all.map(place).join('')}</div></div></section>
-<section id="an-uong"><div class="in"><h2>Ăn gì gần trung tâm?</h2><ul class="goi-y">${MON.map(quan).join('')}</ul><p class="nuts"><a class="nut toi" href="xu-huong/#mon">Xem vì sao các quán này đang hot</a></p></div></section>
+<section id="an-uong"><div class="in"><h2>Ăn gì gần trung tâm?</h2><ul class="goi-y">${MON.map(quan).join('')}</ul><!--vi--><p class="nuts"><a class="nut toi" href="xu-huong/#mon">Xem vì sao các quán này đang hot</a></p><!--/vi--></div></section>
 <section id="buoi-toi" class="xam"><div class="in"><h2>Buổi tối đi đâu chơi?</h2><ul class="goi-y">${VUI.map(choi).join('')}</ul><p class="nuts"><a class="nut toi" href="su-kien/?loai=hn#sap-toi">Xem sự kiện hôm nay</a></p></div></section>
 <section id="lich-trinh" class="trips"><div class="in"><h2>Lịch trình gợi ý</h2><p class="lead">Bảo tàng Lịch sử nghỉ thứ Hai.</p><div class="grid">${trips.map(([t,d,s],i)=>`<div>${nho(['ben-thanh','thien-hau','vung-tau'][i],'(max-width:640px) 100vw, 400px')}<h3>${t}</h3><p>${d}</p><ol>${s.map(([h,x,g])=>`<li><b>${h}</b>${g?`<a href="#${g}">${x}</a>`:`<span>${x}</span>`}</li>`).join('')}</ol></div>`).join('')}</div></div></section>
 <section id="di-lai" class="move"><div class="in"><h2>Đi lại và thời tiết</h2><div class="grid">
@@ -117,4 +117,6 @@ const noi=all.filter(p=>TD[p[0]]).map(([id,t,,ad,g])=>({nhom:id==='ben-thanh'?'a
 for(const x of VUI)if(!x.trung&&!x.chi_trang)noi.push({nhom:'choi',ten:x.ten,tom:x.gia,gio:x.mo||x.gio,...(/^\d{1,2}:\d\d /.test(x.gio)?{suat:true}:{}),...(/^Đông nhất/.test(x.gio)?{dong:true}:{}),td:TD[x.id],hinh:x.hinh,dich:x.ten+', '+x.dc});
 for(const x of noi)if(!x.luon&&!GB.khung(x.gio,'2027-01-05').length)throw Error('gan-ban: không đọc được giờ của '+x.ten);
 const dung=new Set([...noi.map(x=>x.hinh),...Object.values(HM),...Object.keys(HM)]),hinh={'su-kien':menu.hinh('phao')};for(const k of dung)hinh[k]=menu.hinh(HM[k]||k);
+// Tiếng Anh của tên và dòng tóm tắt; thiếu thì nơi đó không hiện ở bản tiếng Anh
+{const tra=require('../ngon-ngu/dich.js').tuDien();for(const x of noi){const a=tra(x.ten),b=tra(x.tom);if(a&&b)x.en={ten:a,tom:b};else console.warn('CẢNH BÁO: Gần bạn lúc này thiếu tiếng Anh cho '+x.ten+': '+x.tom)}}
 fs.writeFileSync('gan-ban.json',JSON.stringify({noi,hinh}))}

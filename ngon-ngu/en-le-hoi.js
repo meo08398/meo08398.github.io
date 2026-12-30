@@ -39,5 +39,5 @@ const V={
 'ho-do':['HOZO International Music Festival (Hò Dô)','Late December, dates announced each year','Lê Lợi Street and Nguyễn Huệ Walking Street','Two free open-air nights with Vietnamese singers and bands from many countries. 2026 was the 6th edition.']};
 if(typeof module!=='undefined')module.exports=V;
 else{for(let i=LE_HOI.length;i--;){const l=LE_HOI[i],v=V[l.id];if(!v){LE_HOI.splice(i,1);continue}
-  l.goc={dia_diem:l.noi};l.ban_do=l.ban_do||l.noi+', TP Hồ Chí Minh';[l.ten,l.khi,l.noi,l.mo_ta]=v}}
+  l.goc={dia_diem:l.noi};l.ban_do=l.ban_do||l.noi+', TP Hồ Chí Minh';[l.ten,l.khi,l.noi,l.mo_ta]=v;if(l.nguon)l.nguon[0]=NN.nguon(l.nguon[0])}}
 }
