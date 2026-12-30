@@ -2,7 +2,7 @@
 const fs=require('fs'),loi=[],bao=x=>loi.push(x);
 const d=JSON.parse(fs.readFileSync('su-kien/su-kien.json')),anh=[...Object.keys(JSON.parse(fs.readFileSync('nguon/anh.json'))),'phao-hoa','lang-ong','phap-hoa'];
 const L=['le-hoi','am-nhac','san-khau','ra-mat','phim','trien-lam','gia-dinh','the-thao','am-thuc','mua-sam','ton-giao'],K=['trung-tam','lan-can','xa'];
-const TRUONG=['id','ten','loai','khu','tu','den','het','gio','dia_diem','ban_do','gia','mien_phi','noi_bat','anh','mo_ta','nguon','trang_thai','nhan_hang','chua_ro_den','chua_ro_noi','nghe_si','chuong_trinh'];
+const TRUONG=['id','ten','loai','khu','tu','den','het','gio','dia_diem','ban_do','gia','mien_phi','noi_bat','anh','mo_ta','nguon','trang_thai','nhan_hang','chua_ro_den','chua_ro_noi','nghe_si','chuong_trinh','gan'];
 const ngay=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 if(isNaN(Date.parse(d.cap_nhat))||!/\+07:00$/.test(d.cap_nhat))bao('cap_nhat phải là giờ Việt Nam, dạng 2027-01-05T06:00:00+07:00');
 if(!Array.isArray(d.su_kien)||!d.su_kien.length)bao('danh sách trống');
@@ -13,6 +13,7 @@ for(const e of d.su_kien||[]){const t=e.id||e.ten;
  if(id.has(e.id))bao(t+': trùng id');id.add(e.id);
  const n=(e.ten+e.tu).toLowerCase();if(ten.has(n))bao(t+': trùng tên và ngày');ten.add(n);
  if(!L.includes(e.loai))bao(t+': loai sai');if(!K.includes(e.khu))bao(t+': khu sai');
+ if('gan'in e&&(e.gan!==true||e.khu!=='lan-can'))bao(t+': gan chỉ ghi true cho sự kiện lan-can cách Nhà hát Thành phố không quá 2 km; trung-tam tự có sao');
  if(!ngay(e.tu)||!ngay(e.den)||e.den<e.tu)bao(t+': ngày sai');
  if(e.het&&isNaN(Date.parse(e.het)))bao(t+': het sai');
  if(e.anh&&!anh.includes(e.anh))bao(t+': không có ảnh '+e.anh);

@@ -18,6 +18,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 :focus-visible{outline:3px solid #1673c4;outline-offset:3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Nhãn ngôi sao: nơi gần trung tâm (nguon/sao.js) */
+.sao{display:inline-flex;align-items:center;gap:4px;padding:2px 10px 2px 6px;border-radius:99px;background:var(--sun);color:var(--ink);font:700 13.5px/20px "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;vertical-align:middle}.sao svg{display:block;width:16px;height:16px;fill:currentColor;stroke-width:1.500}
+.anh{position:relative}.anh .sao{position:absolute;left:10px;top:10px}.bang .sao{position:absolute;left:14px;top:14px;z-index:1}
 .skip{position:absolute;left:-999px;background:#fff;color:var(--ink);padding:12px;z-index:9}.skip:focus{left:8px;top:8px}
 .nuts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
 .nut{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:2px solid var(--do);border-radius:99px;background:var(--do);color:#fff;font-weight:700;text-decoration:none}.nut:hover{background:#a51812;border-color:#a51812}

@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-30T21:07:00+07:00",
+ "cap_nhat": "2026-12-30T23:12:00+07:00",
  "chu_de": [
   {
    "ten": "Pháo hoa đêm 31/12 ở TP.HCM",
@@ -1358,56 +1358,20 @@
  },
  "mon": [
   {
-   "ten": "Nấm Núp",
-   "mon": "Cà phê, nước mang đi",
+   "ten": "Vui Balcony",
+   "mon": "Cà phê, bia, món ăn nhẹ",
    "hinh": "ly",
-   "dc": "143A/2 Ung Văn Khiêm, phường Thạnh Mỹ Tây",
-   "gia": "30.000–40.000đ",
-   "tom": "Khách thả thẻ chọn món vào hộp, nhân viên thò ra hù một cái rồi đưa nước. Giới trẻ xếp hàng để được hù.",
+   "dc": "234–236 Hai Bà Trưng, phường Tân Định",
+   "gio": "11:00–22:00",
+   "gia": "xem menu tại quán",
+   "tom": "Ban công nhìn sang nhà thờ hồng Tân Định, nổi lên từ một clip TikTok. Đông nhất lúc hoàng hôn, khi nhà thờ lên đèn, có khi chờ gần nửa tiếng để chụp ảnh.",
    "nguon": [
     [
      "Thanh Niên",
-     "https://thanhnien.vn/doc-la-ca-phe-khong-thay-mat-nguoi-ban-gioi-tre-xep-hang-de-duoc-hu-185261216134631479.htm"
-    ],
-    [
-     "Dân trí",
-     "https://dantri.com.vn/du-lich/quan-nuoc-khong-chu-o-tphcm-gay-sot-khach-meu-mao-vi-bi-hu-20260731180749394.htm"
+     "https://thanhnien.vn/goc-ban-cong-ngam-nha-tho-hong-o-tphcm-len-den-moi-ngay-don-100-khach-check-in-185261224194012534.htm"
     ]
-   ]
-  },
-  {
-   "ten": "Shake Shack Thảo Điền",
-   "mon": "Burger, sữa lắc",
-   "hinh": "burger",
-   "dc": "24 Thảo Điền, phường An Khánh",
-   "gio": "10:00–22:00",
-   "gia": "burger từ 125.000đ",
-   "tom": "Cửa hàng đầu tiên ở Việt Nam, mở ngày 6/12. Nhiều người xếp hàng từ đêm hôm trước để thử vị riêng như chè hay cà phê Việt.",
-   "nguon": [
-    [
-     "Thanh Niên",
-     "https://thanhnien.vn/gioi-tre-tphcm-hoa-minh-vao-khong-khi-tung-bung-ngay-shake-shack-khai-truong-185261210132248238.htm"
-    ],
-    [
-     "CafeBiz",
-     "https://cafebiz.vn/shake-shack-mo-cua-hang-dau-tien-tai-viet-nam-burger-125000-dong-co-gi-176261205182920812.chn"
-    ]
-   ]
-  },
-  {
-   "ten": "Bánh tằm bì Anh Trung",
-   "mon": "Bánh tằm bì",
-   "hinh": "to",
-   "dc": "5 Hoàng Thiều Hoa, phường Phú Thạnh",
-   "gio": "6:00–20:00",
-   "gia": "40.000–65.000đ",
-   "tom": "Đông nghẹt từ khi Trấn Thành ghé quay show ẩm thực, quán phải ngưng bán qua ứng dụng. Nên tới ngoài giờ ăn.",
-   "nguon": [
-    [
-     "Kenh14",
-     "https://kenh14.vn/duoc-tran-thanh-dai-nao-quan-an-o-tphcm-phai-ngung-giao-hang-vi-qua-tai-tung-hong-7-me-bot-moi-dam-mo-ban-21526121311035145.chn"
-    ]
-   ]
+   ],
+   "gan": true
   },
   {
    "ten": "Bánh mì Út Trâm",
@@ -1422,7 +1386,84 @@
      "Thanh Niên",
      "https://thanhnien.vn/xe-banh-mi-hon-60-nam-o-tphcm-xin-phep-khach-tang-gia-5000-dong-o-185261227083708919.htm"
     ]
-   ]
+   ],
+   "gan": true
+  },
+  {
+   "ten": "Cơm tấm số 1 Nguyễn Trãi",
+   "mon": "Cơm tấm",
+   "hinh": "dia",
+   "dc": "150/1 Nguyễn Trãi, phường Bến Thành",
+   "gio": "khoảng 6:00 tới trưa, chỉ bán mang đi",
+   "gia": "50.000–80.000đ",
+   "tom": "Quán có từ năm 1968, nổi tiếng vì mỗi năm chỉ bán khoảng 6 tháng rồi bà chủ sang Úc thăm con cháu. Vừa mở lại trong tháng 11.",
+   "nguon": [
+    [
+     "Thanh Niên",
+     "https://thanhnien.vn/quan-com-tam-6-thang-ban-6-thang-di-uc-o-tphcm-nay-co-gi-khac-185261117100700461.htm"
+    ],
+    [
+     "Znews",
+     "https://znews.vn/quan-com-tam-ban-6-thang-nghi-6-thang-o-tphcm-post1694371.html"
+    ]
+   ],
+   "gan": true
+  },
+  {
+   "ten": "Oanh Cua",
+   "mon": "Cua hấp, cua sốt bơ tỏi",
+   "hinh": "cua",
+   "dc": "214/1B Nguyễn Trãi, phường Cầu Ông Lãnh",
+   "gio": "12:00–23:00",
+   "gia": "cua hấp từ 69.000đ",
+   "tom": "Quán cua đang nổi trên Douyin và Xiaohongshu, nhiều khách Trung Quốc cầm ảnh tới tìm. Khách khen cua tươi, chắc thịt.",
+   "nguon": [
+    [
+     "Znews",
+     "https://znews.vn/khach-trung-quoc-mang-theo-anh-tim-den-quan-cua-hot-douyin-o-tphcm-post1694360.html"
+    ],
+    [
+     "Oanh Cua",
+     "https://oanhcua.vn/"
+    ]
+   ],
+   "gan": true
+  },
+  {
+   "ten": "Phở Phát Tài",
+   "mon": "Phở Bắc",
+   "hinh": "to",
+   "dc": "34–36–38 Trần Hưng Đạo, phường Bến Thành",
+   "gio": "6:00–2:00 sáng hôm sau",
+   "gia": "79.000–109.000đ",
+   "tom": "Phở Bắc mở khuya cạnh phố Tây Bùi Viện, khoảng một nửa khách là người nước ngoài. Nước dùng bò ninh chừng 16 tiếng.",
+   "nguon": [
+    [
+     "Thanh Niên",
+     "https://thanhnien.vn/quan-pho-bac-canh-pho-tay-bui-vien-ban-toi-2-gio-sang-thu-hut-khach-nuoc-ngoai-185260729085005833.htm"
+    ]
+   ],
+   "gan": true
+  },
+  {
+   "ten": "Bánh cuốn Tây Hồ 127",
+   "mon": "Bánh cuốn",
+   "hinh": "dia",
+   "dc": "127 Đinh Tiên Hoàng, phường Tân Định",
+   "gio": "6:00–21:30",
+   "gia": "56.000–72.000đ",
+   "tom": "Có tên trong danh sách ngon, giá phải chăng (Bib Gourmand) của Michelin 2026. Bánh tráng tại chỗ, có cả nhân chay.",
+   "nguon": [
+    [
+     "VnExpress",
+     "https://vnexpress.net/11-hang-quan-moi-vao-danh-sach-michelin-ngon-gia-phai-chang-5081875.html"
+    ],
+    [
+     "Bánh cuốn Tây Hồ 127",
+     "https://tayho127.com/lien-he"
+    ]
+   ],
+   "gan": true
   }
  ],
  "su_kien": [
@@ -1442,7 +1483,8 @@
      "Thể thao & Văn hóa",
      "https://thethaovanhoa.vn/tiger-remix-2027-den-4-tinh-thanh-lan-dau-gop-mat-trong-cau-truyen-hinh-chao-nam-moi-2026121810403964.htm"
     ]
-   ]
+   ],
+   "gan": true
   },
   {
    "ten": "Fancon đầu tiên của Quang Hùng MasterD",
@@ -1509,7 +1551,8 @@
      "SGGP",
      "https://www.sggp.org.vn/nhieu-hoat-dong-y-nghia-tai-le-hoi-tet-viet-nam-2027-post888971.html"
     ]
-   ]
+   ],
+   "gan": true
   },
   {
    "ten": "Gala WeChoice Awards",
@@ -1554,7 +1597,8 @@
      "Báo Chính phủ",
      "https://xaydungchinhsach.chinhphu.vn/tet-nguyen-dan-dinh-mui-2027-chi-tiet-thoi-gian-to-chuc-duong-hoa-tphcm-119261221130234393.htm"
     ]
-   ]
+   ],
+   "gan": true
   }
  ]
 }

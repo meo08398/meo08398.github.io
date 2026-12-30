@@ -9,6 +9,7 @@ const thu=new URLSearchParams(location.search).get('ngay');             // ?ngay
 const luc=()=>thu&&/^\d{4}-\d\d-\d\d$/.test(thu)?Date.parse(thu+'T08:00:00+07:00'):Date.now();
 const homNay=()=>Math.floor((luc()+7*36e5)/864e5);
 const so=s=>{const[y,m,d]=s.split('-').map(Number);return ngay(y,m,d)};
+const gan=e=>e.khu==='trung-tam'||!!e.gan,sao=()=>{const d=el('div');d.innerHTML=SAO;return d.firstChild}; // nhãn ngôi sao, quy tắc ở nguon/sao.js
 const dm=n=>{const t=tach(n);return t.d+'/'+t.m},dmy=n=>dm(n)+'/'+tach(n).y;
 const web=u=>/^https:\/\//.test(u)?u:null;
 const U=location.origin+location.pathname;
@@ -43,7 +44,7 @@ const muc=(e,kieu)=>{
   else o.append(el('small','',e.a<=nay?'Hôm nay':THU[t.w]),el('b','',t.d),el('small','','tháng '+t.m));
   const n=el('div','nd');
   const tag=el('p','tag');tag.append(el('span','tt',nhan(e.a,e.b)),el('span','',LOAI[e.loai]||'Sự kiện'));if(e.mien_phi)tag.append(el('span','mp','Miễn phí'));
-  if(e.nhan_hang)tag.append(el('span','','Tổ chức: '+e.nhan_hang));
+  if(gan(e))tag.prepend(sao());if(e.nhan_hang)tag.append(el('span','','Tổ chức: '+e.nhan_hang));
   if(e.trang_thai==='doi')tag.append(el('span','bao','Đã đổi lịch'));
   n.append(tag,el('h3','',e.ten));
   const g=el('p','khi',(e.chua_ro_den?'Từ '+dmy(e.a):khoang(e.a,e.b))+(gioXem(e)?' · '+gioXem(e):''));
@@ -63,7 +64,7 @@ const veSapToi=()=>{
   // Premiere công bố trước nhiều tuần: bấm bộ lọc này thì hiện hết, không giới hạn 10 ngày
   const RM='ra-mat',co=sap.filter(e=>q||e.a<=het||loc===RM&&e.loai===RM);
   $('#ds-ten').replaceChildren(...[...new Set(sap.flatMap(e=>e.nghe_si||[]))].sort((a,b)=>a.localeCompare(b,'vi')).map(x=>{const o=el('option');o.value=x;return o}));
-  const le=LE_HOI.filter(l=>!l.q.thang).map(l=>{const x=lanToi(l.q,nay);return{ten:l.ten,loai:/^(dan-gian|van-hoa)$/.test(l.nhom)?'le-hoi':'ton-giao',khu:l.khu,a:x[0],b:x[1],gio:/âm|Giêng|Hồi/.test(l.khi)?l.khi:'',dia_diem:l.noi,ban_do:l.ban_do,mo_ta:l.mo_ta,nguon:l.nguon?[l.nguon]:[],anh:l.anh,noi_bat:!!l.lon,le:true}}).filter(e=>e.a<=het);
+  const le=LE_HOI.filter(l=>!l.q.thang).map(l=>{const x=lanToi(l.q,nay);return{ten:l.ten,gan:l.gan,loai:/^(dan-gian|van-hoa)$/.test(l.nhom)?'le-hoi':'ton-giao',khu:l.khu,a:x[0],b:x[1],gio:/âm|Giêng|Hồi/.test(l.khi)?l.khi:'',dia_diem:l.noi,ban_do:l.ban_do,mo_ta:l.mo_ta,nguon:l.nguon?[l.nguon]:[],anh:l.anh,noi_bat:!!l.lon,le:true}}).filter(e=>e.a<=het);
   // Triển lãm dài ngày đã mở từ trước xếp cuối, nhường chỗ cho sự kiện sắp hết hoặc sắp tới
   const moc=e=>e.a<nay&&e.b>het?het+1:Math.max(e.a,nay);
   const w=tach(nay).w,t7=w?nay+6-w:nay-1,cuoi=e=>e.b>=Math.max(nay,t7)&&e.a<=t7+1;
@@ -90,7 +91,7 @@ const veSapToi=()=>{
   $('#khoang').textContent='Từ '+dm(nay)+' đến '+dmy(het);
   $('#trong').textContent=q?'Chưa thấy sự kiện sắp tới nào có “'+tim.trim()+'”. Bạn thử gõ ngắn hơn, hoặc quay lại sau vì danh sách cập nhật mỗi ngày.':'Chưa có sự kiện nào được công bố cho mục này trong 10 ngày tới.';
   $('#loc').hidden=!!q;
-  $('#dem').textContent=q?xem.length+' sự kiện sắp tới có “'+tim.trim()+'”':xem.length+' sự kiện'+(tt.length?', trong đó '+tt.length+' ở trung tâm':'');
+  $('#dem').textContent=q?xem.length+' sự kiện sắp tới có “'+tim.trim()+'”':xem.length+' sự kiện'+(xem.some(gan)?', trong đó '+xem.filter(gan).length+' gần trung tâm':'');
 };
 $('#tim').addEventListener('input',e=>{tim=e.target.value;veSapToi()});
 $('#tim').form.addEventListener('submit',e=>{e.preventDefault();$('#tim').blur()});
@@ -98,7 +99,7 @@ const veHangNam=()=>{
   const xs=LE_HOI.map(l=>{const x=lanToi(l.q,nay);return{...l,a:x[0],b:x[1]}}).sort((x,y)=>x.a-y.a);
   const the=l=>{const li=el('li','lh'),t=tach(l.a),o=el('div','o');
     if(l.q.thang)o.append(el('small','','tháng'),el('b','',l.q.thang),el('small','',t.y));else o.append(el('small','',THU[t.w]),el('b','',t.d),el('small','',t.m+'/'+t.y));
-    const n=el('div','nd');n.append(el('p','tag',NHOM[l.nhom]),el('h3','',l.ten));
+    const n=el('div','nd'),tag=el('p','tag');if(gan(l))tag.append(sao());tag.append(el('span','',NHOM[l.nhom]));n.append(tag,el('h3','',l.ten));
     n.append(el('p','khi',l.khi+(l.b>l.a&&!l.q.duong&&!l.q.thang?' (năm '+t.y+': '+dm(l.a)+' – '+dm(l.b)+')':'')),el('p','noi',l.noi),el('p','mt',l.mo_ta));
     const g=el('p','lk');g.append(lien('Chỉ đường','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.ban_do||l.noi+', TP Hồ Chí Minh')));if(l.nguon)g.append(lien('Nguồn: '+l.nguon[0],l.nguon[1]));n.append(g);li.append(o,n);return li};
   const loc2=k=>xs.filter(l=>l.khu===k||(k==='tp'&&l.khu!=='xa'));
@@ -106,7 +107,7 @@ const veHangNam=()=>{
   nut.onclick=()=>{nut.hidden=true;tp.forEach(x=>x.hidden=false);tp[8].tabIndex=-1;tp[8].focus({preventScroll:true})};$('#hn-xa').replaceChildren(...loc2('xa').map(the));
   // Băng ảnh: các lễ lớn sắp tới gần nhất
   const co=new Set();
-  $('#bang').replaceChildren(...xs.filter(l=>l.lon&&ANH[l.anh]&&!co.has(l.anh)&&co.add(l.anh)).slice(0,9).map(l=>{const li=el('li'),k=el('div','the');anh(l.anh,k);const s=el('span');s.append(el('small','',l.q.thang?'Tháng '+l.q.thang+'/'+tach(l.a).y:khoang(l.a,l.b)+(l.a>nay?' · còn '+(l.a-nay)+' ngày':'')),l.ten);k.append(s);li.append(k);return li}));
+  $('#bang').replaceChildren(...xs.filter(l=>l.lon&&ANH[l.anh]&&!co.has(l.anh)&&co.add(l.anh)).slice(0,9).map(l=>{const li=el('li'),k=el('div','the');anh(l.anh,k);const s=el('span');s.append(el('small','',l.q.thang?'Tháng '+l.q.thang+'/'+tach(l.a).y:khoang(l.a,l.b)+(l.a>nay?' · còn '+(l.a-nay)+' ngày':'')),l.ten);k.append(s);if(gan(l))k.append(sao());li.append(k);return li}));
 };
 
 // ---- Lịch tháng: số sự kiện mỗi ngày, bấm vào ngày để xem tóm tắt và chép bài đăng ----
@@ -115,10 +116,10 @@ const NEN=[['th','Threads','https://www.threads.com/intent/post?text='],['fb','F
 const THE={'le-hoi':'lehoi','am-nhac':'amnhac','san-khau':'sankhau','ra-mat':'ramatphim','phim':'phimchieurap','trien-lam':'trienlam','gia-dinh':'giadinh','the-thao':'thethao','am-thuc':'amthuc','mua-sam':'muasam','ton-giao':'tongiao'};
 let thang=null,chonNgay=null,nen='th';
 const locLich={mp:false,tt:false}; // bộ lọc của lịch: miễn phí, trung tâm; bật được cả hai
-const qua=e=>(!locLich.mp||e.mien_phi)&&(!locLich.tt||e.khu==='trung-tam');
+const qua=e=>(!locLich.mp||e.mien_phi)&&(!locLich.tt||gan(e));
 const thuDay=n=>{const x=THU[tach(n).w];return x==='Chủ nhật'?'Chủ nhật':x.replace('Thứ','thứ')};
 const dauThang=n=>{const t=tach(n);return ngay(t.y,t.m,1)},themThang=(n,k)=>{const t=tach(n),i=t.y*12+t.m-1+k;return ngay(Math.floor(i/12),i%12+1,1)};
-const leGoc=(l,x)=>({ten:l.ten,loai:/^(dan-gian|van-hoa)$/.test(l.nhom)?'le-hoi':'ton-giao',khu:l.khu,a:x[0],b:x[1],dia_diem:l.noi,ban_do:l.ban_do,mo_ta:l.mo_ta,nguon:l.nguon?[l.nguon]:[],noi_bat:!!l.lon,le:true});
+const leGoc=(l,x)=>({ten:l.ten,gan:l.gan,loai:/^(dan-gian|van-hoa)$/.test(l.nhom)?'le-hoi':'ton-giao',khu:l.khu,a:x[0],b:x[1],dia_diem:l.noi,ban_do:l.ban_do,mo_ta:l.mo_ta,nguon:l.nguon?[l.nguon]:[],noi_bat:!!l.lon,le:true});
 // Mọi sự kiện đã biết chạm vào khoảng [a,b]
 const trongKhoang=(a,b)=>{
   const bay=luc(),r=ds.filter(e=>e.trang_thai!=='huy'&&!(e.het&&Date.parse(e.het)<bay)).map(e=>({...e,a:so(e.tu),b:so(e.den)})).filter(e=>e.b>=a&&e.a<=b);
@@ -136,7 +137,7 @@ const baiDang=(n,p,{chinh,dai})=>{
   // Nghệ sĩ của sự kiện đứng đầu bài: fan hay tìm theo tên
   const the=(xs.slice(0,8).find(e=>e.nghe_si)?.nghe_si||[]).map(x=>tron(x.replace(/^(NSND|NSƯT|MC|DJ|Nhạc trưởng) /,'')).replace(/ /g,'')).slice(0,{fb:1,zl:1,tt:2,ig:2}[p]||0);
   const tags=[...new Set(['sukiensaigon',...the,'saigon',...(locLich.mp?['mienphi']:[]),...(cuoi?['cuoituan']:[]),...loai,'tphcm'])].slice(0,{th:1,fb:3,zl:3,tt:5,ig:5}[p]).map(x=>'#'+x).join(' ');
-  const dau='Sài Gòn '+thuDay(n)+' '+dm(n)+' có gì chơi'+(locLich.mp?' miễn phí':'')+(locLich.tt?' ở trung tâm':'')+'?',link=U+'?b='+p+'-lich#'+t.d+'-'+t.m+(locLich.mp?'-mp':'')+(locLich.tt?'-tt':'');
+  const dau='Sài Gòn '+thuDay(n)+' '+dm(n)+' có gì chơi'+(locLich.mp?' miễn phí':'')+(locLich.tt?' gần trung tâm':'')+'?',link=U+'?b='+p+'-lich#'+t.d+'-'+t.m+(locLich.mp?'-mp':'')+(locLich.tt?'-tt':'');
   const dong=e=>{const g=gioNgay(e).replace(' (dự kiến)',', dự kiến').replace(/(^|, )ban tổ chức chưa công bố.*/i,''),ns=(e.nghe_si||[]).filter(x=>e.loai!=='am-nhac'||!e.ten.includes(x));return'• '+e.ten+(g?' ('+g+')':'')+'\n'+(ns.length?'Có '+ns.slice(0,p==='th'?4:8).join(', ')+(ns.length>(p==='th'?4:8)?'...':'')+'\n':'')+noiGon(e)+(e.mien_phi?', miễn phí':e.gia&&e.gia.length<32?', '+e.gia.charAt(0).toLowerCase()+e.gia.slice(1):'')};
   const ghep=k=>[dau,'',...xs.slice(0,k).map(dong),...(xs.length>k?['','Còn '+(xs.length-k)+' sự kiện nữa trong ngày:']:['','Xem chương trình, giá vé và đường đi:']),link,'',tags].join('\n');
   let k=Math.min(xs.length,p==='th'?xs.length:8);while(k>1&&p==='th'&&[...ghep(k)].length>500)k--;
@@ -148,9 +149,9 @@ const veNgay=()=>{
   const k=$('#ngay');k.hidden=chonNgay===null;if(k.hidden)return;
   const n=chonNgay,c=cuaNgay(trongKhoang(n,n),n);
   k.replaceChildren();const h=el('h3','',THU[tach(n).w]+', '+dmy(n));h.tabIndex=-1;
-  k.append(h,el('p','ph',c.chinh.length?c.chinh.length+' sự kiện'+(locLich.mp?' miễn phí':'')+(locLich.tt?' ở trung tâm':', '+c.chinh.filter(e=>e.khu==='trung-tam').length+' ở trung tâm')+'. Bấm vào tên để xem thêm.':locLich.mp||locLich.tt?'Không có sự kiện nào khớp bộ lọc trong ngày này.':'Chưa có sự kiện nào được công bố riêng cho ngày này.'));
+  k.append(h,el('p','ph',c.chinh.length?c.chinh.length+' sự kiện'+(locLich.mp?' miễn phí':'')+(locLich.tt?' gần trung tâm':', '+c.chinh.filter(gan).length+' gần trung tâm')+'. Bấm vào tên để xem thêm.':locLich.mp||locLich.tt?'Không có sự kiện nào khớp bộ lọc trong ngày này.':'Chưa có sự kiện nào được công bố riêng cho ngày này.'));
   const dong=e=>{const li=el('li'),ar=el('article'),d=el('details'),s=el('summary');s.append(el('h3','',e.ten),el('p','',[gioNgay(e)||(!e.gio||/chưa công bố/.test(e.gio)?gioXem(e):''),noiGon(e)].filter(Boolean).join(' · ')));if(e.nghe_si)s.append(el('p','ns',e.nghe_si.slice(0,3).join(', ')+(e.nghe_si.length>3?' và '+(e.nghe_si.length-3)+' người nữa':'')));
-    if(e.mien_phi)s.children[1].append(' ',el('span','mp','Miễn phí'));d.append(s);if(e.mo_ta)d.append(el('p','mt',e.mo_ta));phanDien(e,d);if(e.gia)d.append(el('p','','Giá: '+e.gia));if(e.gio&&!gioNgay(e))d.append(el('p','','Giờ: '+e.gio));
+    if(gan(e))s.children[1].append(' ',sao());if(e.mien_phi)s.children[1].append(' ',el('span','mp','Miễn phí'));d.append(s);if(e.mo_ta)d.append(el('p','mt',e.mo_ta));phanDien(e,d);if(e.gia)d.append(el('p','','Giá: '+e.gia));if(e.gio&&!gioNgay(e))d.append(el('p','','Giờ: '+e.gio));
     const g=el('p','lk');if(!e.chua_ro_noi)g.append(lien('Chỉ đường','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||e.dia_diem+', TP Hồ Chí Minh')));(e.nguon||[]).forEach(([a,u])=>web(u)&&g.append(lien('Nguồn: '+a,u)));d.append(g);ar.append(d);li.append(ar);return li};
   if(c.chinh.length){const ul=el('ul','tomtat'),ms=c.chinh.map(dong);ul.append(...ms);k.append(ul);
     if(ms.length>7){ms.forEach((x,i)=>x.hidden=i>=5);const b=el('button','nut them','Xem thêm '+(ms.length-5)+' sự kiện');b.type='button';b.onclick=()=>{b.remove();ms.forEach(x=>x.hidden=false);ms[5].querySelector('summary').focus({preventScroll:true})};k.append(b)}}

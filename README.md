@@ -10,9 +10,21 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 - `fonts/`: phông chữ Fraunces và Be Vietnam Pro (giấy phép SIL OFL)
 - `nguon/build.js`: nội dung và mã tạo trang. Sửa xong chạy `node nguon/build.js`
 - `nguon/anh.json`: mô tả, tác giả, giấy phép và nguồn của từng ảnh
+- `nguon/sao.js`: nhãn ngôi sao “Gần trung tâm” và câu giải thích, dùng chung cho cả ba trang
 - `nguon/do-luong.js`: mã đo lượt xem Google Analytics cho cả hai trang. Sửa xong chạy lại cả hai tệp `build.js`
 
 Ảnh địa điểm lấy từ Wikimedia Commons, đã cắt và nén lại. Mỗi ảnh giữ giấy phép riêng, ghi trên trang và trong `nguon/anh.json`.
+
+## Ngôi sao “Gần trung tâm”
+
+Chủ trang yêu cầu (30/12/2026): trang phục vụ chủ yếu người ở trung tâm TP.HCM, nên nơi nào gần trung tâm Quận 1 thì gắn sao, và món ngon phải chọn quán gần trung tâm.
+
+- **Quy tắc duy nhất:** nơi đó ở Quận 1 cũ (nay là phường Sài Gòn, Bến Thành, Cầu Ông Lãnh, Tân Định), hoặc cách Nhà hát Thành phố không quá 2 km đường chim bay. Không biết chắc địa chỉ thì không gắn
+- Đo: mở nơi đó trên Google Maps, chép tọa độ hoặc Plus Code rồi chạy `node nguon/sao.js "QMPR+9J"`. Ví dụ không đạt: Landmark 81 (2,9 km), chùa Pháp Hoa (2,6 km), Thảo Điền
+- `su-kien.json`, `le-hoi.js`: `khu: trung-tam` tự có sao, chỉ dùng cho nơi thuộc Quận 1 cũ hoặc sát bên và đạt quy tắc trên. Nơi `lan-can` mà đạt 2 km thì ghi `gan: true`
+- `xu-huong.json`: ghi `gan: true` cho mục `su_kien` và mọi quán trong `mon`. Lệnh build báo lỗi nếu quán không có `gan: true`: **quán không gần trung tâm thì không đưa vào**, dù đang rất hot
+- Trang du lịch: danh sách `gan` trong `nguon/build.js`
+- Sửa chữ hay hình của nhãn: `nguon/sao.js` và `.sao` trong `style.css`, rồi chạy lại mọi tệp `build.js`
 
 ## Google Tìm kiếm
 
@@ -33,10 +45,10 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 - `nguon/build.js`: chạy `node su-kien/nguon/build.js` khi sửa giao diện, `sk.js`, `sk.css`, `le-hoi.js` hoặc `style.css`
 - Lịch tháng: đếm mọi sự kiện đã biết trong `su-kien.json` (kể cả sau 10 ngày) và lễ hội hàng năm. Sự kiện dài hơn 21 ngày chỉ tính vào ngày mở cửa. Bấm vào ngày thì có bài đăng sẵn cho 5 nền tảng, tạo từ `ten`, `gio`, phần `dia_diem` trước dấu phẩy đầu tiên, `gia`. Vì vậy `dia_diem` nên bắt đầu bằng tên nơi tổ chức, và sự kiện diễn ra vào các ngày rời nhau thì tách thành từng mục
 - Lịch hiện cả tháng, nên khi rà soát hãy thêm luôn sự kiện lớn đã công bố rõ ngày trong hai tháng tới, không chỉ ba tuần
-- Mở thẳng một ngày trong lịch: thêm `#9-1` vào địa chỉ, `#9-1-mp`, `#9-1-tt`, `#9-1-mp-tt` để bật sẵn bộ lọc miễn phí, trung tâm
+- Mở thẳng một ngày trong lịch: thêm `#9-1` vào địa chỉ, `#9-1-mp`, `#9-1-tt`, `#9-1-mp-tt` để bật sẵn bộ lọc miễn phí, gần trung tâm (mọi nơi có sao)
 - Xem thử một ngày khác: thêm `?ngay=2027-02-01` vào địa chỉ
 
-Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, ra-mat, phim, trien-lam, gia-dinh, the-thao, am-thuc, mua-sam, ton-giao), `khu`, `tu`, `den`, `dia_diem`, `mo_ta`, `nguon` và tùy chọn `gio`, `gia`, `mien_phi`, `ban_do`, `anh`, `noi_bat`, `nhan_hang` (tên nhãn hàng hoặc trung tâm thương mại tổ chức, để lọc riêng), `chua_ro_den` (true khi chưa công bố ngày kết thúc: `den` chỉ là hạn phải kiểm tra lại, trang không hiện ngày đó), `het` (giờ kết thúc, sau đó tự ẩn), `trang_thai` (`doi` hoặc `huy`).
+Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, ra-mat, phim, trien-lam, gia-dinh, the-thao, am-thuc, mua-sam, ton-giao), `khu`, `tu`, `den`, `dia_diem`, `mo_ta`, `nguon` và tùy chọn `gan` (ngôi sao, xem trên), `gio`, `gia`, `mien_phi`, `ban_do`, `anh`, `noi_bat`, `nhan_hang` (tên nhãn hàng hoặc trung tâm thương mại tổ chức, để lọc riêng), `chua_ro_den` (true khi chưa công bố ngày kết thúc: `den` chỉ là hạn phải kiểm tra lại, trang không hiện ngày đó), `het` (giờ kết thúc, sau đó tự ẩn), `trang_thai` (`doi` hoặc `huy`).
 - `gio`: khung giờ đầu và cuối, như `19:00–22:30`. Chỉ biết giờ bắt đầu thì ghi `Từ 19:00`; nguồn ghi dự kiến thì thêm `(dự kiến)`. Không viết "Buổi tối" trơ trọi: chưa có giờ thì ghi mốc đã biết trước rồi thêm `ban tổ chức chưa công bố giờ mở màn` (cụm này tự bỏ khỏi bài đăng). Bỏ trống thì trang tự ghi "ban tổ chức chưa công bố giờ"
 - `ra-mat`: premiere, tức buổi ra mắt phim có thảm đỏ và khách mời nổi tiếng ở TP.HCM. Chỉ thêm khi hãng phim hoặc báo đã công bố ngày. `nghe_si` chỉ ghi người được nêu tên là khách mời. Chưa rõ rạp, thảm đỏ hay chỗ cho khán giả thì nói rõ trong `mo_ta`. Bộ lọc này hiện mọi buổi sắp tới, không giới hạn 10 ngày. Không đưa các suất đoàn phim tới rạp gặp khán giả (cinetour): chủ trang đã yêu cầu bỏ
 - `phim`: liên hoan phim, tuần phim. Suất chiếu thường không đưa vào sự kiện
@@ -65,9 +77,9 @@ Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, ra-mat, ph
   - `bai_hat` (mỗi ngày hoặc mỗi tuần): 10 bài có cột 7 ngày cao nhất ở kworb.net/spotify/country/vn_daily.html, cả nhạc Việt lẫn quốc tế. `youtube` lấy MV chính thức ở kworb.net/youtube/trending/vn.html, `hang` là hạng trong mọi video
   - `fan`: ca sĩ được fan bầu, không xếp hạng vì các giải khác nhau. `danh` là hạng mục hoặc mốc sắp tới. `dan_dau` là top 3 tạm thời của giải đang bình chọn, đúng thứ tự nguồn. `binh_chon`: giải thưởng đang bình chọn
   - `show` (mỗi tháng): bảng BSI Top10 Shows của Buzzmetrics, cùng bài với `nguoi`, `diem` đọc trong ảnh bảng. `dang_chieu`: phim, show đang phát, có `khi`, tùy chọn `den`
-  - `mon` (vài tuần một lần): quán đang được báo nhắc, có `dc`, `gio`, `gia`, `hinh` (`ly`, `burger`, `to`, `banh-mi`). Kiểm tra quán còn mở trước khi giữ lại
+  - `mon` (vài tuần một lần): 4–8 quán đang được báo nhắc và **gần trung tâm** theo quy tắc ngôi sao (`gan: true`), có `dc`, `gio`, `gia`, `hinh` (`ly`, `burger`, `to`, `banh-mi`, `dia`, `cua`). Quán đứng đầu hiện ở đầu trang. Cơm tấm số 1 Nguyễn Trãi thường nghỉ từ cuối tháng 5 tới tháng 10. Kiểm tra quán còn mở trước khi giữ lại
 - Ba bảng về người khác nhau: `nghe_si` theo lượt nghe, `fan` theo phiếu bầu, `nguoi` theo lượng bàn luận. Không trộn số liệu
-- `su_kien`: xếp theo ngày, có `tu`, `den`, `noi`, `mien_phi`, `nhan` (nhãn ngắn như `Premiere`)
+- `su_kien`: xếp theo ngày, có `tu`, `den`, `noi`, `mien_phi`, `gan` (ngôi sao), `nhan` (nhãn ngắn như `Premiere`)
 - `phim`: phim chiếu rạp. `ngay` là ngày của số liệu, luôn lấy ngày gần nhất đã trọn, không lấy hôm nay vì số còn đang chạy. Nguồn: momo.vn/cinema/doanh-thu, chọn đúng ngày rồi chép
   - `chieu`: 5–10 phim, xếp theo `ngay_thu` (doanh thu ngày đó, triệu đồng). `tong` là tổng doanh thu (tỷ đồng), không có thì bỏ. Không tính buổi phát concert. `loai` ghi thể loại, độ tuổi, thời lượng; nguồn ghi độ tuổi khác nhau thì bỏ độ tuổi. `tom` dưới 160 ký tự, không lộ kết phim. `viet`: true với phim Việt
   - `sap`: phim sắp ra rạp, `tu` là ngày khởi chiếu, qua ngày đó thì tự ẩn. Phim vừa ra rạp thì chuyển sang `chieu`

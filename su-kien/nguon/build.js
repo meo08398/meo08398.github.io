@@ -1,5 +1,6 @@
 // Tạo su-kien/index.html. Chạy từ thư mục gốc của kho: node su-kien/nguon/build.js
 // Chỉ cần chạy lại khi sửa giao diện hoặc le-hoi.js. Cập nhật sự kiện hằng ngày chỉ sửa su-kien/su-kien.json.
+const sao=require('../../nguon/sao.js');
 const fs=require('fs'),anh=JSON.parse(fs.readFileSync('nguon/anh.json'));
 const h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8);
 const s=f=>f+'?v='+h('su-kien/'+f),g=f=>'../'+f+'?v='+h(f),U='https://meo08398.github.io/su-kien/';
@@ -24,7 +25,7 @@ fs.writeFileSync('su-kien/index.html',`<!DOCTYPE html>
 <nav aria-label="Các phần của trang"><div class="in"><a class="ten" href="#top"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt=""><span>Mèo Siêu Quậy</span></a>${nav.map(([a,b,c])=>`<a href="${a}">${svg(c)}<span>${b}</span></a>`).join('')}</div></nav>
 <div class="bia-sk"><img src="${s('phao-hoa.webp')}" srcset="${s('phao-hoa-nho.webp')} 760w, ${s('phao-hoa.webp')} 1400w" sizes="(max-width:640px) 100vw, 56vw" width="1400" height="2098" alt="${moi['phao-hoa'].alt}" fetchpriority="high"><div class="in"><h1>Sự kiện Sài Gòn <span>cùng Mèo Siêu Quậy</span></h1><p class="kh" id="khoang">Trong 10 ngày tới</p><p>Hòa nhạc, triển lãm, lễ hội ở trung tâm thành phố trước, rồi tới các khu xung quanh.</p><p class="nuts"><a class="nut" href="#lich">Xem lịch</a><a class="nut sang" href="#hang-nam">Lễ hội hàng năm</a></p></div></div>
 <main>
-<section id="lich"><div class="in"><h2>Lịch sự kiện</h2><p class="lead">Bấm vào một ngày để xem có gì chơi và chép bài đăng lên Threads, Facebook, Zalo.</p>
+<section id="lich"><div class="in"><h2>Lịch sự kiện</h2><p class="lead">Bấm vào một ngày để xem có gì chơi và chép bài đăng lên Threads, Facebook, Zalo.</p><p class="lead">${sao.giai}</p>
 <div class="loc" id="loc-lich" role="group" aria-label="Lọc sự kiện trên lịch"><button type="button" data-l="mp" aria-pressed="false">Miễn phí</button><button type="button" data-l="tt" aria-pressed="false">Gần trung tâm</button></div>
 <div class="lich"><div class="thang"><div class="dt"><button type="button" id="thang-truoc" aria-label="Tháng trước">${svg('M15 5l-7 7 7 7')}</button><h3 id="ten-thang" aria-live="polite"></h3><button type="button" id="thang-sau" aria-label="Tháng sau">${svg('M9 5l7 7-7 7')}</button></div>
 <div class="tuan" aria-hidden="true">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<span>${x}</span>`).join('')}</div><div class="o-lich" id="o-lich"></div>
@@ -44,5 +45,5 @@ fs.writeFileSync('su-kien/index.html',`<!DOCTYPE html>
 <section id="chia-se"><div class="in"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt="" loading="lazy"><div><h2>Rủ bạn bè đi cùng</h2><p class="nuts"><a class="nut" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(U)}" target="_blank" rel="noopener">Chia sẻ lên Facebook</a><button type="button" class="nut sang gui">Chép link</button></p></div></div></section></main>
 <footer><div class="in"><h2>Mèo Siêu Quậy</h2><p><span id="moi"></span></p>
 <details class="anh-cr"><summary>Nguồn ảnh</summary>${[...Object.values(moi),...Object.values(anh)].map(cr).join('<br>')}<br>Ảnh chụp địa điểm tổ chức hoặc các mùa trước, không phải ảnh của chính sự kiện. Các ảnh được cắt, chỉnh màu và nén lại từ bản gốc.</details>${require('../../nguon/do-luong.js').ghiChu}<p class="nuts"><a class="nut sang" href="../bao-cao/">Xem báo cáo lượt xem</a></p><p><a href="../">Trang du lịch Sài Gòn</a></p></div></footer>
-<script>const ANH=${JSON.stringify(A)}</script><script src="${s('lich.js')}"></script><script src="${s('le-hoi.js')}"></script><script src="${s('sk.js')}"></script>${require('../../hoi-meo/nguon/du-lieu.js').the('../')}
+<script>const ANH=${JSON.stringify(A)},SAO=${JSON.stringify(sao.nhan)}</script><script src="${s('lich.js')}"></script><script src="${s('le-hoi.js')}"></script><script src="${s('sk.js')}"></script>${require('../../hoi-meo/nguon/du-lieu.js').the('../')}
 </body></html>`);

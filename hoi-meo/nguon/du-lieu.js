@@ -23,10 +23,10 @@ const goi={
 'vung-tau':['vũng tàu','bãi sau','bãi trước','bạch dinh'],
 'con-dao':['côn đảo','đầm trầu','hàng dương']};
 const sach=s=>s.replace(/<[^>]+>/g,'').trim();
-module.exports=({areas,to,sum,thich,short,trips,M,html})=>{
+module.exports=({areas,to,sum,thich,short,trips,M,html,gan})=>{
  const dia=areas.flatMap(a=>a[3].map(([id,ten,mo_ta,dc,gio,ve])=>{
   if(!goi[id])throw Error('hoi-meo: thiếu tên gọi cho '+id);
-  return{id,ten,khu:short[a[0]],kv:a[0],tom:sum[id],mo_ta,dc,gio,ve,goi:goi[id],duong:M+encodeURIComponent((to[id]||ten+', '+dc)+', TP Hồ Chí Minh')}}));
+  return{id,ten,khu:short[a[0]],kv:a[0],...(gan.includes(id)?{gan:true}:{}),tom:sum[id],mo_ta,dc,gio,ve,goi:goi[id],duong:M+encodeURIComponent((to[id]||ten+', '+dc)+', TP Hồ Chí Minh')}}));
  const dl=html.split('<section id="di-lai"')[1].split('</section>')[0];
  const di_lai=[...dl.matchAll(/<div><h3>(.*?)<\/h3><p>(.*?)<\/p>(?:<a href="(.*?)"[^>]*>Nguồn: (.*?)<\/a>)?/g)].map(x=>({ten:sach(x[1]),chu:sach(x[2]),nguon:x[3]?[x[4],x[3]]:null}));
  if(di_lai.length<4)throw Error('hoi-meo: không đọc được phần Đi lại');
