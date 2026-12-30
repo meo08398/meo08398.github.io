@@ -135,16 +135,16 @@ window.moGanBan=async(ngay,quanhNoi)=>{quanh=quanhNoi||null;
 const khungNay=document.getElementById('luc-nay');
 if(khungNay){
   let troi=null;
-  const veNay=()=>{if(!ds)return;const luc=lucNay(),mua=troi&&troi.kha>=50,xs=nhanh(ds,luc,mua),u=khungNay.querySelector('.nay-ds');
+  const veNay=()=>{if(!ds)return;const luc=lucNay(),mua=!!troi&&/^(mua|mua-to|dong)$/.test(troi.loai),xs=nhanh(ds,luc,mua),u=khungNay.querySelector('.nay-ds');
     khungNay.querySelector('.nay-gio').textContent=T('{g} {b} {t}, tính từ Nhà hát Thành phố',chuLuc(luc));
     u.replaceChildren(...xs.map(([k,x])=>{const l=el('li','nay-'+k),a=el('a');a.href=banDo(x);a.target='_blank';a.rel='noopener';const h=el('i');h.innerHTML=ds.hinh[x.hinh]||'';const d=el('span','nay-chu');
       d.append(el('b','',x.ten),el('span','',x.tom),el('span','nay-mo'+(x.t.k==='sap'?' sap':''),loi(x,luc.phut)));const f=el('span','nay-xa');f.append(el('b','',xa(x.km)),el('span','',T('Chỉ đường')));a.append(h,d,f);l.append(a);return l}));
-    const tin=[chuMetro(luc),troi?mua?T('{n}°C, khả năng mưa {k}% trong 3 giờ tới, nên chọn chỗ trong nhà.',{n:troi.nhiet,k:troi.kha}):T('{n}°C, khả năng mưa {k}% trong 3 giờ tới.',{n:troi.nhiet,k:troi.kha}):''].filter(Boolean),b=khungNay.querySelector('.nay-bao');
-    b.textContent=tin.join(' ');b.hidden=!tin.length;if(troi){const a=el('a','',T('Dự báo: Open-Meteo'));a.href='https://open-meteo.com/';a.target='_blank';a.rel='noopener';b.append(' ',a)}
+    const tin=[chuMetro(luc),troi?(mua?v=>T('{n}, {l} trong 3 giờ tới, nên chọn chỗ trong nhà.',v):v=>T('{n}, {l} trong 3 giờ tới.',v))({n:(troi.t0===troi.t1?'':troi.t0+'–')+troi.t1+'°C',l:troi.chu.toLowerCase()}):''].filter(Boolean),b=khungNay.querySelector('.nay-bao');
+    b.textContent=tin.join(' ');b.hidden=!tin.length;if(troi){const a=el('a','',T('Dự báo: {n}',{n:troi.nguon[0]}));a.href=troi.nguon[1];a.target='_blank';a.rel='noopener';b.append(' ',a)}
     // Tuyến đi bộ: đánh dấu tuyến bắt đầu được ngay
     document.querySelectorAll('.tn [data-tu]').forEach(x=>{const m=x.querySelector('.tn-luc');m.dataset.chu||=m.textContent;const d=luc.phut>=+x.dataset.tu&&luc.phut<=+x.dataset.den;m.textContent=d?T('Đi được ngay bây giờ'):m.dataset.chu;m.classList.toggle('duoc',d)})};
   tai().then(veNay).catch(()=>khungNay.classList.add('hong'));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)veNay()});
-  // Thời tiết ở trung tâm: chỉ gửi tọa độ cố định của Quận 1, không gửi vị trí người xem. Không tải được thì thôi
-  if(!new URL(location.href).searchParams.get('luc'))fetch('https://api.open-meteo.com/v1/forecast?latitude=10.776&longitude=106.703&current=temperature_2m&hourly=precipitation_probability&forecast_hours=3&timezone=Asia%2FHo_Chi_Minh',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const k=Math.max(...j.hourly.precipitation_probability.slice(0,3)),n=Math.round(j.current.temperature_2m);if(Number.isFinite(k)&&Number.isFinite(n)){troi={nhiet:n,kha:k};veNay()}}).catch(()=>{})}
+  // Thời tiết ba giờ tới ở trung tâm, dùng chung mã với trang sự kiện. Không gửi vị trí người xem. Không tải được thì thôi
+  if(khungNay.dataset.troi&&!new URL(location.href).searchParams.get('luc'))khungNay.dataset.troi.split(' ').reduce((p,u)=>p.then(()=>new Promise((ok,no)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=no;document.head.append(x)})),Promise.resolve()).then(()=>ThoiTiet.baGio()).then(t=>{if(t){troi=t;veNay()}}).catch(()=>{})}
 }}

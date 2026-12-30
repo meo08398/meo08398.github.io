@@ -187,12 +187,14 @@ const tai=()=>{
   const nay=Math.floor(bayGio()/24),noi=[...can],du=k=>k&&k.d&&k.ngay===nay&&noi.every(x=>k.d[x]),moi=k=>Date.now()-k.luc<HAN;
   let cu=kho;if(!cu)try{cu=JSON.parse(localStorage.getItem(KHOA))}catch{}
   if(du(cu)&&moi(cu)){dung(cu);veLai();return}
-  veLai();if(dangTai)return;
+  veLai();if(dangTai)return dangTai;
   const lay=(u,cho_,them)=>{const a=new AbortController(),h=setTimeout(()=>a.abort(),cho_);return fetch(u,{signal:a.signal,credentials:'omit',...them}).then(r=>{if(!r.ok)throw r.status;return r.json()}).finally(()=>clearTimeout(h))};
   const om=()=>lay('https://api.open-meteo.com/v1/forecast?latitude='+noi.map(x=>NOI[x][0])+'&longitude='+noi.map(x=>NOI[x][1])+'&hourly='+Object.values(BIEN)+'&forecast_days='+(NGUONG.ngay+1)+'&timezone=Asia%2FHo_Chi_Minh',7e3,{referrerPolicy:'no-referrer'}).then(j=>doc(j,noi,Date.now()));
   // Open-Meteo đếm lượt theo địa chỉ mạng, mạng di động nhiều người chung một địa chỉ có thể hết lượt: khi đó hỏi MET Norway
   const met=()=>Promise.all(noi.map(x=>lay('https://api.met.no/weatherapi/locationforecast/2.0/complete?lat='+NOI[x][0]+'&lon='+NOI[x][1],12e3))).then(j=>docMet(j,noi,Date.now()));
   dangTai=om().catch(met).then(k=>{dung(k);try{localStorage.setItem(KHOA,JSON.stringify(k))}catch{}})
-    .catch(()=>{if(cu&&cu.d&&cu.d['sai-gon']&&Date.now()-cu.luc<TOI_DA)dung(cu);else trang='loi'}).finally(()=>{dangTai=null;veLai()})};
-Object.assign(g.ThoiTiet,{suKien,caNgay,oLich,tai});
+    .catch(()=>{if(cu&&cu.d&&cu.d['sai-gon']&&Date.now()-cu.luc<TOI_DA)dung(cu);else trang='loi'}).finally(()=>{dangTai=null;veLai()});return dangTai};
+// Ba giờ tới ở trung tâm, cho khung “Giờ này đi đâu?” của trang du lịch
+const baGio=async()=>{await tai();if(!kho||trang!=='xong')return null;const h=bayGio(),n=Math.floor(h/24),t=tom('sai-gon',n,h%24,h%24+3);return t&&{...t,chu:C.loai[t.loai],nguon:kho.nguon==='met'?['MET Norway','https://www.met.no/en']:['Open-Meteo','https://open-meteo.com/']}};
+Object.assign(g.ThoiTiet,{suKien,caNgay,oLich,tai,baGio});
 })(globalThis);
