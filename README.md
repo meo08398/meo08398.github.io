@@ -59,7 +59,15 @@ Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, ra-mat, ph
 - `nguoi`: 10 người được bàn luận nhiều nhất theo bảng BSI Top10 Influencers hằng tháng của Buzzmetrics. `thang` là tháng của bảng, dạng `2026-10`. Bảng ra khoảng cuối tháng sau, xem ở buzzmetrics.com/en/phan-loai-bai-viet-bsi/bang-xep-hang-bsi-top10
   - `diem` là cột BSI trong ảnh bảng số liệu cuối bài, xếp giảm dần. Phần chữ của bài không ghi thứ hạng nên phải mở ảnh bảng. Giữ đủ 10 tên và đúng thứ tự của một bảng, không trộn với bảng của nơi khác
   - `vi_sao` dưới 160 ký tự, nói chuyện của đúng tháng đó và chỉ về công việc, bỏ chuyện gia đình, tình cảm. Mỗi người có `nguon`. Không dùng ảnh người vì chưa có giấy phép
-- `nghe_si.binh_chon`: giải thưởng đang bình chọn. `su_kien`: xếp theo ngày, có `tu`, `den`, `noi`, `mien_phi`, `nhan` (nhãn ngắn như `Premiere`)
+- Sáu mục cố định, mục nào cũng có `nguon` và ngày của số liệu. Lệnh build báo lỗi nếu thiếu hoặc xếp sai thứ tự:
+  - `tin` (cập nhật mỗi ngày): 5–7 tin trong hai ngày gần nhất, chọn từ mục Xem nhiều của VnExpress và Google Xu hướng. `nhom`, `ten`, `ngan` (tên rút gọn cho đầu trang, dưới 32 ký tự), `tom`, `ngay`. Tin đầu có `anh` (mã trong `nguon/anh.json`). Quá 10 ngày tự ẩn. Bỏ tin đồn, tai nạn, vụ án, tranh cãi chính trị
+  - `trend` (vài ngày một lần): `bang` là trend làm theo được, có `tren` (nền tảng), `tom`, `cach` (cách làm), và cần bài mẫu trong `bai-dang.json` như chủ đề. `cau` là câu nói đang hot. `nen_tang` là số liệu xem được không cần đăng nhập: TikTok Creative Center (chỉ mở 3 hashtag đầu), Google Xu hướng, SocialTrend của YouNet Media (ước tính, lọc theo nhóm phải đăng nhập)
+  - `bai_hat` (mỗi ngày hoặc mỗi tuần): 10 bài có cột 7 ngày cao nhất ở kworb.net/spotify/country/vn_daily.html, cả nhạc Việt lẫn quốc tế. `youtube` lấy MV chính thức ở kworb.net/youtube/trending/vn.html, `hang` là hạng trong mọi video
+  - `fan`: ca sĩ được fan bầu, không xếp hạng vì các giải khác nhau. `danh` là hạng mục hoặc mốc sắp tới. `dan_dau` là top 3 tạm thời của giải đang bình chọn, đúng thứ tự nguồn. `binh_chon`: giải thưởng đang bình chọn
+  - `show` (mỗi tháng): bảng BSI Top10 Shows của Buzzmetrics, cùng bài với `nguoi`, `diem` đọc trong ảnh bảng. `dang_chieu`: phim, show đang phát, có `khi`, tùy chọn `den`
+  - `mon` (vài tuần một lần): quán đang được báo nhắc, có `dc`, `gio`, `gia`, `hinh` (`ly`, `burger`, `to`, `banh-mi`). Kiểm tra quán còn mở trước khi giữ lại
+- Ba bảng về người khác nhau: `nghe_si` theo lượt nghe, `fan` theo phiếu bầu, `nguoi` theo lượng bàn luận. Không trộn số liệu
+- `su_kien`: xếp theo ngày, có `tu`, `den`, `noi`, `mien_phi`, `nhan` (nhãn ngắn như `Premiere`)
 - `phim`: phim chiếu rạp. `ngay` là ngày của số liệu, luôn lấy ngày gần nhất đã trọn, không lấy hôm nay vì số còn đang chạy. Nguồn: momo.vn/cinema/doanh-thu, chọn đúng ngày rồi chép
   - `chieu`: 5–10 phim, xếp theo `ngay_thu` (doanh thu ngày đó, triệu đồng). `tong` là tổng doanh thu (tỷ đồng), không có thì bỏ. Không tính buổi phát concert. `loai` ghi thể loại, độ tuổi, thời lượng; nguồn ghi độ tuổi khác nhau thì bỏ độ tuổi. `tom` dưới 160 ký tự, không lộ kết phim. `viet`: true với phim Việt
   - `sap`: phim sắp ra rạp, `tu` là ngày khởi chiếu, qua ngày đó thì tự ẩn. Phim vừa ra rạp thì chuyển sang `chieu`

@@ -86,7 +86,7 @@ const traMot=(cau,luc,bodau)=>{
   // ---- Bắt đầu chọn câu trả lời
   if(co('cảm ơn','cám ơn','thank','thanks','tạm biệt','bye'))return kq('chao','Không có chi! Đi chơi vui nhé, nhớ mang nước và áo mưa. Meo!',[],GOI);
   // Trang không có tin tuyển dụng; chặn ở đây để không khớp nhầm tên người
-  if(co('việc làm','tuyển dụng','tìm việc'))return kq('khong-ro','Mèo không có tin việc làm. Mình chỉ rành địa điểm, sự kiện ở Sài Gòn và phim chiếu rạp thôi.',[],['Phim nào đang hot?','Hôm nay có gì vui?']);
+  if(co('việc làm','tuyển dụng','tìm việc'))return kq('khong-ro','Mèo không có tin việc làm. Mình chỉ rành địa điểm, sự kiện ở Sài Gòn và chuyện đang hot thôi.',[],['Phim nào đang hot?','Hôm nay có gì vui?']);
 
   // Xu hướng: hỏi chung, hoặc gõ đủ tên một chủ đề đang hot
   const xh=(D.xu_huong?D.xu_huong.chu_de:[]).filter(x=>!x.den||so(x.den)>=nay),nghe=D.xu_huong?D.xu_huong.nghe_si.bang:[];
@@ -95,6 +95,14 @@ const traMot=(cau,luc,bodau)=>{
     // Người được bàn luận nhiều trên mạng xã hội, theo bảng tháng
     const NG=D.xu_huong.nguoi;
     if(NG&&!hoiSk&&co('bàn luận','bàn tán','được nhắc','nhắc tới nhiều','nhắc nhiều','thảo luận nhiều','người nổi tiếng','kol','influencer'))return kq('xu-huong','Người được bàn luận nhiều nhất tháng '+ +NG.thang.slice(5)+' theo '+NG.nguon[0]+': '+NG.bang.map(x=>x.ten).join(', ')+'.',NG.bang.slice(0,3).map(theXh),['Từ khóa đang hot','Nghệ sĩ nào đang hot?'],['Xem lý do từng người','xu-huong/#nguoi']);
+    // Sáu mục cố định của trang xu hướng
+    const X=D.xu_huong,the6=(t,...dong)=>({loai:'xh',ten:t.ten,dong:dong.filter(Boolean),nguon:(t.nguon||[])[0]}),toi=(chu,id)=>[chu,'xu-huong/#'+id],GX=['Bài hát nào đang hot?','Trend nào đang hot?','Quán nào đang hot?'];
+    if(!hoiSk&&co('fan quan tâm','fandom','fan bầu','được bình chọn','fan yêu thích'))return kq('xu-huong','Ca sĩ được fan bầu chọn nhiều: '+X.fan.bang.map(x=>x.ten).join(', ')+'.',X.fan.bang.slice(0,3).map(x=>the6(x,x.danh,x.tom)),GX,toi('Xem ca sĩ được fan quan tâm','fan'));
+    if(co('bài hát','bài nào','nhạc hot','nhạc trend','nghe bài','nhạc gì hot','mv'))return kq('xu-huong','Bài hát nghe nhiều nhất tuần qua trên Spotify Việt Nam: '+X.bai_hat.bang.slice(0,5).map((x,i)=>(i+1)+'. '+x.ten+' ('+x.ai+')').join('; ')+'.',[],['Nghệ sĩ nào đang hot?',...GX.slice(1)],toi('Xem đủ 10 bài','bai-hat'));
+    if(co('tin nổi bật','tin tức','tin hot','tin mới','có tin gì','đọc tin'))return kq('xu-huong','Tin được đọc nhiều:',X.tin.slice(0,4).map(x=>the6(x,x.tom)),GX,toi('Xem mọi tin nổi bật','tin'));
+    if(!hoiSk&&co('quán hot','món hot','quán nào','quán ăn','quán ngon','ăn gì','món ngon','đồ ăn','ăn ở đâu','trà sữa','cà phê','cafe','bánh mì','burger','bánh tằm','quán nước','món gì')&&!dia.length){const m=X.mon.filter(x=>[...tu(x.mon)].some(k=>k.length>2&&!['nước','món','nuoc','mon'].includes(k)&&tuQ.has(k)));return kq('an-uong',m.length?'Quán này đang hot nè:':'Mấy quán đang hot ở TP.HCM:',(m.length?m:X.mon).slice(0,4).map(x=>({...the6(x,x.mon+', '+x.gia,x.dc,x.gio?'Giờ: '+x.gio:'',x.tom),duong:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.ten+', '+x.dc+', TP Hồ Chí Minh')})),['Cuối tuần có gì vui?',...GX.slice(0,2)],toi('Xem món và quán hot','mon'))}
+    if(co('gameshow','show nào','show gì','show hot','show truyền hình','phim truyền hình','phim bộ','xem tivi'))return kq('xu-huong','Show được bàn luận nhiều nhất tháng '+ +X.show.thang.slice(5)+' theo '+X.show.nguon[0]+': '+X.show.bang.slice(0,5).map(x=>x.ten).join(', ')+'. Đang chiếu:',X.show.dang_chieu.filter(x=>!x.den||so(x.den)>=nay).map(x=>the6(x,x.khi+', '+x.noi,x.tom)),['Phim nào đang hot?',...GX.slice(0,2)],toi('Xem show và phim truyền hình','show'));
+    if(co('trend','bắt trend','trào lưu','hot trend','tiktok'))return kq('xu-huong','Mấy trend đang hot, làm theo được ngay:',X.trend.bang.map(x=>the6(x,x.tom,'Cách làm: '+x.cach)),['Từ khóa đang hot',...GX.slice(0,1)],toi('Xem trend mạng xã hội','trend'));
     if(!hoiSk&&!chu.length&&co('nghệ sĩ','ca sĩ','nghe nhiều','bài hát hot'))return kq('xu-huong','Nghệ sĩ Việt được nghe nhiều nhất tuần qua trên Spotify Việt Nam: '+nghe.slice(0,5).map(x=>x.ten).join(', ')+'.',nghe.slice(0,2).map(theXh),['Từ khóa đang hot','Cuối tuần có ca nhạc gì?'],XH);
     // Phim chiếu rạp: hỏi tên một phim, phim sắp chiếu, hoặc hỏi chung
     const P=D.xu_huong.phim;

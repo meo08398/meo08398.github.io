@@ -1,92 +1,1614 @@
 {
-"cap_nhat":"2026-12-30T18:25:00+07:00",
-"chu_de":[
-{"ten":"Pháo hoa đêm 31/12 ở TP.HCM","tu_khoa":["pháo hoa TP.HCM bắn ở đâu","metro số 1 miễn phí"],"vi_sao":"Thành phố bắn pháo hoa ở 8 điểm, từ 0:00 đến 0:15 ngày 1/1. Gần trung tâm có đầu hầm sông Sài Gòn (tầm cao) và tòa Saigon Marina IFC (tầm thấp). Metro số 1 chạy thêm từ 0:30 đến 2:00 và miễn phí vé cả ngày 1/1.","anh":"phao-hoa","den":"2027-01-01","nguon":[["Tiền Phong","https://tienphong.vn/lich-ban-phao-hoa-giao-thua-2027-tai-tphcm-va-nam-bo-post1906759.tpo"],["Nhân Dân","https://nhandan.vn/metro-so-1-tang-chuyen-mien-phi-ve-phuc-vu-nguoi-dan-don-nam-moi-2027-post1014230.html"]]},
-{"ten":"Chụp ảnh Tết với sườn xám ở Chợ Lớn","tu_khoa":["tiệm nước sâm Hữu Duyên","sườn xám chụp ảnh Tết"],"vi_sao":"Ảnh chụp trước tiệm nước sâm Hữu Duyên trên đường Nguyễn Trãi lan nhanh trên TikTok nhờ góc phố kiểu Hong Kong xưa. Chủ tiệm không thu phí chụp, khách mua một chai nước 30.000đ. Đông nhất lúc 9–11 giờ và 14–17 giờ.","anh":"thien-hau","muc":["len", "Lượng khách tăng hơn 50% so với năm trước"],"nguon":[["VnExpress","https://vnexpress.net/xep-hang-chup-anh-tet-truoc-tiem-nuoc-sam-50-nam-o-tp-hcm-5157984.html"],["Tuổi Trẻ","https://tuoitre.vn/goc-pho-cho-lon-nhon-nhip-nang-tho-mac-suon-xam-ao-dai-den-tiem-nuoc-mat-chup-anh-100261226142845327.htm"]]},
-{"ten":"Thưởng Tết","tu_khoa":["thưởng Tết TP.HCM bao nhiêu"],"vi_sao":"Doanh nghiệp vừa báo kế hoạch thưởng. Ở TP.HCM, thưởng Tết Nguyên đán bình quân khoảng 12,08 triệu đồng một người, gần bằng năm trước. Thưởng Tết Dương lịch khoảng 3,04 triệu đồng, tăng hơn 50%.","nguon":[["Dân trí","https://dantri.com.vn/lao-dong-viec-lam/thuong-tet-duong-lich-tai-tphcm-tang-50-thuong-tet-nguyen-dan-tang-nhe-20261209172922354.htm"]]},
-{"ten":"Lương tối thiểu tăng từ 1/1","tu_khoa":["lương tối thiểu vùng mới"],"vi_sao":"Mức mới có hiệu lực từ ngày 1/1. Vùng 1 tăng từ 5,31 lên 5,7 triệu đồng một tháng, tính theo giờ là 27.400đ. Ba vùng còn lại tăng 310.000–350.000đ một tháng.","nguon":[["VietnamPlus","https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp"]]},
-{"ten":"Phim Avengers: Ngày tận thế","tu_khoa":["Avengers Doomsday","phim chiếu rạp Tết Dương lịch"],"vi_sao":"Phim đang đứng đầu phòng vé Việt, thu hơn 151 tỷ đồng sau gần hai tuần, dù doanh thu cuối tuần vừa rồi đã giảm khoảng 68%. Phim Việt “Huyết thống” đứng thứ hai với khoảng 10,5 tỷ đồng trong ba ngày 25–27/12.","muc":["ha", "Doanh thu cuối tuần vừa rồi giảm khoảng 68%"],"nguon":[["Thanh Niên","https://thanhnien.vn/bom-tan-avengers-doomsday-giam-dan-suc-hut-185261228220253742.htm"]]},
-{"ten":"Lịch nghỉ Tết Nguyên đán","tu_khoa":["nghỉ Tết mấy ngày","lịch nghỉ Tết Đinh Mùi"],"vi_sao":"Tết chỉ còn hơn một tháng. Kỳ nghỉ kéo dài 7 ngày, từ thứ Năm 4/2 đến hết thứ Tư 10/2, tức 28 tháng Chạp đến mùng 5 tháng Giêng.","den":"2027-02-10","nguon":[["Báo Chính phủ","https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm"]]},
-{"ten":"Giá vàng","tu_khoa":["giá vàng hôm nay","vàng SJC"],"vi_sao":"Sáng 30/12, vàng miếng SJC bán ra 134,4 triệu đồng một lượng, sau khi giảm 1,1 triệu đồng hồi đầu tuần. Giá thế giới xuống mức thấp nhất hơn một tháng vì đồng USD mạnh lên.","nguon":[["Biểu Đồ Vàng","https://bieudovang.com/tin-tuc/gia-vang-hom-nay-30-12-2026/"]]},
-{"ten":"Nắng nóng trở lại TP.HCM","tu_khoa":["thời tiết TP.HCM","nắng nóng El Nino"],"vi_sao":"Đài khí tượng Nam Bộ dự báo ban ngày lên 35–36 độ từ 30/12. Mọi năm nóng thường bắt đầu cuối tháng 1, năm nay đến sớm vì El Nino. Đi chơi ngoài trời nên chọn sáng sớm hoặc chiều tối.","muc":["len", "Dự báo nhiệt độ còn tăng, El Nino có thể đạt đỉnh trong tháng 1"],"nguon":[["CafeF, dẫn SGGP","https://cafef.vn/tphcm-sap-don-dot-nang-nong-moi-quay-lai-tu-ngay-30-12-nhiet-do-co-the-len-toi-36-do-c-188261229105247045.chn"]]},
-{"ten":"Trend ảnh cưới “không phải lúc này”","tu_khoa":["Please Not Right Now","trend ảnh cưới TikTok"],"vi_sao":"Cô dâu thật xinh, chú rể thì mờ hoặc lọt thỏm ở góc ảnh. Trend bắt đầu từ một tài khoản TikTok ở Mexico, vui vì dễ làm: chỉ cần ghép ảnh cưới có sẵn với vài khoảnh khắc hài.","nguon":[["CafeF","https://cafef.vn/trend-khong-phai-luc-nay-gay-sot-mua-cuoi-co-dau-xinh-dep-10-diem-con-chu-re-thi-mac-vest-188261228212512539.chn"]]},
-{"ten":"Trend tìm con thú giống mình","tu_khoa":["AI tìm con vật giống mình","dongmulsang"],"vi_sao":"AI xem ảnh rồi chọn con vật có nét giống bạn, sau đó ghép hai bên thành một tấm. Ai cũng tò mò kết quả của mình nên chia sẻ nhiều. Báo Tiền Phong nhắc xem kỹ quyền riêng tư trước khi gửi ảnh mặt lên.","nguon":[["Tiền Phong","https://tienphong.vn/trend-tim-con-thu-giong-minh-chot-ha-top-trao-luu-hot-nhat-mang-xa-hoi-2026-post1905478.tpo"]]}
-],
-"nghe_si":{
-"den_ngay":"2026-12-27",
-"nguon":["Kworb, số liệu Spotify Việt Nam","https://kworb.net/spotify/country/vn_daily.html"],
-"bang":[
-{"ten":"Dangrangto","luot":3594500,"bai":6,"vi_sao":"Bài “xương rồng (intro)” lan trên TikTok, kéo cả album đi lên. “để dành cho em” lên hạng nhất cuối tháng 11, dù ra mắt từ tháng 2.","nguon":[["Znews","https://znews.vn/nguoi-vua-vuot-son-tung-m-tp-hieuthuhai-la-ai-post1700888.html"]]},
-{"ten":"JustaTee","luot":2409075,"bai":5,"vi_sao":"Các bài quen thuộc như “She Neva Knows”, “Đã Lỡ Yêu Em Nhiều”, “Bâng Khuâng” vẫn được nghe đều mỗi ngày."},
-{"ten":"Hngle","luot":2063534,"bai":2,"vi_sao":"“Tìm Em” hát cùng Bảo Anh là bài được nghe nhiều nhất ngày 27/12. Bài này giữ hạng nhất Làn Sóng Xanh 15 tuần.","nguon":[["Hoa Học Trò","https://hoahoctro.tienphong.vn/5-nghe-si-nam-ghi-dau-an-noi-bat-nam-2026-congb-hngle-co-buoc-tien-dang-ne-post1905706.tpo"]]},
-{"ten":"HIEUTHUHAI","luot":1522813,"bai":3,"vi_sao":"Dẫn đầu đề cử Làn Sóng Xanh với 6 đề cử. Sắp hát ở lễ trao giải Hàn Quốc Golden Disc Awards.","dien":{"chu":"9/1, Hà Nội","den":"2027-01-09"},"nguon":[["VOH","https://voh.com.vn/nhac/lan-song-xanh-2026-the-he-doc-ban-cong-bo-danh-sach-de-cu-688322.html"],["Thanh Niên","https://thanhnien.vn/hieuthuhai-bieu-dien-tai-le-trao-giai-am-nhac-golden-disc-awards-185261209230036072.htm"]]},
-{"ten":"SOOBIN","luot":1285046,"bai":3,"vi_sao":"Có tên trong đêm nhạc đếm ngược trên phố đi bộ Nguyễn Huệ, được VTV truyền hình trực tiếp.","dien":{"chu":"31/12, phố đi bộ Nguyễn Huệ","den":"2026-12-31"},"nguon":[["24h","https://www.24h.com.vn/giai-tri/hoa-minzy-ho-ngoc-ha-soobin-cung-dan-sao-dem-nguoc-don-nam-moi-2027-c731a1823455.html"]]},
-{"ten":"Sơn Tùng M-TP","luot":1189015,"bai":3,"vi_sao":"Ra MV “Supercar” ngày 3/12, rồi bất ngờ lên sân khấu chính Tomorrowland Thái Lan ngày 13/12.","nguon":[["VOH","https://voh.com.vn/fast/684282.html"],["Saostar","https://www.saostar.vn/am-nhac/son-tung-m-tp-bat-ngo-xuat-hien-tai-tomorrowland-thailand-2026-202612140257122671.html"]]},
-{"ten":"GREY D","luot":1066435,"bai":2,"vi_sao":"“dự báo thời tiết hôm nay mưa” ra từ năm 2022 nhưng hay được ghép vào video ngắn quay cảnh mưa. Năm nay GREY D có album đầu tay.","nguon":[["Kenh14","https://kenh14.vn/ca-khuc-viet-hot-nhat-hien-tai-cu-mua-la-leo-top-trending-khien-1-trieu-nguoi-thon-thuc-215260517165943432.chn"],["Hoa Học Trò","https://hoahoctro.tienphong.vn/5-nghe-si-nam-ghi-dau-an-noi-bat-nam-2026-congb-hngle-co-buoc-tien-dang-ne-post1905706.tpo"]]},
-{"ten":"YoungPuppy","luot":977887,"bai":2,"vi_sao":"“Wrong Times” hát cùng Dangrangto đã có hơn 84 triệu lượt nghe, cả bản gốc lẫn bản làm lại đều đang trong bảng.","nguon":[["Znews","https://znews.vn/nguoi-vua-vuot-son-tung-m-tp-hieuthuhai-la-ai-post1700888.html"]]}
-],
-"binh_chon":[
-{"ten":"Giải Mai Vàng","tom":"Sau ba tuần, tạm dẫn đầu có NSƯT Thành Lộc (nam diễn viên sân khấu), Steven Nguyễn (nam diễn viên phim) và CONGB (ca sĩ triển vọng).","han":"Bình chọn đến hết 7/1","den":"2027-01-07","nguon":[["SGGP","https://www.sggp.org.vn/suc-nong-sau-21-ngay-bau-chon-cua-giai-mai-vang-lan-thu-32-nam-2026-post888504.html"]]},
-{"ten":"WeChoice Awards","tom":"Khán giả đang đề cử. Trấn Thành, SOOBIN, CONGB, Quang Hùng MasterD, Phương Mỹ Chi và HIEUTHUHAI nằm trong số được gọi tên.","han":"Đề cử đến 4/1, bình chọn đến 22/1","den":"2027-01-22","nguon":[["Kenh14","https://kenh14.vn/tran-thanh-sonk-nsut-kim-tuyen-cung-loat-sao-viet-duoc-cong-dong-de-cu-tai-wechoice-awards-2026-215261224154403847.chn"]]},
-{"ten":"Làn Sóng Xanh","tom":"HIEUTHUHAI có 6 đề cử, Phương Mỹ Chi có 5. Hai người cùng tranh giải Ca khúc của năm và MV của năm.","han":"Trao giải 20/1","den":"2027-01-20","nguon":[["VOH","https://voh.com.vn/nhac/lan-song-xanh-2026-the-he-doc-ban-cong-bo-danh-sach-de-cu-688322.html"]]}
-]},
-"nguoi":{
-"thang":"2026-10",
-"nguon":["Buzzmetrics","https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"],
-"bang":[
-{"ten":"Lê Dương Bảo Lâm","diem":81495,"vi_sao":"Những màn đối đáp hài ở “2 Ngày 1 Đêm” mùa 5 và điệu nhảy đăng trên Facebook cá nhân được chia sẻ nhiều.","nguon":[["Buzzmetrics","https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"]]},
-{"ten":"Quang Hùng MasterD","diem":67157,"vi_sao":"Thành quán quân “Tinh Hà Say Hi” đêm 2/10 với hơn 4 triệu phiếu, sau đó xuất hiện cùng hàng loạt nhãn hàng.","nguon":[["Tiền Phong","https://tienphong.vn/quang-hung-masterd-tro-thanh-quan-quan-tinh-ha-say-hi-post1881759.tpo"],["Buzzmetrics","https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"]]},
-{"ten":"Trấn Thành","diem":53038,"vi_sao":"Có mặt ở cả “Running Man Vietnam” và “Ca Sĩ Mặt Nạ”. Khán giả khen sức làm việc khi Trấn Thành quay xong ba dự án trong một tuần.","nguon":[["Buzzmetrics","https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"]]},
-{"ten":"Quân A.P","diem":49886,"vi_sao":"Là tâm điểm tập 14 “Running Man Vietnam”, tập đạt 1 triệu lượt xem chỉ 10 phút sau khi chiếu xong. Cùng tháng ra EP “Hóa Điên”.","nguon":[["Buzzmetrics","https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"]]},
-{"ten":"CONGB","diem":48465,"vi_sao":"Vào top 3 “Tinh Hà Say Hi”, làm khách mời lém lỉnh ở “2 Ngày 1 Đêm”. Điệu nhảy “chờ chút...” thành trend trên TikTok.","nguon":[["Tiền Phong","https://tienphong.vn/2-ngay-1-dem-congb-vua-co-hinh-vua-co-tieng-khien-ngo-kien-huy-bat-luc-post1882957.tpo"],["Buzzmetrics","https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"]]},
-{"ten":"Captain Boy","diem":46444,"vi_sao":"Vào top 5 “Tinh Hà Say Hi” và nhận giải The Young Icon. Clip hát “Vô Tình Đánh Rơi” được đăng nhiều trên TikTok.","nguon":[["Tiền Phong","https://tienphong.vn/quang-hung-masterd-tro-thanh-quan-quan-tinh-ha-say-hi-post1881759.tpo"],["Buzzmetrics","https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"]]},
-{"ten":"HIEUTHUHAI","diem":41106,"vi_sao":"Những màn tung hứng ở “2 Ngày 1 Đêm” được cắt thành nhiều video lan truyền. Fan còn bàn về concert “Mắt Nhắm Mắt Mở” ở Hà Nội.","nguon":[["Buzzmetrics","https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"]]},
-{"ten":"RHYDER","diem":36474,"vi_sao":"Tung “thiệp cưới” để giới thiệu MV “Trong Đôi Mắt Thiếu Nữ”, khiến fan đoán mãi ai đóng cô dâu.","nguon":[["CafeF","https://cafef.vn/dam-cuoi-cua-quan-quan-the-voice-kids-dau-tien-tai-viet-nam-188261012214027179.chn"],["Buzzmetrics","https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"]]},
-{"ten":"Sơn Tùng M-TP","diem":34337,"vi_sao":"“Âm Thầm Bên Em” bất ngờ hot lại nhờ các bản hát lại và remix. Cùng lúc làm đại sứ đầu tiên của dòng OPPO Find X tại Việt Nam.","nguon":[["FPT Shop","https://fptshop.com.vn/tin-tuc/tin-moi/son-tung-m-tp-tro-thanh-dai-su-cua-oppo-find-x-series-tai-viet-nam-215171"],["Buzzmetrics","https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"]]},
-{"ten":"Dương Domic","diem":33263,"vi_sao":"Á quân “Tinh Hà Say Hi” với hơn 3,5 triệu phiếu, nhận thêm giải Ánh Sáng Tinh Hà.","nguon":[["Tiền Phong","https://tienphong.vn/quang-hung-masterd-tro-thanh-quan-quan-tinh-ha-say-hi-post1881759.tpo"],["Buzzmetrics","https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"]]}
-]
-},
-"su_kien":[
-{"ten":"Tiger Remix ở phố đi bộ Nguyễn Huệ","tu":"2026-12-31","den":"2026-12-31","noi":"Phố đi bộ Nguyễn Huệ","mien_phi":true,"vi_sao":"Đêm nhạc đếm ngược ngay giữa trung tâm, có SOOBIN, Tóc Tiên, Trúc Nhân. Chỉ dành cho người từ 18 tuổi.","nguon":[["24h","https://www.24h.com.vn/giai-tri/hoa-minzy-ho-ngoc-ha-soobin-cung-dan-sao-dem-nguoc-don-nam-moi-2027-c731a1823455.html"],["Thể thao & Văn hóa","https://thethaovanhoa.vn/tiger-remix-2027-den-4-tinh-thanh-lan-dau-gop-mat-trong-cau-truyen-hinh-chao-nam-moi-2026121810403964.htm"]]},
-{"ten":"Fancon đầu tiên của Quang Hùng MasterD","tu":"2027-01-09","den":"2027-01-09","noi":"SECC, phường Tân Mỹ","vi_sao":"Lần đầu anh làm fancon, vừa hát vừa giao lưu với fan, sau chuỗi fan meeting ở bốn thành phố.","nguon":[["Tuổi Trẻ","https://tuoitre.vn/quang-hung-masterd-to-chuc-fancon-dau-tien-trong-su-nghiep-100261128121248419.htm"]]},
-{"ten":"Concert miễn phí ở AEON Tân Phú","tu":"2027-01-09","den":"2027-01-09","noi":"AEON MALL Tân Phú Celadon","mien_phi":true,"vi_sao":"Có Isaac, Phương Ly, Pháp Kiều, Thanh Duy mà không cần vé.","nguon":[["AEON MALL","https://aeonmall-tanphuceladon.com.vn/su-kien/new-mall-vibe-all.html"]]},
-{"ten":"Lễ trao giải Mai Vàng","tu":"2027-01-14","den":"2027-01-14","noi":"Nhà hát Hòa Bình","vi_sao":"Khán giả đang bầu chọn, một số hạng mục chỉ chênh nhau vài chục phiếu.","nguon":[["SGGP","https://www.sggp.org.vn/suc-nong-sau-21-ngay-bau-chon-cua-giai-mai-vang-lan-thu-32-nam-2026-post888504.html"]]},
-{"ten":"Lễ trao giải Làn Sóng Xanh","tu":"2027-01-20","den":"2027-01-20","noi":"Nhà hát Hòa Bình","vi_sao":"Cuộc đua giữa HIEUTHUHAI và Phương Mỹ Chi, cùng lứa nghệ sĩ mới như Hngle, Dangrangto, CONGB.","nguon":[["VOH","https://voh.com.vn/nhac/lan-song-xanh-2026-the-he-doc-ban-cong-bo-danh-sach-de-cu-688322.html"]]},
-{"ten":"Lễ hội Tết Việt","tu":"2027-01-22","den":"2027-02-03","noi":"Công viên Lê Văn Tám","mien_phi":true,"vi_sao":"Có phố ông đồ, làng nghề, món ngon ngày Tết và chợ hoa ngay trung tâm.","nguon":[["SGGP","https://www.sggp.org.vn/nhieu-hoat-dong-y-nghia-tai-le-hoi-tet-viet-nam-2027-post888971.html"]]},
-{"ten":"Gala WeChoice Awards","tu":"2027-01-23","den":"2027-01-23","noi":"SECC, phường Tân Mỹ","vi_sao":"Nơi công bố kết quả bình chọn nghệ sĩ và nhân vật truyền cảm hứng của năm.","nguon":[["Kenh14","https://kenh14.vn/tran-thanh-sonk-nsut-kim-tuyen-cung-loat-sao-viet-duoc-cong-dong-de-cu-tai-wechoice-awards-2026-215261224154403847.chn"]]},
-{"ten":"Premiere phim Tết “Em” của Trấn Thành","tu":"2027-02-01","den":"2027-02-01","nhan":"Premiere","noi":"TP.HCM, chưa công bố rạp","vi_sao":"Buổi ra mắt mời báo chí và nghệ sĩ, năm ngày trước khi phim ra rạp mùng 1 Tết. Chưa công bố khách mời.","nguon":[["CafeF","https://cafef.vn/lich-trinh-quan-trong-cua-tran-thanh-188261120140928426.chn"],["Trang phim Em","https://phimem.com/"]]},
-{"ten":"Đường hoa Nguyễn Huệ","tu":"2027-02-02","den":"2027-02-10","noi":"Phố đi bộ Nguyễn Huệ","mien_phi":true,"vi_sao":"Điểm chụp ảnh Tết quen thuộc của thành phố, khai mạc 19:00 ngày 2/2.","nguon":[["Báo Chính phủ","https://xaydungchinhsach.chinhphu.vn/tet-nguyen-dan-dinh-mui-2027-chi-tiet-thoi-gian-to-chuc-duong-hoa-tphcm-119261221130234393.htm"]]}
-],
-"phim":{
-"ngay":"2026-12-29",
-"nguon":["MoMo Cinema","https://www.momo.vn/cinema/doanh-thu"],
-"chieu":[
-{"ten":"Avengers: Ngày Tận Thế","ngay_thu":2590,"tong":153.5,"loai":"Siêu anh hùng, T13","tom":"Anh hùng từ ba vũ trụ cùng đối đầu Doctor Doom. Phim ra rạp từ 18/12, tới nay vẫn đứng đầu.","nguon":[["MoMo Cinema","https://www.momo.vn/cinema/avengers-doomsday-24853"]]},
-{"ten":"Huyết Thống","ngay_thu":1810,"tong":19.5,"viet":true,"loai":"Kinh dị, T18, 106 phút","tom":"Bác sĩ và thầy pháp hợp sức cứu một bé gái khỏi lời nguyền của gia đình. Có Quách Ngọc Ngoan, Quang Tuấn, Lan Phương.","nguon":[["MoMo Cinema","https://www.momo.vn/cinema/huyet-thong-25175"]]},
-{"ten":"Jumanji: Thế Giới Đảo Chiều","ngay_thu":1390,"tong":13.3,"loai":"Phiêu lưu, hài, T13, 121 phút","tom":"Lần này trò chơi tràn ra thế giới thực. Dwayne Johnson, Kevin Hart và Jack Black trở lại.","nguon":[["MoMo Cinema","https://www.momo.vn/cinema/jumanji-the-gioi-dao-chieu-25174"]]},
-{"ten":"Dune: Hành Tinh Cát – Phần Ba","ngay_thu":812,"tong":32.1,"loai":"Khoa học viễn tưởng, T16","tom":"Gần 20 năm sau khi lên ngôi, Paul Atreides day dứt vì cuộc chiến mình gây ra, còn một âm mưu lật đổ đang thành hình.","nguon":[["MoMo Cinema","https://www.momo.vn/cinema/dune-part-three-24641"]]},
-{"ten":"Con Mắt Thứ Ba","ngay_thu":129,"tong":59,"viet":true,"loai":"Kinh dị, T18, 125 phút","tom":"Người dẫn podcast tâm linh vô tình kích động một kẻ cuồng tín có con mắt thứ ba.","nguon":[["MoMo Cinema","https://www.momo.vn/cinema/soi-chi-do-24932"]]},
-{"ten":"Trại Giam Hạnh Phúc","ngay_thu":80,"tong":306.5,"viet":true,"loai":"Tâm lý, hài, 123 phút","tom":"Thầy giáo hiền lành vào tù vì bảo vệ em gái, rồi làm cả buồng giam thay đổi. Tổng thu cao nhất trong các phim đang chiếu.","nguon":[["MoMo Cinema","https://www.momo.vn/cinema/trai-giam-hanh-phuc-25162"]]},
-{"ten":"David Cậu Bé Chăn Cừu","ngay_thu":65,"loai":"Hoạt hình, gia đình, 109 phút","tom":"Từ cậu bé chăn cừu tới vị vua, có trận đấu nổi tiếng với người khổng lồ Goliath.","nguon":[["MoMo Cinema","https://www.momo.vn/cinema/david-cau-be-chan-cuu-25243"]]},
-{"ten":"Mẹ Mìn","ngay_thu":30,"tong":49.9,"viet":true,"loai":"Giật gân, kỳ ảo, T18, 125 phút","tom":"Một thực thể bí ẩn ban điều ước cho người tuyệt vọng, đổi lại là cái giá rất đắt.","nguon":[["MoMo Cinema","https://www.momo.vn/cinema/me-min-25096"]]}
-],
-"sap":[
-{"ten":"Người Mẹ Xấu","tu":"2026-12-31","viet":true,"loai":"Hành động, gia đình, T18","tom":"Con trai muốn hoàn lương, người mẹ lại kéo con về đường cũ. Hồng Đào đóng cùng Steven Nguyễn.","nguon":[["Dân Việt","https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"]]},
-{"ten":"Trên Con Đường Mới","tu":"2027-01-01","viet":true,"loai":"Hành động, xã hội, T18","tom":"Hai anh em mồ côi rẽ hai hướng: anh vào thế giới ngầm, em muốn làm lại cuộc đời. Trần Bảo Sơn vừa đạo diễn vừa đóng.","nguon":[["Dân Việt","https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"]]},
-{"ten":"Độc Phụ","tu":"2027-01-01","loai":"Kinh dị Thái Lan, T18","tom":"Người bà mất tích nửa thế kỷ trở về với gương mặt trẻ, kéo theo lời nguyền. Mai Davika đóng chính.","nguon":[["Dân Việt","https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"]]},
-{"ten":"Angry Birds 3","tu":"2027-01-01","loai":"Hoạt hình, mọi lứa tuổi","tom":"Chú chim Red tập làm cha của ba chú chim con và phải cứu thế giới thêm lần nữa.","nguon":[["Dân Việt","https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"]]},
-{"ten":"Viên Đạn Cuối Cùng","tu":"2027-01-08","viet":true,"loai":"Tiểu sử, thể thao","tom":"Lấy cảm hứng từ xạ thủ Hoàng Xuân Vinh, người giành huy chương vàng Olympic đầu tiên cho Việt Nam.","nguon":[["Dân Việt","https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"]]},
-{"ten":"Lái Chị Vào Tim Em","tu":"2027-01-08","viet":true,"loai":"Tình cảm, hài","tom":"Cô nhân viên văn phòng khó xử giữa thầy dạy lái xe trẻ và một doanh nhân giàu có.","nguon":[["Dân Việt","https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"]]},
-{"ten":"Conan: Vụ Án Mạng Số 30","tu":"2027-01-08","loai":"Hoạt hình, trinh thám","tom":"Phim đặc biệt mừng 30 năm Conan, xoay quanh một đường dây làm tiền giả.","nguon":[["Dân Việt","https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"]]},
-{"ten":"Em","tu":"2027-02-06","viet":true,"loai":"Phim Tết","tom":"Phim mới của Trấn Thành, ra rạp đúng mùng 1 Tết.","nguon":[["Trang phim Em","https://phimem.com/"]]}
-],
-"premiere":[
-{"ten":"Trên Con Đường Mới","ngay":"2026-12-29","noi":"CGV Vạn Hạnh Mall","khach":["Quang Lê","Hoa hậu Ngọc Châu","Thái Công"],"tom":"Trần Bảo Sơn đi thảm đỏ cùng dàn diễn viên hai miền, có Doãn Quốc Đam, Quang Sự. Hàng trăm khán giả tới xem.","nguon":[["Ngôi Sao","https://ngoisao.vnexpress.net/con-gai-18-tuoi-cua-truong-ngoc-anh-hiem-hoi-xuat-hien-5161657.html"],["CineLink","https://cinelink.vn/tin-tuc/khong-khi-ra-mat-tren-con-duong-moi-tro-nen-nong-hon-bao-gio-het-tai-van-hanh-mall"]]},
-{"ten":"Độc Phụ","ngay":"2026-12-29","noi":"TP.HCM","khach":["Kỳ Duyên","Tóc Tiên","Thiên Ân"],"tom":"Phim Thái có Kỳ Duyên đóng một vai, còn Tóc Tiên lồng tiếng cho Mai Davika.","nguon":[["VnExpress","https://vnexpress.net/hoa-hau-ky-duyen-dong-phim-18-cung-my-nhan-thai-lan-5161751.html"],["Hoa Học Trò","https://hoahoctro.tienphong.vn/toc-tien-gap-kho-khi-long-tieng-doc-phu-goi-canh-cua-ky-duyen-la-chan-dong-post1907528.tpo"],["Kenh14","https://kenh14.vn/viral-khap-mxh-canh-ky-duyen-khoa-moi-my-nhan-hang-s-thien-an-tuc-toc-dan-truoc-1-dieu-215261229163547498.chn"]]},
-{"ten":"Huyết Thống","ngay":"2026-12-21","noi":"TP.HCM","khach":["Tuấn Trần","Hiếu Nguyễn","Quốc Thuận"],"tom":"Đồng nghiệp tới ủng hộ Quang Tuấn, Quách Ngọc Ngoan và Lan Phương.","nguon":[["Tiền Phong","https://tienphong.vn/ca-showbiz-den-xem-quang-tuan-doi-dau-quach-ngoc-ngoan-post1905174.tpo"],["Eva","https://eva.vn/lang-sao/quach-ngoc-ngoan-tuyen-bo-tim-chong-moi-cho-lan-phuong-con-hua-chi-toan-bo-tien-neu-phim-dat-200-ty-c20a693009.html"]]},
-{"ten":"Phi Vụ Bông Tuyết Vàng","ngay":"2026-12-08","noi":"TP.HCM","khach":["Gil Lê","Xoài Non","Kiều Minh Tuấn","Trương Quỳnh Anh","Ưng Hoàng Phúc"],"tom":"Phim đầu tay của nhạc sĩ Dương Khắc Linh, có Steven Nguyễn và Vân Trang.","nguon":[["aFamily","https://afamily.vn/dan-sao-viet-do-bo-tham-do-phi-vu-bong-tuyet-vang-chuc-mung-duong-khac-linh-ra-mat-phim-dau-tay-236261209144059649.chn"],["Kenh14","https://kenh14.vn/cap-tinh-cu-vbiz-hoi-ngo-chan-dong-tren-tham-do-khong-1-giay-dung-cham-ma-netizen-van-ran-ran-quay-lai-di-215261208214126985.chn"]]},
-{"ten":"Con Mắt Thứ Ba","ngay":"2026-11-30","noi":"TP.HCM","khach":["Minh Hằng","Kỳ Duyên","Thiên Ân","Ngô Kiến Huy","Gil Lê","Phạm Quỳnh Anh"],"tom":"Dàn diễn viên diễn lại màn trao trả cô dâu trong phim cho khách xem.","nguon":[["CafeF","https://cafef.vn/nua-showbiz-do-bo-tham-do-con-mat-thu-ba-xoai-non-gil-le-phat-duong-ngot-lim-dj-mie-dep-nhu-tien-18826120109291054.chn"],["Bazaar","https://bazaarvietnam.vn/tham-do-cong-chieu-phim-con-mat-thu-ba/"]]},
-{"ten":"Mẹ Mìn","ngay":"2026-11-25","noi":"Vạn Hạnh Mall","khach":["Đông Nhi","Quyền Linh","Midu","Lương Thùy Linh","Trang Pháp","Hoàng Yến Chibi"],"tom":"Minh Hằng đóng chính, nhiều nghệ sĩ tới chúc mừng dù phim dời lịch chiếu phút chót.","nguon":[["Thế giới điện ảnh","https://thegioidienanh.vn/vuot-qua-song-gio-doi-lich-chieu-phut-chot-tham-do-ra-mat-phim-me-min-giao-keo-voi-quy-van-bung-no-suc-nong-90895.html"],["VnExpress","https://vnexpress.net/dan-my-nhan-di-xem-phim-18-me-min-5148994.html"]]}
-]
-}
+ "cap_nhat": "2026-12-30T18:47:00+07:00",
+ "chu_de": [
+  {
+   "ten": "Pháo hoa đêm 31/12 ở TP.HCM",
+   "tu_khoa": [
+    "pháo hoa TP.HCM bắn ở đâu",
+    "metro số 1 miễn phí"
+   ],
+   "vi_sao": "Thành phố bắn pháo hoa ở 8 điểm, từ 0:00 đến 0:15 ngày 1/1. Gần trung tâm có đầu hầm sông Sài Gòn (tầm cao) và tòa Saigon Marina IFC (tầm thấp). Metro số 1 chạy thêm từ 0:30 đến 2:00 và miễn phí vé cả ngày 1/1.",
+   "anh": "phao-hoa",
+   "den": "2027-01-01",
+   "nguon": [
+    [
+     "Tiền Phong",
+     "https://tienphong.vn/lich-ban-phao-hoa-giao-thua-2027-tai-tphcm-va-nam-bo-post1906759.tpo"
+    ],
+    [
+     "Nhân Dân",
+     "https://nhandan.vn/metro-so-1-tang-chuyen-mien-phi-ve-phuc-vu-nguoi-dan-don-nam-moi-2027-post1014230.html"
+    ]
+   ]
+  },
+  {
+   "ten": "Chụp ảnh Tết với sườn xám ở Chợ Lớn",
+   "tu_khoa": [
+    "tiệm nước sâm Hữu Duyên",
+    "sườn xám chụp ảnh Tết"
+   ],
+   "vi_sao": "Ảnh chụp trước tiệm nước sâm Hữu Duyên trên đường Nguyễn Trãi lan nhanh trên TikTok nhờ góc phố kiểu Hong Kong xưa. Chủ tiệm không thu phí chụp, khách mua một chai nước 30.000đ. Đông nhất lúc 9–11 giờ và 14–17 giờ.",
+   "anh": "thien-hau",
+   "muc": [
+    "len",
+    "Lượng khách tăng hơn 50% so với năm trước"
+   ],
+   "nguon": [
+    [
+     "VnExpress",
+     "https://vnexpress.net/xep-hang-chup-anh-tet-truoc-tiem-nuoc-sam-50-nam-o-tp-hcm-5157984.html"
+    ],
+    [
+     "Tuổi Trẻ",
+     "https://tuoitre.vn/goc-pho-cho-lon-nhon-nhip-nang-tho-mac-suon-xam-ao-dai-den-tiem-nuoc-mat-chup-anh-100261226142845327.htm"
+    ]
+   ]
+  },
+  {
+   "ten": "Thưởng Tết",
+   "tu_khoa": [
+    "thưởng Tết TP.HCM bao nhiêu"
+   ],
+   "vi_sao": "Doanh nghiệp vừa báo kế hoạch thưởng. Ở TP.HCM, thưởng Tết Nguyên đán bình quân khoảng 12,08 triệu đồng một người, gần bằng năm trước. Thưởng Tết Dương lịch khoảng 3,04 triệu đồng, tăng hơn 50%.",
+   "nguon": [
+    [
+     "Dân trí",
+     "https://dantri.com.vn/lao-dong-viec-lam/thuong-tet-duong-lich-tai-tphcm-tang-50-thuong-tet-nguyen-dan-tang-nhe-20261209172922354.htm"
+    ]
+   ]
+  },
+  {
+   "ten": "Lương tối thiểu tăng từ 1/1",
+   "tu_khoa": [
+    "lương tối thiểu vùng mới"
+   ],
+   "vi_sao": "Mức mới có hiệu lực từ ngày 1/1. Vùng 1 tăng từ 5,31 lên 5,7 triệu đồng một tháng, tính theo giờ là 27.400đ. Ba vùng còn lại tăng 310.000–350.000đ một tháng.",
+   "nguon": [
+    [
+     "VietnamPlus",
+     "https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp"
+    ]
+   ]
+  },
+  {
+   "ten": "Phim Avengers: Ngày tận thế",
+   "tu_khoa": [
+    "Avengers Doomsday",
+    "phim chiếu rạp Tết Dương lịch"
+   ],
+   "vi_sao": "Phim đang đứng đầu phòng vé Việt, thu hơn 151 tỷ đồng sau gần hai tuần, dù doanh thu cuối tuần vừa rồi đã giảm khoảng 68%. Phim Việt “Huyết thống” đứng thứ hai với khoảng 10,5 tỷ đồng trong ba ngày 25–27/12.",
+   "muc": [
+    "ha",
+    "Doanh thu cuối tuần vừa rồi giảm khoảng 68%"
+   ],
+   "nguon": [
+    [
+     "Thanh Niên",
+     "https://thanhnien.vn/bom-tan-avengers-doomsday-giam-dan-suc-hut-185261228220253742.htm"
+    ]
+   ]
+  },
+  {
+   "ten": "Lịch nghỉ Tết Nguyên đán",
+   "tu_khoa": [
+    "nghỉ Tết mấy ngày",
+    "lịch nghỉ Tết Đinh Mùi"
+   ],
+   "vi_sao": "Tết chỉ còn hơn một tháng. Kỳ nghỉ kéo dài 7 ngày, từ thứ Năm 4/2 đến hết thứ Tư 10/2, tức 28 tháng Chạp đến mùng 5 tháng Giêng.",
+   "den": "2027-02-10",
+   "nguon": [
+    [
+     "Báo Chính phủ",
+     "https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm"
+    ]
+   ]
+  },
+  {
+   "ten": "Giá vàng",
+   "tu_khoa": [
+    "giá vàng hôm nay",
+    "vàng SJC"
+   ],
+   "vi_sao": "Sáng 30/12, vàng miếng SJC bán ra 134,4 triệu đồng một lượng, sau khi giảm 1,1 triệu đồng hồi đầu tuần. Giá thế giới xuống mức thấp nhất hơn một tháng vì đồng USD mạnh lên.",
+   "nguon": [
+    [
+     "Biểu Đồ Vàng",
+     "https://bieudovang.com/tin-tuc/gia-vang-hom-nay-30-12-2026/"
+    ]
+   ]
+  },
+  {
+   "ten": "Nắng nóng trở lại TP.HCM",
+   "tu_khoa": [
+    "thời tiết TP.HCM",
+    "nắng nóng El Nino"
+   ],
+   "vi_sao": "Đài khí tượng Nam Bộ dự báo ban ngày lên 35–36 độ từ 30/12. Mọi năm nóng thường bắt đầu cuối tháng 1, năm nay đến sớm vì El Nino. Đi chơi ngoài trời nên chọn sáng sớm hoặc chiều tối.",
+   "muc": [
+    "len",
+    "Dự báo nhiệt độ còn tăng, El Nino có thể đạt đỉnh trong tháng 1"
+   ],
+   "nguon": [
+    [
+     "CafeF, dẫn SGGP",
+     "https://cafef.vn/tphcm-sap-don-dot-nang-nong-moi-quay-lai-tu-ngay-30-12-nhiet-do-co-the-len-toi-36-do-c-188261229105247045.chn"
+    ]
+   ]
+  }
+ ],
+ "tin": [
+  {
+   "ngay": "2026-12-30",
+   "nhom": "Giao thông",
+   "ten": "Metro Bến Thành – Cần Giờ sau một năm thi công",
+   "ngan": "Metro đi Cần Giờ",
+   "tom": "Tuyến dài 54 km, tàu chạy tối đa 350 km/h nên đi hết chỉ khoảng 13 phút. Dự kiến xong cuối năm 2028, đón khách từ năm 2029.",
+   "nguon": [
+    [
+     "VnExpress",
+     "https://vnexpress.net/metro-xuyen-rung-ngap-man-can-gio-sau-mot-nam-thi-cong-5160781.html"
+    ]
+   ],
+   "anh": "can-gio"
+  },
+  {
+   "ngay": "2026-12-30",
+   "nhom": "Chi tiêu",
+   "ten": "Thuế GTGT trở lại 10% từ ngày 1/1",
+   "ngan": "Thuế GTGT về lại 10%",
+   "tom": "Các mặt hàng đang được giảm còn 8% sẽ tính lại 10%. Một bữa ăn 500.000đ tăng từ 540.000đ lên 550.000đ sau thuế.",
+   "nguon": [
+    [
+     "Tiền Phong",
+     "https://tienphong.vn/ap-dung-lai-thue-vat-10-doanh-nghiep-nguoi-dan-chiu-tac-dong-ra-sao-post1907682.tpo"
+    ]
+   ]
+  },
+  {
+   "ngay": "2026-12-29",
+   "nhom": "Kinh doanh",
+   "ten": "Bà Mai Kiều Liên rời ghế CEO Vinamilk",
+   "ngan": "Vinamilk đổi CEO",
+   "tom": "Bà điều hành Vinamilk hơn 34 năm. Quyết định có hiệu lực từ ngày 21/1.",
+   "nguon": [
+    [
+     "VnExpress",
+     "https://vnexpress.net/ba-mai-kieu-lien-roi-ghe-ceo-vinamilk-5161603.html"
+    ]
+   ]
+  },
+  {
+   "ngay": "2026-12-30",
+   "nhom": "Bóng đá",
+   "ten": "Man City bị Everton cầm hòa 0-0",
+   "ngan": "Man City hòa Everton",
+   "tom": "Man City vẫn kém Arsenal 3 điểm ở Ngoại hạng Anh. Trận này được tìm nhiều nhất trên Google sáng nay.",
+   "nguon": [
+    [
+     "VnExpress",
+     "https://vnexpress.net/man-city-lo-co-hoi-ap-sat-arsenal-o-ngoai-hang-anh-5161621.html"
+    ]
+   ]
+  },
+  {
+   "ngay": "2026-12-29",
+   "nhom": "Sách",
+   "ten": "“Thiên long bát bộ” bản mới đổi kết cục",
+   "ngan": "Thiên long bát bộ bản mới",
+   "tom": "Bản dịch mới gồm 5 tập, trong đó Vương Ngữ Yên không về với Đoàn Dự như bản nhiều người từng đọc.",
+   "nguon": [
+    [
+     "VnExpress",
+     "https://vnexpress.net/thien-long-bat-bo-ban-moi-doi-ket-cuc-doan-du-vuong-ngu-yen-5161173.html"
+    ]
+   ]
+  },
+  {
+   "ngay": "2026-12-30",
+   "nhom": "Việc làm",
+   "ten": "Cử nhân rời bàn giấy đi làm việc chân tay",
+   "ngan": "Rời bàn giấy đi làm tay chân",
+   "tom": "Nhiều người chấp nhận thu nhập giảm hơn 30% để đổi lấy công việc bớt áp lực.",
+   "nguon": [
+    [
+     "VnExpress",
+     "https://vnexpress.net/cu-nhan-roi-ban-giay-di-lam-viec-chan-tay-5161623.html"
+    ]
+   ]
+  },
+  {
+   "ngay": "2026-12-30",
+   "nhom": "Chuyện ấm lòng",
+   "ten": "30 cây sưởi trong đêm rét ở Bệnh viện Bạch Mai",
+   "ngan": "30 cây sưởi ở Bạch Mai",
+   "tom": "Cây sưởi gas được bật từ 18:00 cho người nhà bệnh nhân đỡ lạnh giữa đợt rét ở Hà Nội.",
+   "nguon": [
+    [
+     "VnExpress",
+     "https://vnexpress.net/hoi-am-trong-dem-gia-ret-ben-30-cay-suoi-o-vien-bach-mai-5161260.html"
+    ]
+   ]
+  }
+ ],
+ "trend": {
+  "bang": [
+   {
+    "ten": "Ngồi hàng ghế đầu show thời trang",
+    "tren": "TikTok, CapCut",
+    "tom": "AI ghép bạn vào khán đài sàn diễn như khách mời hạng sang. Trend bắt đầu từ video của Lisa rồi lan sang nghệ sĩ và dân mạng Việt.",
+    "cach": "Tìm “AI Fashion Show Trend” trên TikTok, bấm Dùng mẫu, chọn ảnh nửa người rõ mặt. Xem quyền riêng tư trước khi gửi ảnh lên.",
+    "nguon": [
+     [
+      "Kenh14",
+      "https://kenh14.vn/lisa-khoi-mao-trend-ai-di-xem-show-thoi-trang-ca-dan-my-nhan-viet-nhap-cuoc-duoc-bua-manh-ai-nay-dep-215261230081606591.chn"
+     ],
+     [
+      "Tuổi Trẻ Cười",
+      "https://cuoi.tuoitre.vn/lisa-mo-man-trend-ai-ngoi-hang-ghe-dau-show-thoi-trang-100261230105334682.htm"
+     ]
+    ]
+   },
+   {
+    "ten": "Videos Random 2026",
+    "tren": "Instagram",
+    "tom": "Gom những clip vụn trong máy thành một video nhìn lại cả năm. Tóc Tiên và Lương Thùy Linh cũng đã làm.",
+    "cach": "Chọn các đoạn ngắn không cần liên quan nhau, ghép liền, đặt dòng chữ “Videos Random 2026” giữa khung.",
+    "nguon": [
+     [
+      "Kenh14",
+      "https://kenh14.vn/trend-video-random-2026-gay-sot-toc-tien-va-luong-thuy-linh-cung-nhap-hoi-luc-lai-dien-thoai-moi-thay-nam-qua-minh-vui-phet-215261229100613062.chn"
+     ]
+    ]
+   },
+   {
+    "ten": "Trend ảnh cưới “không phải lúc này”",
+    "tren": "TikTok",
+    "tom": "Cô dâu thật xinh, chú rể thì mờ hoặc lọt thỏm ở góc ảnh. Trend bắt đầu từ một tài khoản TikTok ở Mexico.",
+    "cach": "Ghép ảnh cưới có sẵn với vài khoảnh khắc hài của chú rể. Tìm “Please Not Right Now” để xem mẫu.",
+    "nguon": [
+     [
+      "CafeF",
+      "https://cafef.vn/trend-khong-phai-luc-nay-gay-sot-mua-cuoi-co-dau-xinh-dep-10-diem-con-chu-re-thi-mac-vest-188261228212512539.chn"
+     ]
+    ]
+   },
+   {
+    "ten": "Trend tìm con thú giống mình",
+    "tren": "Ảnh AI",
+    "tom": "AI xem ảnh rồi chọn con vật có nét giống bạn, sau đó ghép hai bên thành một tấm.",
+    "cach": "Tìm “dongmulsang”, gửi ảnh rõ mặt rồi lưu ảnh ghép. Xem quyền riêng tư trước khi gửi ảnh lên.",
+    "nguon": [
+     [
+      "Tiền Phong",
+      "https://tienphong.vn/trend-tim-con-thu-giong-minh-chot-ha-top-trao-luu-hot-nhat-mang-xa-hoi-2026-post1905478.tpo"
+     ]
+    ]
+   }
+  ],
+  "cau": [
+   {
+    "ten": "Chiếc xe Rolls Royce Phantom lướt đi như một bóng ma",
+    "y": "Câu của Thỏ (Da LAB) trên Threads, được bầu là câu nói của năm ở WeYoung Awards.",
+    "nguon": [
+     [
+      "Kenh14",
+      "https://kenh14.vn/chiec-xe-rolls-royce-phantom-luot-di-nhu-mot-bong-ma-tro-thanh-young-slang-cua-nam-tai-weyoung-2026-215261220211913734.chn"
+     ]
+    ]
+   },
+   {
+    "ten": "Peak!",
+    "y": "Lời khen cho thứ gì đó đỉnh nhất, không chê vào đâu được.",
+    "nguon": [
+     [
+      "Tuổi Trẻ",
+      "https://tuoitre.vn/nam-2026-co-gi-hot-diem-danh-nhung-cau-noi-trend-trieu-view-phu-song-mang-xa-hoi-100261213201422655.htm"
+     ]
+    ]
+   }
+  ],
+  "nen_tang": [
+   {
+    "ten": "Hashtag trên TikTok",
+    "moc": "Lượt xem 7 ngày, tính tới 30/12",
+    "nguon": [
+     "TikTok Creative Center",
+     "https://ads.tiktok.com/creative/creativeCenter/trends/hashtag?region=VN&period=7"
+    ],
+    "bang": [
+     [
+      "#sayhi2027",
+      68800000,
+      "68,8 triệu"
+     ],
+     [
+      "#justgolive",
+      35200000,
+      "35,2 triệu"
+     ],
+     [
+      "#liveiseasy",
+      35200000,
+      "35,2 triệu"
+     ]
+    ]
+   },
+   {
+    "ten": "Tìm nhiều trên Google",
+    "moc": "Lượt tìm, lúc 18:31 ngày 30/12",
+    "nguon": [
+     "Google Xu hướng",
+     "https://trends.google.com/trending?geo=VN"
+    ],
+    "bang": [
+     [
+      "Everton – Man City",
+      50000,
+      "hơn 50.000"
+     ],
+     [
+      "Tottenham – Brighton",
+      10000,
+      "hơn 10.000"
+     ],
+     [
+      "Mai Kiều Liên",
+      2000,
+      "hơn 2.000"
+     ],
+     [
+      "Messi",
+      2000,
+      "hơn 2.000"
+     ],
+     [
+      "countdown",
+      1000,
+      "hơn 1.000"
+     ]
+    ]
+   },
+   {
+    "ten": "Bàn tán trên mạng xã hội",
+    "moc": "Lượt thảo luận 24 giờ tới 11:00 ngày 30/12, ước tính",
+    "nguon": [
+     "SocialTrend của YouNet Media",
+     "https://socialtrend.younetmedia.com/"
+    ],
+    "bang": [
+     [
+      "Phim Avengers",
+      67550,
+      "67.550"
+     ],
+     [
+      "Harry Potter bản truyền hình",
+      45690,
+      "45.690"
+     ],
+     [
+      "Căn nhà không mái che",
+      43920,
+      "43.920"
+     ],
+     [
+      "Tiger Remix",
+      29690,
+      "29.690"
+     ],
+     [
+      "Làn Sóng Xanh",
+      19460,
+      "19.460"
+     ]
+    ]
+   }
+  ]
+ },
+ "bai_hat": {
+  "den_ngay": "2026-12-28",
+  "nguon": [
+   "Kworb, số liệu Spotify Việt Nam",
+   "https://kworb.net/spotify/country/vn_daily.html"
+  ],
+  "bang": [
+   {
+    "ten": "Seven",
+    "ai": "Jung Kook, Latto",
+    "luot": 1156956,
+    "ghi": "Hơn ba năm chưa rời bảng"
+   },
+   {
+    "ten": "Tìm Em",
+    "ai": "Hngle, Bảo Anh",
+    "luot": 1153677,
+    "ghi": "Đứng đầu riêng ngày 28/12"
+   },
+   {
+    "ten": "để dành cho em",
+    "ai": "Dangrangto, DONAL",
+    "luot": 1074413
+   },
+   {
+    "ten": "xương rồng (intro)",
+    "ai": "Dangrangto, DONAL",
+    "luot": 977022,
+    "ghi": "Lan nhanh nhờ TikTok"
+   },
+   {
+    "ten": "Không Buông",
+    "ai": "Hngle, Ari",
+    "luot": 928204
+   },
+   {
+    "ten": "dự báo thời tiết hôm nay mưa",
+    "ai": "GREY D",
+    "luot": 804161,
+    "ghi": "Hơn bốn năm chưa rời bảng"
+   },
+   {
+    "ten": "Love is Blind",
+    "ai": "CODE KUNST, Jung Kook",
+    "luot": 760914,
+    "ghi": "Mới vào bảng 26 ngày"
+   },
+   {
+    "ten": "vết thương",
+    "ai": "Fishy",
+    "luot": 744194
+   },
+   {
+    "ten": "Exit Sign",
+    "ai": "HIEUTHUHAI, marzuz",
+    "luot": 658822
+   },
+   {
+    "ten": "In Love",
+    "ai": "Low G, JustaTee",
+    "luot": 637739
+   }
+  ],
+  "youtube": {
+   "luc": "2026-12-30T18:10:00+07:00",
+   "nguon": [
+    "Kworb, YouTube Việt Nam",
+    "https://kworb.net/youtube/trending/vn.html"
+   ],
+   "bang": [
+    {
+     "hang": 1,
+     "ten": "Tìm Em (live)",
+     "ai": "Quốc Thiên, HNGLE"
+    },
+    {
+     "hang": 18,
+     "ten": "Em (live)",
+     "ai": "Binz, SOOBIN"
+    },
+    {
+     "hang": 20,
+     "ten": "Ngày Lành Tháng Tốt",
+     "ai": "Jack - J97"
+    },
+    {
+     "hang": 26,
+     "ten": "Thêm Một Chút",
+     "ai": "WILL, Thỏ Da LAB"
+    },
+    {
+     "hang": 44,
+     "ten": "Thuyền Xuân",
+     "ai": "Bùi Công Nam"
+    },
+    {
+     "hang": 46,
+     "ten": "Anh Đã Xứng Đáng Với Em Chưa?",
+     "ai": "NEGAV"
+    }
+   ]
+  }
+ },
+ "nghe_si": {
+  "den_ngay": "2026-12-28",
+  "nguon": [
+   "Kworb, số liệu Spotify Việt Nam",
+   "https://kworb.net/spotify/country/vn_daily.html"
+  ],
+  "bang": [
+   {
+    "ten": "Dangrangto",
+    "luot": 3277979,
+    "bai": 5,
+    "vi_sao": "Bài “xương rồng (intro)” lan trên TikTok, kéo cả album đi lên. “để dành cho em” lên hạng nhất cuối tháng 11, dù ra mắt từ tháng 2.",
+    "nguon": [
+     [
+      "Znews",
+      "https://znews.vn/nguoi-vua-vuot-son-tung-m-tp-hieuthuhai-la-ai-post1700888.html"
+     ]
+    ]
+   },
+   {
+    "ten": "JustaTee",
+    "luot": 2509987,
+    "bai": 5,
+    "vi_sao": "Các bài quen thuộc như “She Neva Knows”, “Đã Lỡ Yêu Em Nhiều”, “Bâng Khuâng” vẫn được nghe đều mỗi ngày."
+   },
+   {
+    "ten": "Hngle",
+    "luot": 2081881,
+    "bai": 2,
+    "vi_sao": "“Tìm Em” hát cùng Bảo Anh là bài được nghe nhiều nhất ngày 28/12. Bài này giữ hạng nhất Làn Sóng Xanh 15 tuần.",
+    "nguon": [
+     [
+      "Hoa Học Trò",
+      "https://hoahoctro.tienphong.vn/5-nghe-si-nam-ghi-dau-an-noi-bat-nam-2026-congb-hngle-co-buoc-tien-dang-ne-post1905706.tpo"
+     ]
+    ]
+   },
+   {
+    "ten": "HIEUTHUHAI",
+    "luot": 1558513,
+    "bai": 3,
+    "vi_sao": "Dẫn đầu đề cử Làn Sóng Xanh với 6 đề cử. Sắp hát ở lễ trao giải Hàn Quốc Golden Disc Awards.",
+    "dien": {
+     "chu": "9/1, Hà Nội",
+     "den": "2027-01-09"
+    },
+    "nguon": [
+     [
+      "VOH",
+      "https://voh.com.vn/nhac/lan-song-xanh-2026-the-he-doc-ban-cong-bo-danh-sach-de-cu-688322.html"
+     ],
+     [
+      "Thanh Niên",
+      "https://thanhnien.vn/hieuthuhai-bieu-dien-tai-le-trao-giai-am-nhac-golden-disc-awards-185261209230036072.htm"
+     ]
+    ]
+   },
+   {
+    "ten": "SOOBIN",
+    "luot": 1286414,
+    "bai": 3,
+    "vi_sao": "Có tên trong đêm nhạc đếm ngược trên phố đi bộ Nguyễn Huệ, được VTV truyền hình trực tiếp.",
+    "dien": {
+     "chu": "31/12, phố đi bộ Nguyễn Huệ",
+     "den": "2026-12-31"
+    },
+    "nguon": [
+     [
+      "24h",
+      "https://www.24h.com.vn/giai-tri/hoa-minzy-ho-ngoc-ha-soobin-cung-dan-sao-dem-nguoc-don-nam-moi-2027-c731a1823455.html"
+     ]
+    ]
+   },
+   {
+    "ten": "Sơn Tùng M-TP",
+    "luot": 1226398,
+    "bai": 3,
+    "vi_sao": "Ra MV “Supercar” ngày 3/12, rồi bất ngờ lên sân khấu chính Tomorrowland Thái Lan ngày 13/12.",
+    "nguon": [
+     [
+      "VOH",
+      "https://voh.com.vn/fast/684282.html"
+     ],
+     [
+      "Saostar",
+      "https://www.saostar.vn/am-nhac/son-tung-m-tp-bat-ngo-xuat-hien-tai-tomorrowland-thailand-2026-202612140257122671.html"
+     ]
+    ]
+   },
+   {
+    "ten": "Vũ.",
+    "luot": 1223383,
+    "bai": 4,
+    "vi_sao": "Bốn bài cùng trong bảng: “Bình Yên”, “Nếu Những Tiếc Nuối”, “Không Yêu Em Thì Yêu Ai?” và “Những Lời Hứa Bỏ Quên”."
+   },
+   {
+    "ten": "GREY D",
+    "luot": 1083129,
+    "bai": 2,
+    "vi_sao": "“dự báo thời tiết hôm nay mưa” ra từ năm 2022 nhưng hay được ghép vào video ngắn quay cảnh mưa. Năm nay GREY D có album đầu tay.",
+    "nguon": [
+     [
+      "Kenh14",
+      "https://kenh14.vn/ca-khuc-viet-hot-nhat-hien-tai-cu-mua-la-leo-top-trending-khien-1-trieu-nguoi-thon-thuc-215260517165943432.chn"
+     ],
+     [
+      "Hoa Học Trò",
+      "https://hoahoctro.tienphong.vn/5-nghe-si-nam-ghi-dau-an-noi-bat-nam-2026-congb-hngle-co-buoc-tien-dang-ne-post1905706.tpo"
+     ]
+    ]
+   },
+   {
+    "ten": "YoungPuppy",
+    "luot": 982997,
+    "bai": 2,
+    "vi_sao": "“Wrong Times” hát cùng Dangrangto đã có hơn 84 triệu lượt nghe, cả bản gốc lẫn bản làm lại đều đang trong bảng.",
+    "nguon": [
+     [
+      "Znews",
+      "https://znews.vn/nguoi-vua-vuot-son-tung-m-tp-hieuthuhai-la-ai-post1700888.html"
+     ]
+    ]
+   },
+   {
+    "ten": "Low G",
+    "luot": 973596,
+    "bai": 2,
+    "vi_sao": "“In Love” hát cùng JustaTee vẫn đứng trong 10 bài được nghe nhiều nhất tuần."
+   }
+  ]
+ },
+ "fan": {
+  "gioi_thieu": "Theo phiếu bầu của fan, phần lớn ở WeYoung Awards trao ngày 20/12.",
+  "bang": [
+   {
+    "ten": "SOOBIN",
+    "danh": "Fandom của năm",
+    "tom": "Fandom KINGDOM thắng năm thứ ba liên tiếp, vượt 700.000 phiếu từ trước giờ đóng bình chọn.",
+    "nguon": [
+     [
+      "CafeF",
+      "https://cafef.vn/ky-luc-moi-cua-soobin-188261221070939762.chn"
+     ],
+     [
+      "Hoa Học Trò",
+      "https://hoahoctro.tienphong.vn/truoc-gio-dong-cong-binh-chon-weyoung-awards-2026-ha-an-huy-bam-sat-mason-nguyen-nhieu-vi-tri-duoc-an-dinh-post1904545.tpo"
+     ]
+    ]
+   },
+   {
+    "ten": "Hà An Huy",
+    "danh": "Nghệ sĩ được bầu nhiều nhất",
+    "tom": "Vượt lên dẫn đầu hạng mục WeYoung Artist ngay trong ngày cuối. Cũng đang ở top 3 Nam ca sĩ của giải Mai Vàng.",
+    "nguon": [
+     [
+      "Kenh14",
+      "https://kenh14.vn/weyoung-artist-2026-ha-an-huy-hoan-thanh-hattrick-quan-quan-tuoi-24-loi-nguoc-dong-ngoan-muc-chi-trong-1-ngay-215261221141250078.chn"
+     ],
+     [
+      "Tuổi Trẻ",
+      "https://tuoitre.vn/giai-mai-vang-2026-sau-3-tuan-bau-chon-ai-dang-bat-ngo-soan-ngoi-100261225082422231.htm"
+     ]
+    ]
+   },
+   {
+    "ten": "Mason Nguyễn",
+    "danh": "Fan meeting của năm",
+    "tom": "Buổi gặp fan “Báck Together” được bầu nhiều nhất. Fandom Cổ Đông đứng thứ hai với hơn 200.000 phiếu.",
+    "nguon": [
+     [
+      "aFamily",
+      "https://afamily.vn/toan-canh-gala-vinh-danh-va-trao-giai-weyoung-awards-2026-tuyet-doi-xuc-dong-tuyet-doi-soi-dong-236261221160412847.chn"
+     ],
+     [
+      "Hoa Học Trò",
+      "https://hoahoctro.tienphong.vn/truoc-gio-dong-cong-binh-chon-weyoung-awards-2026-ha-an-huy-bam-sat-mason-nguyen-nhieu-vi-tri-duoc-an-dinh-post1904545.tpo"
+     ]
+    ]
+   },
+   {
+    "ten": "RHYDER",
+    "danh": "Đêm nhạc riêng của năm",
+    "tom": "“LUMINARHY: The First Concert” đứng đầu phiếu bầu cho concert riêng.",
+    "nguon": [
+     [
+      "aFamily",
+      "https://afamily.vn/toan-canh-gala-vinh-danh-va-trao-giai-weyoung-awards-2026-tuyet-doi-xuc-dong-tuyet-doi-soi-dong-236261221160412847.chn"
+     ]
+    ]
+   },
+   {
+    "ten": "CONGB",
+    "danh": "Bài viral của năm",
+    "tom": "“chờ chút...” thắng giải Viral Hit. CONGB cũng đang dẫn đầu hạng mục Ca sĩ triển vọng của Mai Vàng.",
+    "nguon": [
+     [
+      "aFamily",
+      "https://afamily.vn/toan-canh-gala-vinh-danh-va-trao-giai-weyoung-awards-2026-tuyet-doi-xuc-dong-tuyet-doi-soi-dong-236261221160412847.chn"
+     ],
+     [
+      "Tuổi Trẻ",
+      "https://tuoitre.vn/giai-mai-vang-2026-sau-3-tuan-bau-chon-ai-dang-bat-ngo-soan-ngoi-100261225082422231.htm"
+     ]
+    ]
+   },
+   {
+    "ten": "Quang Hùng MasterD",
+    "danh": "Gặp fan ngày 9/1",
+    "tom": "Fandom Muzik góp phần đưa MasterD lên ngôi “Tinh Hà Say Hi” với hơn 4 triệu phiếu. Fancon đầu tiên diễn ra ở SECC.",
+    "nguon": [
+     [
+      "Tuổi Trẻ",
+      "https://tuoitre.vn/quang-hung-masterd-to-chuc-fancon-dau-tien-trong-su-nghiep-100261128121248419.htm"
+     ]
+    ]
+   }
+  ],
+  "dan_dau": {
+   "ten": "Đang dẫn đầu bình chọn Mai Vàng",
+   "ngay": "2026-12-25",
+   "den": "2027-01-07",
+   "nguon": [
+    "Tuổi Trẻ",
+    "https://tuoitre.vn/giai-mai-vang-2026-sau-3-tuan-bau-chon-ai-dang-bat-ngo-soan-ngoi-100261225082422231.htm"
+   ],
+   "bang": [
+    [
+     "Nam ca sĩ",
+     [
+      "Tăng Phúc",
+      "Jun Phạm",
+      "Hà An Huy"
+     ]
+    ],
+    [
+     "Nữ ca sĩ",
+     [
+      "Ái Phương",
+      "Phương Mỹ Chi",
+      "Phùng Khánh Linh"
+     ]
+    ],
+    [
+     "Ca sĩ triển vọng",
+     [
+      "CONGB",
+      "Sơn.K",
+      "Cody Nam Võ"
+     ]
+    ]
+   ]
+  },
+  "binh_chon": [
+   {
+    "ten": "Giải Mai Vàng",
+    "tom": "Sau ba tuần, tạm dẫn đầu có NSƯT Thành Lộc (nam diễn viên sân khấu), Steven Nguyễn (nam diễn viên phim) và CONGB (ca sĩ triển vọng).",
+    "han": "Bình chọn đến hết 7/1",
+    "den": "2027-01-07",
+    "nguon": [
+     [
+      "SGGP",
+      "https://www.sggp.org.vn/suc-nong-sau-21-ngay-bau-chon-cua-giai-mai-vang-lan-thu-32-nam-2026-post888504.html"
+     ]
+    ]
+   },
+   {
+    "ten": "WeChoice Awards",
+    "tom": "Hơn 46.000 lượt đề cử chỉ sau hai ngày. Fandom của SOOBIN, Hà An Huy, HURRYKNG, Phương Mỹ Chi đang rủ nhau đề cử.",
+    "han": "Đề cử đến 4/1, bình chọn đến 22/1",
+    "den": "2027-01-22",
+    "nguon": [
+     [
+      "CafeF",
+      "https://cafef.vn/hon-24h-wechoice-awards-2026-mo-cong-de-cu-46436-luot-de-cu-duoc-gui-ve-lot-tim-kiem-thinh-hanh-tren-threads-188261224193608878.chn"
+     ],
+     [
+      "Kenh14",
+      "https://kenh14.vn/wechoice-awards-2026-nong-ruc-tu-de-cu-cong-dong-loat-fandom-vpop-tung-giao-an-bai-ban-rao-riet-chay-kpi-cho-than-tuong-215261222161744974.chn"
+     ]
+    ]
+   },
+   {
+    "ten": "Làn Sóng Xanh",
+    "tom": "HIEUTHUHAI có 6 đề cử, Phương Mỹ Chi có 5. Hai người cùng tranh giải Ca khúc của năm và MV của năm.",
+    "han": "Trao giải 20/1",
+    "den": "2027-01-20",
+    "nguon": [
+     [
+      "VOH",
+      "https://voh.com.vn/nhac/lan-song-xanh-2026-the-he-doc-ban-cong-bo-danh-sach-de-cu-688322.html"
+     ]
+    ]
+   }
+  ]
+ },
+ "nguoi": {
+  "thang": "2026-10",
+  "nguon": [
+   "Buzzmetrics",
+   "https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"
+  ],
+  "bang": [
+   {
+    "ten": "Lê Dương Bảo Lâm",
+    "diem": 81495,
+    "vi_sao": "Những màn đối đáp hài ở “2 Ngày 1 Đêm” mùa 5 và điệu nhảy đăng trên Facebook cá nhân được chia sẻ nhiều.",
+    "nguon": [
+     [
+      "Buzzmetrics",
+      "https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"
+     ]
+    ]
+   },
+   {
+    "ten": "Quang Hùng MasterD",
+    "diem": 67157,
+    "vi_sao": "Thành quán quân “Tinh Hà Say Hi” đêm 2/10 với hơn 4 triệu phiếu, sau đó xuất hiện cùng hàng loạt nhãn hàng.",
+    "nguon": [
+     [
+      "Tiền Phong",
+      "https://tienphong.vn/quang-hung-masterd-tro-thanh-quan-quan-tinh-ha-say-hi-post1881759.tpo"
+     ],
+     [
+      "Buzzmetrics",
+      "https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"
+     ]
+    ]
+   },
+   {
+    "ten": "Trấn Thành",
+    "diem": 53038,
+    "vi_sao": "Có mặt ở cả “Running Man Vietnam” và “Ca Sĩ Mặt Nạ”. Khán giả khen sức làm việc khi Trấn Thành quay xong ba dự án trong một tuần.",
+    "nguon": [
+     [
+      "Buzzmetrics",
+      "https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"
+     ]
+    ]
+   },
+   {
+    "ten": "Quân A.P",
+    "diem": 49886,
+    "vi_sao": "Là tâm điểm tập 14 “Running Man Vietnam”, tập đạt 1 triệu lượt xem chỉ 10 phút sau khi chiếu xong. Cùng tháng ra EP “Hóa Điên”.",
+    "nguon": [
+     [
+      "Buzzmetrics",
+      "https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"
+     ]
+    ]
+   },
+   {
+    "ten": "CONGB",
+    "diem": 48465,
+    "vi_sao": "Vào top 3 “Tinh Hà Say Hi”, làm khách mời lém lỉnh ở “2 Ngày 1 Đêm”. Điệu nhảy “chờ chút...” thành trend trên TikTok.",
+    "nguon": [
+     [
+      "Tiền Phong",
+      "https://tienphong.vn/2-ngay-1-dem-congb-vua-co-hinh-vua-co-tieng-khien-ngo-kien-huy-bat-luc-post1882957.tpo"
+     ],
+     [
+      "Buzzmetrics",
+      "https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"
+     ]
+    ]
+   },
+   {
+    "ten": "Captain Boy",
+    "diem": 46444,
+    "vi_sao": "Vào top 5 “Tinh Hà Say Hi” và nhận giải The Young Icon. Clip hát “Vô Tình Đánh Rơi” được đăng nhiều trên TikTok.",
+    "nguon": [
+     [
+      "Tiền Phong",
+      "https://tienphong.vn/quang-hung-masterd-tro-thanh-quan-quan-tinh-ha-say-hi-post1881759.tpo"
+     ],
+     [
+      "Buzzmetrics",
+      "https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"
+     ]
+    ]
+   },
+   {
+    "ten": "HIEUTHUHAI",
+    "diem": 41106,
+    "vi_sao": "Những màn tung hứng ở “2 Ngày 1 Đêm” được cắt thành nhiều video lan truyền. Fan còn bàn về concert “Mắt Nhắm Mắt Mở” ở Hà Nội.",
+    "nguon": [
+     [
+      "Buzzmetrics",
+      "https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"
+     ]
+    ]
+   },
+   {
+    "ten": "RHYDER",
+    "diem": 36474,
+    "vi_sao": "Tung “thiệp cưới” để giới thiệu MV “Trong Đôi Mắt Thiếu Nữ”, khiến fan đoán mãi ai đóng cô dâu.",
+    "nguon": [
+     [
+      "CafeF",
+      "https://cafef.vn/dam-cuoi-cua-quan-quan-the-voice-kids-dau-tien-tai-viet-nam-188261012214027179.chn"
+     ],
+     [
+      "Buzzmetrics",
+      "https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"
+     ]
+    ]
+   },
+   {
+    "ten": "Sơn Tùng M-TP",
+    "diem": 34337,
+    "vi_sao": "“Âm Thầm Bên Em” bất ngờ hot lại nhờ các bản hát lại và remix. Cùng lúc làm đại sứ đầu tiên của dòng OPPO Find X tại Việt Nam.",
+    "nguon": [
+     [
+      "FPT Shop",
+      "https://fptshop.com.vn/tin-tuc/tin-moi/son-tung-m-tp-tro-thanh-dai-su-cua-oppo-find-x-series-tai-viet-nam-215171"
+     ],
+     [
+      "Buzzmetrics",
+      "https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"
+     ]
+    ]
+   },
+   {
+    "ten": "Dương Domic",
+    "diem": 33263,
+    "vi_sao": "Á quân “Tinh Hà Say Hi” với hơn 3,5 triệu phiếu, nhận thêm giải Ánh Sáng Tinh Hà.",
+    "nguon": [
+     [
+      "Tiền Phong",
+      "https://tienphong.vn/quang-hung-masterd-tro-thanh-quan-quan-tinh-ha-say-hi-post1881759.tpo"
+     ],
+     [
+      "Buzzmetrics",
+      "https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"
+     ]
+    ]
+   }
+  ]
+ },
+ "show": {
+  "thang": "2026-10",
+  "nguon": [
+   "Buzzmetrics",
+   "https://www.buzzmetrics.com/en/bai-viet-bsi/bsi-top10-social-media-rankings-for-october-2026"
+  ],
+  "bang": [
+   {
+    "ten": "Tinh Hà Say Hi",
+    "diem": 128060,
+    "ghi": "Đêm chung kết ngày 2/10 tìm ra quán quân Quang Hùng MasterD."
+   },
+   {
+    "ten": "Anh Trai Vượt Ngàn Chông Gai",
+    "diem": 117413,
+    "ghi": "Hai đêm concert 17–18/10 đón khoảng 100.000 khán giả."
+   },
+   {
+    "ten": "2 Ngày 1 Đêm",
+    "diem": 77525,
+    "ghi": "Tập 104 đạt 3,5 triệu lượt xem sau 24 giờ."
+   },
+   {
+    "ten": "Running Man Việt Nam",
+    "diem": 59964,
+    "ghi": "Tập 14 chạm 1 triệu lượt xem chỉ sau 10 phút."
+   },
+   {
+    "ten": "Ca Sĩ Mặt Nạ",
+    "diem": 42614,
+    "ghi": "Mùa mới lên sóng từ ngày 3/10."
+   },
+   {
+    "ten": "Quán Nhà Haha",
+    "diem": 15584,
+    "ghi": "Lên sóng từ 17/10, có Jun Phạm, Rhymastic, Duy Khánh ở Huế."
+   },
+   {
+    "ten": "Bạn Muốn Hẹn Hò",
+    "diem": 10770
+   },
+   {
+    "ten": "The Face Vietnam",
+    "diem": 8786,
+    "ghi": "Võ Hoàng Yến, H’Hen Niê và Anh Thư dẫn dắt ba đội."
+   },
+   {
+    "ten": "Đường Lên Đỉnh Olympia",
+    "diem": 7217,
+    "ghi": "Khán giả ngóng trận chung kết năm ngày 1/11."
+   },
+   {
+    "ten": "Mái Ấm Gia Đình Việt",
+    "diem": 4920
+   }
+  ],
+  "dang_chieu": [
+   {
+    "khi": "Đang chiếu",
+    "ten": "Căn nhà không mái che",
+    "noi": "Phim Việt, VTV3",
+    "tom": "Có Doãn Quốc Đam, Duy Hưng và Huyền Lizzie. Là phim Việt được bàn nhiều nhất trên mạng xã hội ngày 30/12.",
+    "nguon": [
+     [
+      "Thanh Niên",
+      "https://thanhnien.vn/dien-bien-moi-cua-can-nha-khong-mai-che-khien-khan-gia-dung-ngoi-khong-yen-185261221111559336.htm"
+     ],
+     [
+      "SocialTrend",
+      "https://socialtrend.younetmedia.com/"
+     ]
+    ]
+   },
+   {
+    "khi": "Tập 3: 4/1",
+    "den": "2027-01-04",
+    "ten": "Harry Potter bản truyền hình",
+    "noi": "HBO Max",
+    "tom": "Hai tập đầu ra mắt ngày 25/12. Từ 4/1, mỗi thứ Hai có một tập mới.",
+    "nguon": [
+     [
+      "Báo Văn Hóa",
+      "https://baovanhoa.vn/harry-potter-ban-truyen-hinh-tap-3-chieu-khi-nao-xem-o-dau.html"
+     ]
+    ]
+   },
+   {
+    "khi": "Chung kết 9/1",
+    "den": "2027-01-09",
+    "ten": "Ca Sĩ Mặt Nạ",
+    "noi": "TP.HCM, ngày dự kiến",
+    "tom": "Khỉ Xù Mì, Báo Berry và Mad Long vào chung kết sau tập 13.",
+    "nguon": [
+     [
+      "VnExpress",
+      "https://vnexpress.net/ba-ung-vien-vao-chung-ket-ca-si-mat-na-2026-5160616.html"
+     ],
+     [
+      "Công Luận",
+      "https://congluan.vn/pham-anh-duy-dung-chan-tai-tap-13-ca-si-mat-na-2026-post372572.html"
+     ]
+    ]
+   }
+  ]
+ },
+ "phim": {
+  "ngay": "2026-12-29",
+  "nguon": [
+   "MoMo Cinema",
+   "https://www.momo.vn/cinema/doanh-thu"
+  ],
+  "chieu": [
+   {
+    "ten": "Avengers: Ngày Tận Thế",
+    "ngay_thu": 2590,
+    "tong": 153.5,
+    "loai": "Siêu anh hùng, T13",
+    "tom": "Anh hùng từ ba vũ trụ cùng đối đầu Doctor Doom. Phim ra rạp từ 18/12, tới nay vẫn đứng đầu.",
+    "nguon": [
+     [
+      "MoMo Cinema",
+      "https://www.momo.vn/cinema/avengers-doomsday-24853"
+     ]
+    ]
+   },
+   {
+    "ten": "Huyết Thống",
+    "ngay_thu": 1810,
+    "tong": 19.5,
+    "viet": true,
+    "loai": "Kinh dị, T18, 106 phút",
+    "tom": "Bác sĩ và thầy pháp hợp sức cứu một bé gái khỏi lời nguyền của gia đình. Có Quách Ngọc Ngoan, Quang Tuấn, Lan Phương.",
+    "nguon": [
+     [
+      "MoMo Cinema",
+      "https://www.momo.vn/cinema/huyet-thong-25175"
+     ]
+    ]
+   },
+   {
+    "ten": "Jumanji: Thế Giới Đảo Chiều",
+    "ngay_thu": 1390,
+    "tong": 13.3,
+    "loai": "Phiêu lưu, hài, T13, 121 phút",
+    "tom": "Lần này trò chơi tràn ra thế giới thực. Dwayne Johnson, Kevin Hart và Jack Black trở lại.",
+    "nguon": [
+     [
+      "MoMo Cinema",
+      "https://www.momo.vn/cinema/jumanji-the-gioi-dao-chieu-25174"
+     ]
+    ]
+   },
+   {
+    "ten": "Dune: Hành Tinh Cát – Phần Ba",
+    "ngay_thu": 812,
+    "tong": 32.1,
+    "loai": "Khoa học viễn tưởng, T16",
+    "tom": "Gần 20 năm sau khi lên ngôi, Paul Atreides day dứt vì cuộc chiến mình gây ra, còn một âm mưu lật đổ đang thành hình.",
+    "nguon": [
+     [
+      "MoMo Cinema",
+      "https://www.momo.vn/cinema/dune-part-three-24641"
+     ]
+    ]
+   },
+   {
+    "ten": "Con Mắt Thứ Ba",
+    "ngay_thu": 129,
+    "tong": 59,
+    "viet": true,
+    "loai": "Kinh dị, T18, 125 phút",
+    "tom": "Người dẫn podcast tâm linh vô tình kích động một kẻ cuồng tín có con mắt thứ ba.",
+    "nguon": [
+     [
+      "MoMo Cinema",
+      "https://www.momo.vn/cinema/soi-chi-do-24932"
+     ]
+    ]
+   },
+   {
+    "ten": "Trại Giam Hạnh Phúc",
+    "ngay_thu": 80,
+    "tong": 306.5,
+    "viet": true,
+    "loai": "Tâm lý, hài, 123 phút",
+    "tom": "Thầy giáo hiền lành vào tù vì bảo vệ em gái, rồi làm cả buồng giam thay đổi. Tổng thu cao nhất trong các phim đang chiếu.",
+    "nguon": [
+     [
+      "MoMo Cinema",
+      "https://www.momo.vn/cinema/trai-giam-hanh-phuc-25162"
+     ]
+    ]
+   },
+   {
+    "ten": "David Cậu Bé Chăn Cừu",
+    "ngay_thu": 65,
+    "loai": "Hoạt hình, gia đình, 109 phút",
+    "tom": "Từ cậu bé chăn cừu tới vị vua, có trận đấu nổi tiếng với người khổng lồ Goliath.",
+    "nguon": [
+     [
+      "MoMo Cinema",
+      "https://www.momo.vn/cinema/david-cau-be-chan-cuu-25243"
+     ]
+    ]
+   },
+   {
+    "ten": "Mẹ Mìn",
+    "ngay_thu": 30,
+    "tong": 49.9,
+    "viet": true,
+    "loai": "Giật gân, kỳ ảo, T18, 125 phút",
+    "tom": "Một thực thể bí ẩn ban điều ước cho người tuyệt vọng, đổi lại là cái giá rất đắt.",
+    "nguon": [
+     [
+      "MoMo Cinema",
+      "https://www.momo.vn/cinema/me-min-25096"
+     ]
+    ]
+   }
+  ],
+  "sap": [
+   {
+    "ten": "Người Mẹ Xấu",
+    "tu": "2026-12-31",
+    "viet": true,
+    "loai": "Hành động, gia đình, T18",
+    "tom": "Con trai muốn hoàn lương, người mẹ lại kéo con về đường cũ. Hồng Đào đóng cùng Steven Nguyễn.",
+    "nguon": [
+     [
+      "Dân Việt",
+      "https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"
+     ]
+    ]
+   },
+   {
+    "ten": "Trên Con Đường Mới",
+    "tu": "2027-01-01",
+    "viet": true,
+    "loai": "Hành động, xã hội, T18",
+    "tom": "Hai anh em mồ côi rẽ hai hướng: anh vào thế giới ngầm, em muốn làm lại cuộc đời. Trần Bảo Sơn vừa đạo diễn vừa đóng.",
+    "nguon": [
+     [
+      "Dân Việt",
+      "https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"
+     ]
+    ]
+   },
+   {
+    "ten": "Độc Phụ",
+    "tu": "2027-01-01",
+    "loai": "Kinh dị Thái Lan, T18",
+    "tom": "Người bà mất tích nửa thế kỷ trở về với gương mặt trẻ, kéo theo lời nguyền. Mai Davika đóng chính.",
+    "nguon": [
+     [
+      "Dân Việt",
+      "https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"
+     ]
+    ]
+   },
+   {
+    "ten": "Angry Birds 3",
+    "tu": "2027-01-01",
+    "loai": "Hoạt hình, mọi lứa tuổi",
+    "tom": "Chú chim Red tập làm cha của ba chú chim con và phải cứu thế giới thêm lần nữa.",
+    "nguon": [
+     [
+      "Dân Việt",
+      "https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"
+     ]
+    ]
+   },
+   {
+    "ten": "Viên Đạn Cuối Cùng",
+    "tu": "2027-01-08",
+    "viet": true,
+    "loai": "Tiểu sử, thể thao",
+    "tom": "Lấy cảm hứng từ xạ thủ Hoàng Xuân Vinh, người giành huy chương vàng Olympic đầu tiên cho Việt Nam.",
+    "nguon": [
+     [
+      "Dân Việt",
+      "https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"
+     ]
+    ]
+   },
+   {
+    "ten": "Lái Chị Vào Tim Em",
+    "tu": "2027-01-08",
+    "viet": true,
+    "loai": "Tình cảm, hài",
+    "tom": "Cô nhân viên văn phòng khó xử giữa thầy dạy lái xe trẻ và một doanh nhân giàu có.",
+    "nguon": [
+     [
+      "Dân Việt",
+      "https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"
+     ]
+    ]
+   },
+   {
+    "ten": "Conan: Vụ Án Mạng Số 30",
+    "tu": "2027-01-08",
+    "loai": "Hoạt hình, trinh thám",
+    "tom": "Phim đặc biệt mừng 30 năm Conan, xoay quanh một đường dây làm tiền giả.",
+    "nguon": [
+     [
+      "Dân Việt",
+      "https://danviet.vn/phim-chieu-rap-tet-duong-lich-2027-phim-viet-doi-dau-loat-bom-tan-ngoai-d1486542.html"
+     ]
+    ]
+   },
+   {
+    "ten": "Em",
+    "tu": "2027-02-06",
+    "viet": true,
+    "loai": "Phim Tết",
+    "tom": "Phim mới của Trấn Thành, ra rạp đúng mùng 1 Tết.",
+    "nguon": [
+     [
+      "Trang phim Em",
+      "https://phimem.com/"
+     ]
+    ]
+   }
+  ],
+  "premiere": [
+   {
+    "ten": "Trên Con Đường Mới",
+    "ngay": "2026-12-29",
+    "noi": "CGV Vạn Hạnh Mall",
+    "khach": [
+     "Quang Lê",
+     "Hoa hậu Ngọc Châu",
+     "Thái Công"
+    ],
+    "tom": "Trần Bảo Sơn đi thảm đỏ cùng dàn diễn viên hai miền, có Doãn Quốc Đam, Quang Sự. Hàng trăm khán giả tới xem.",
+    "nguon": [
+     [
+      "Ngôi Sao",
+      "https://ngoisao.vnexpress.net/con-gai-18-tuoi-cua-truong-ngoc-anh-hiem-hoi-xuat-hien-5161657.html"
+     ],
+     [
+      "CineLink",
+      "https://cinelink.vn/tin-tuc/khong-khi-ra-mat-tren-con-duong-moi-tro-nen-nong-hon-bao-gio-het-tai-van-hanh-mall"
+     ]
+    ]
+   },
+   {
+    "ten": "Độc Phụ",
+    "ngay": "2026-12-29",
+    "noi": "TP.HCM",
+    "khach": [
+     "Kỳ Duyên",
+     "Tóc Tiên",
+     "Thiên Ân"
+    ],
+    "tom": "Phim Thái có Kỳ Duyên đóng một vai, còn Tóc Tiên lồng tiếng cho Mai Davika.",
+    "nguon": [
+     [
+      "VnExpress",
+      "https://vnexpress.net/hoa-hau-ky-duyen-dong-phim-18-cung-my-nhan-thai-lan-5161751.html"
+     ],
+     [
+      "Hoa Học Trò",
+      "https://hoahoctro.tienphong.vn/toc-tien-gap-kho-khi-long-tieng-doc-phu-goi-canh-cua-ky-duyen-la-chan-dong-post1907528.tpo"
+     ],
+     [
+      "Kenh14",
+      "https://kenh14.vn/viral-khap-mxh-canh-ky-duyen-khoa-moi-my-nhan-hang-s-thien-an-tuc-toc-dan-truoc-1-dieu-215261229163547498.chn"
+     ]
+    ]
+   },
+   {
+    "ten": "Huyết Thống",
+    "ngay": "2026-12-21",
+    "noi": "TP.HCM",
+    "khach": [
+     "Tuấn Trần",
+     "Hiếu Nguyễn",
+     "Quốc Thuận"
+    ],
+    "tom": "Đồng nghiệp tới ủng hộ Quang Tuấn, Quách Ngọc Ngoan và Lan Phương.",
+    "nguon": [
+     [
+      "Tiền Phong",
+      "https://tienphong.vn/ca-showbiz-den-xem-quang-tuan-doi-dau-quach-ngoc-ngoan-post1905174.tpo"
+     ],
+     [
+      "Eva",
+      "https://eva.vn/lang-sao/quach-ngoc-ngoan-tuyen-bo-tim-chong-moi-cho-lan-phuong-con-hua-chi-toan-bo-tien-neu-phim-dat-200-ty-c20a693009.html"
+     ]
+    ]
+   },
+   {
+    "ten": "Phi Vụ Bông Tuyết Vàng",
+    "ngay": "2026-12-08",
+    "noi": "TP.HCM",
+    "khach": [
+     "Gil Lê",
+     "Xoài Non",
+     "Kiều Minh Tuấn",
+     "Trương Quỳnh Anh",
+     "Ưng Hoàng Phúc"
+    ],
+    "tom": "Phim đầu tay của nhạc sĩ Dương Khắc Linh, có Steven Nguyễn và Vân Trang.",
+    "nguon": [
+     [
+      "aFamily",
+      "https://afamily.vn/dan-sao-viet-do-bo-tham-do-phi-vu-bong-tuyet-vang-chuc-mung-duong-khac-linh-ra-mat-phim-dau-tay-236261209144059649.chn"
+     ],
+     [
+      "Kenh14",
+      "https://kenh14.vn/cap-tinh-cu-vbiz-hoi-ngo-chan-dong-tren-tham-do-khong-1-giay-dung-cham-ma-netizen-van-ran-ran-quay-lai-di-215261208214126985.chn"
+     ]
+    ]
+   },
+   {
+    "ten": "Con Mắt Thứ Ba",
+    "ngay": "2026-11-30",
+    "noi": "TP.HCM",
+    "khach": [
+     "Minh Hằng",
+     "Kỳ Duyên",
+     "Thiên Ân",
+     "Ngô Kiến Huy",
+     "Gil Lê",
+     "Phạm Quỳnh Anh"
+    ],
+    "tom": "Dàn diễn viên diễn lại màn trao trả cô dâu trong phim cho khách xem.",
+    "nguon": [
+     [
+      "CafeF",
+      "https://cafef.vn/nua-showbiz-do-bo-tham-do-con-mat-thu-ba-xoai-non-gil-le-phat-duong-ngot-lim-dj-mie-dep-nhu-tien-18826120109291054.chn"
+     ],
+     [
+      "Bazaar",
+      "https://bazaarvietnam.vn/tham-do-cong-chieu-phim-con-mat-thu-ba/"
+     ]
+    ]
+   },
+   {
+    "ten": "Mẹ Mìn",
+    "ngay": "2026-11-25",
+    "noi": "Vạn Hạnh Mall",
+    "khach": [
+     "Đông Nhi",
+     "Quyền Linh",
+     "Midu",
+     "Lương Thùy Linh",
+     "Trang Pháp",
+     "Hoàng Yến Chibi"
+    ],
+    "tom": "Minh Hằng đóng chính, nhiều nghệ sĩ tới chúc mừng dù phim dời lịch chiếu phút chót.",
+    "nguon": [
+     [
+      "Thế giới điện ảnh",
+      "https://thegioidienanh.vn/vuot-qua-song-gio-doi-lich-chieu-phut-chot-tham-do-ra-mat-phim-me-min-giao-keo-voi-quy-van-bung-no-suc-nong-90895.html"
+     ],
+     [
+      "VnExpress",
+      "https://vnexpress.net/dan-my-nhan-di-xem-phim-18-me-min-5148994.html"
+     ]
+    ]
+   }
+  ]
+ },
+ "mon": [
+  {
+   "ten": "Nấm Núp",
+   "mon": "Cà phê, nước mang đi",
+   "hinh": "ly",
+   "dc": "143A/2 Ung Văn Khiêm, phường Thạnh Mỹ Tây",
+   "gia": "30.000–40.000đ",
+   "tom": "Khách thả thẻ chọn món vào hộp, nhân viên thò ra hù một cái rồi đưa nước. Giới trẻ xếp hàng để được hù.",
+   "nguon": [
+    [
+     "Thanh Niên",
+     "https://thanhnien.vn/doc-la-ca-phe-khong-thay-mat-nguoi-ban-gioi-tre-xep-hang-de-duoc-hu-185261216134631479.htm"
+    ],
+    [
+     "Dân trí",
+     "https://dantri.com.vn/du-lich/quan-nuoc-khong-chu-o-tphcm-gay-sot-khach-meu-mao-vi-bi-hu-20260731180749394.htm"
+    ]
+   ]
+  },
+  {
+   "ten": "Shake Shack Thảo Điền",
+   "mon": "Burger, sữa lắc",
+   "hinh": "burger",
+   "dc": "24 Thảo Điền, phường An Khánh",
+   "gio": "10:00–22:00",
+   "gia": "burger từ 125.000đ",
+   "tom": "Cửa hàng đầu tiên ở Việt Nam, mở ngày 6/12. Nhiều người xếp hàng từ đêm hôm trước để thử vị riêng như chè hay cà phê Việt.",
+   "nguon": [
+    [
+     "Thanh Niên",
+     "https://thanhnien.vn/gioi-tre-tphcm-hoa-minh-vao-khong-khi-tung-bung-ngay-shake-shack-khai-truong-185261210132248238.htm"
+    ],
+    [
+     "CafeBiz",
+     "https://cafebiz.vn/shake-shack-mo-cua-hang-dau-tien-tai-viet-nam-burger-125000-dong-co-gi-176261205182920812.chn"
+    ]
+   ]
+  },
+  {
+   "ten": "Bánh tằm bì Anh Trung",
+   "mon": "Bánh tằm bì",
+   "hinh": "to",
+   "dc": "5 Hoàng Thiều Hoa, phường Phú Thạnh",
+   "gio": "6:00–20:00",
+   "gia": "40.000–65.000đ",
+   "tom": "Đông nghẹt từ khi Trấn Thành ghé quay show ẩm thực, quán phải ngưng bán qua ứng dụng. Nên tới ngoài giờ ăn.",
+   "nguon": [
+    [
+     "Kenh14",
+     "https://kenh14.vn/duoc-tran-thanh-dai-nao-quan-an-o-tphcm-phai-ngung-giao-hang-vi-qua-tai-tung-hong-7-me-bot-moi-dam-mo-ban-21526121311035145.chn"
+    ]
+   ]
+  },
+  {
+   "ten": "Bánh mì Út Trâm",
+   "mon": "Bánh mì",
+   "hinh": "banh-mi",
+   "dc": "6 Trần Khắc Chân, phường Tân Định",
+   "gio": "6:00–9:00",
+   "gia": "25.000–30.000đ từ 1/1",
+   "tom": "Xe bánh mì hơn 60 năm, được nhắc nhiều vì dán giấy xin phép khách trước khi tăng giá 5.000đ.",
+   "nguon": [
+    [
+     "Thanh Niên",
+     "https://thanhnien.vn/xe-banh-mi-hon-60-nam-o-tphcm-xin-phep-khach-tang-gia-5000-dong-o-185261227083708919.htm"
+    ]
+   ]
+  }
+ ],
+ "su_kien": [
+  {
+   "ten": "Tiger Remix ở phố đi bộ Nguyễn Huệ",
+   "tu": "2026-12-31",
+   "den": "2026-12-31",
+   "noi": "Phố đi bộ Nguyễn Huệ",
+   "mien_phi": true,
+   "vi_sao": "Đêm nhạc đếm ngược ngay giữa trung tâm, có SOOBIN, Tóc Tiên, Trúc Nhân. Chỉ dành cho người từ 18 tuổi.",
+   "nguon": [
+    [
+     "24h",
+     "https://www.24h.com.vn/giai-tri/hoa-minzy-ho-ngoc-ha-soobin-cung-dan-sao-dem-nguoc-don-nam-moi-2027-c731a1823455.html"
+    ],
+    [
+     "Thể thao & Văn hóa",
+     "https://thethaovanhoa.vn/tiger-remix-2027-den-4-tinh-thanh-lan-dau-gop-mat-trong-cau-truyen-hinh-chao-nam-moi-2026121810403964.htm"
+    ]
+   ]
+  },
+  {
+   "ten": "Fancon đầu tiên của Quang Hùng MasterD",
+   "tu": "2027-01-09",
+   "den": "2027-01-09",
+   "noi": "SECC, phường Tân Mỹ",
+   "vi_sao": "Lần đầu anh làm fancon, vừa hát vừa giao lưu với fan, sau chuỗi fan meeting ở bốn thành phố.",
+   "nguon": [
+    [
+     "Tuổi Trẻ",
+     "https://tuoitre.vn/quang-hung-masterd-to-chuc-fancon-dau-tien-trong-su-nghiep-100261128121248419.htm"
+    ]
+   ]
+  },
+  {
+   "ten": "Concert miễn phí ở AEON Tân Phú",
+   "tu": "2027-01-09",
+   "den": "2027-01-09",
+   "noi": "AEON MALL Tân Phú Celadon",
+   "mien_phi": true,
+   "vi_sao": "Có Isaac, Phương Ly, Pháp Kiều, Thanh Duy mà không cần vé.",
+   "nguon": [
+    [
+     "AEON MALL",
+     "https://aeonmall-tanphuceladon.com.vn/su-kien/new-mall-vibe-all.html"
+    ]
+   ]
+  },
+  {
+   "ten": "Lễ trao giải Mai Vàng",
+   "tu": "2027-01-14",
+   "den": "2027-01-14",
+   "noi": "Nhà hát Hòa Bình",
+   "vi_sao": "Khán giả đang bầu chọn, một số hạng mục chỉ chênh nhau vài chục phiếu.",
+   "nguon": [
+    [
+     "SGGP",
+     "https://www.sggp.org.vn/suc-nong-sau-21-ngay-bau-chon-cua-giai-mai-vang-lan-thu-32-nam-2026-post888504.html"
+    ]
+   ]
+  },
+  {
+   "ten": "Lễ trao giải Làn Sóng Xanh",
+   "tu": "2027-01-20",
+   "den": "2027-01-20",
+   "noi": "Nhà hát Hòa Bình",
+   "vi_sao": "Cuộc đua giữa HIEUTHUHAI và Phương Mỹ Chi, cùng lứa nghệ sĩ mới như Hngle, Dangrangto, CONGB.",
+   "nguon": [
+    [
+     "VOH",
+     "https://voh.com.vn/nhac/lan-song-xanh-2026-the-he-doc-ban-cong-bo-danh-sach-de-cu-688322.html"
+    ]
+   ]
+  },
+  {
+   "ten": "Lễ hội Tết Việt",
+   "tu": "2027-01-22",
+   "den": "2027-02-03",
+   "noi": "Công viên Lê Văn Tám",
+   "mien_phi": true,
+   "vi_sao": "Có phố ông đồ, làng nghề, món ngon ngày Tết và chợ hoa ngay trung tâm.",
+   "nguon": [
+    [
+     "SGGP",
+     "https://www.sggp.org.vn/nhieu-hoat-dong-y-nghia-tai-le-hoi-tet-viet-nam-2027-post888971.html"
+    ]
+   ]
+  },
+  {
+   "ten": "Gala WeChoice Awards",
+   "tu": "2027-01-23",
+   "den": "2027-01-23",
+   "noi": "SECC, phường Tân Mỹ",
+   "vi_sao": "Nơi công bố kết quả bình chọn nghệ sĩ và nhân vật truyền cảm hứng của năm.",
+   "nguon": [
+    [
+     "Kenh14",
+     "https://kenh14.vn/tran-thanh-sonk-nsut-kim-tuyen-cung-loat-sao-viet-duoc-cong-dong-de-cu-tai-wechoice-awards-2026-215261224154403847.chn"
+    ]
+   ]
+  },
+  {
+   "ten": "Premiere phim Tết “Em” của Trấn Thành",
+   "tu": "2027-02-01",
+   "den": "2027-02-01",
+   "nhan": "Premiere",
+   "noi": "TP.HCM, chưa công bố rạp",
+   "vi_sao": "Buổi ra mắt mời báo chí và nghệ sĩ, năm ngày trước khi phim ra rạp mùng 1 Tết. Chưa công bố khách mời.",
+   "nguon": [
+    [
+     "CafeF",
+     "https://cafef.vn/lich-trinh-quan-trong-cua-tran-thanh-188261120140928426.chn"
+    ],
+    [
+     "Trang phim Em",
+     "https://phimem.com/"
+    ]
+   ]
+  },
+  {
+   "ten": "Đường hoa Nguyễn Huệ",
+   "tu": "2027-02-02",
+   "den": "2027-02-10",
+   "noi": "Phố đi bộ Nguyễn Huệ",
+   "mien_phi": true,
+   "vi_sao": "Điểm chụp ảnh Tết quen thuộc của thành phố, khai mạc 19:00 ngày 2/2.",
+   "nguon": [
+    [
+     "Báo Chính phủ",
+     "https://xaydungchinhsach.chinhphu.vn/tet-nguyen-dan-dinh-mui-2027-chi-tiet-thoi-gian-to-chuc-duong-hoa-tphcm-119261221130234393.htm"
+    ]
+   ]
+  }
+ ]
 }
