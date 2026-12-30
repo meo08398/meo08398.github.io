@@ -57,3 +57,13 @@ Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, trien-lam,
 - Lượt bấm (địa điểm, sự kiện, bộ lọc, chỉ đường, chia sẻ) do `nguon/do-luong.js` ghi bằng sự kiện `select_content` và `share` của Google Analytics. Đổi tên lớp CSS `.lk`, `.gui`, `.loc`, `.chon`, `.go` trong hai trang thì phải sửa cả ở đó
 - Link riêng cho bài đăng: thêm `?b=fb-ten-bai` (fb, zl, tt, yt, ig, th). Trang ghi nguồn rồi tự bỏ phần này khỏi địa chỉ
 - `bc.js`, `bc.css`: phần hiển thị. Sửa xong chạy `node bao-cao/nguon/build.js`
+
+## Robot Hỏi Mèo (`hoi-meo/`)
+
+Khung chat ở góc dưới bên phải của trang du lịch, trang sự kiện và trang xu hướng. Robot trả lời theo quy tắc, chỉ dùng dữ liệu của trang và chạy trong máy người xem: không có khóa API, không tốn phí, không gửi câu hỏi đi đâu.
+
+- `tra-loi.js`: hiểu câu hỏi và chọn câu trả lời (từ khóa, ngày tháng, gõ không dấu)
+- `hoi.js`, `hoi.css`: khung chat. Google Analytics chỉ nhận loại câu hỏi (`hoi-meo`), không nhận nội dung người xem gõ
+- `du-lieu.json`: tự tạo khi chạy `node nguon/build.js`, không sửa tay. Sự kiện và xu hướng đọc thẳng từ `su-kien/su-kien.json`, `xu-huong/xu-huong.json` nên luôn theo bản mới nhất
+- `nguon/du-lieu.js`: tên gọi khác của từng địa điểm. Thêm địa điểm mới vào `nguon/build.js` thì phải thêm tên gọi ở đây
+- Sửa bất kỳ tệp nào trong `hoi-meo/` thì chạy lại cả ba tệp `build.js` (`nguon/`, `su-kien/nguon/`, `xu-huong/nguon/`)

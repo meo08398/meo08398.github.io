@@ -89,7 +89,9 @@ const html=`<!DOCTYPE html>
 <section id="chia-se"><div class="in"><img src="anh/meo-sieu-quay.webp" width="720" height="707" alt="" loading="lazy"><div><h2>Rủ bạn bè đi cùng</h2><p class="lead">Gửi trang này cho người sắp đi chơi với bạn.</p><p class="nuts"><a class="nut" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(U)}" target="_blank" rel="noopener">Chia sẻ lên Facebook</a><button type="button" class="nut sang gui">Chép link</button></p></div></div></section></main>
 <footer><div class="in"><div><h2>Mèo Siêu Quậy</h2><p>Thông tin được đối chiếu tháng 12/2026. Giá vé và giờ mở cửa có thể thay đổi, hãy xem lại nguồn ở từng địa điểm trước khi đi. Địa chỉ dùng tên phường, xã sau tháng 7/2025.</p><p>Ảnh bìa: ${cr('bia')}. Ảnh pháo hoa: <a href="https://commons.wikimedia.org/wiki/File:Ban_phao_hoa_giao_thua_,_2015._Saigon_vietnam_-_panoramio.jpg" rel="noopener">trungydang</a>, <a href="https://creativecommons.org/licenses/by/3.0" rel="noopener license">CC BY 3.0</a>. Các ảnh trên trang được cắt, chỉnh màu và nén lại từ bản gốc, dùng theo giấy phép ghi trong phần chi tiết của từng địa điểm.</p>${require('./do-luong.js').ghiChu}<p class="nuts"><a class="nut sang" href="bao-cao/">Xem báo cáo lượt xem</a></p><p><a href="#top">Lên đầu trang</a></p></div></div></footer>
 <dialog id="xem" aria-labelledby="xem-ten"><button type="button" class="dong" aria-label="Đóng">${svg('M6 6l12 12M18 6L6 18')}</button><div class="ruot"></div></dialog>
-<script src="${v('trang.js')}"></script>
+<script src="${v('trang.js')}"></script>${require('../hoi-meo/nguon/du-lieu.js').the('')}
 </body></html>`;
 fs.writeFileSync('index.html',html.replace('<body>','<body id="top">'));
 fs.writeFileSync('.nojekyll','');
+// Dữ liệu cho robot Hỏi Mèo, lấy từ chính nội dung ở trên
+require('../hoi-meo/nguon/du-lieu.js')({areas,to,sum,thich,short,trips,M,html});

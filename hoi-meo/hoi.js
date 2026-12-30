@@ -1,0 +1,85 @@
+// Khung chat Hỏi Mèo, dùng chung cho trang du lịch và trang sự kiện. Câu hỏi được xử lý ngay trong máy người xem, không gửi đi đâu.
+{
+const the=document.currentScript,goc=the.dataset.goc,trang=['su-kien/','xu-huong/'].find(x=>location.pathname.includes('/'+x));
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const chamTay=matchMedia('(pointer:coarse)').matches;
+const logo=()=>{const i=el('img');i.src=goc+'anh/meo-sieu-quay.webp';i.width=720;i.height=707;i.alt='';return i};
+const nut=(c,nhan,d)=>{const b=el('button',c);b.type='button';b.setAttribute('aria-label',nhan);if(d)b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;return b};
+
+const mo=nut('hm-mo','Hỏi Mèo Siêu Quậy');mo.append(logo(),el('span','','Hỏi Mèo'));mo.setAttribute('aria-expanded','false');
+const hop=el('section','hm-hop');hop.hidden=true;hop.setAttribute('role','dialog');hop.setAttribute('aria-label','Hỏi Mèo Siêu Quậy');
+const dau=el('div','hm-dau'),dt=el('div');dt.append(el('b','','Hỏi Mèo Siêu Quậy'),el('small','','Robot trả lời tự động'));
+const tat=nut('hm-tat','Đóng khung chat','M6 6l12 12M18 6L6 18');dau.append(logo(),dt,tat);
+const ds=el('div','hm-ds');ds.setAttribute('role','log');ds.setAttribute('aria-live','polite');ds.tabIndex=0;
+const goi=el('div','hm-goi');
+const f=el('form','hm-go'),o=el('input');o.type='text';o.maxLength=300;o.placeholder='Hỏi về địa điểm, sự kiện...';o.setAttribute('aria-label','Câu hỏi của bạn');o.autocomplete='off';o.enterKeyHint='send';
+const gui=nut('hm-gui','Gửi câu hỏi','M5 12h14M13 6l6 6-6 6');gui.type='submit';f.append(o,gui);
+hop.append(dau,ds,goi,f);document.body.append(mo,hop);
+
+// Địa chỉ trong câu trả lời: nội bộ thì đổi theo trang đang đứng, ngoài thì chỉ nhận https
+const link=(chu,u,c)=>{
+  const a=el('a',c,chu);
+  if(/^https:\/\//.test(u)){a.href=u;a.target='_blank';a.rel='noopener';return a}
+  if(/^\w+:/.test(u))return el('span',c,chu);
+  if(trang&&u.startsWith(trang))a.href=u.slice(trang.length)||'#top';else a.href=goc+u;
+  // Khung chat che gần hết màn hình điện thoại, nên đóng lại khi người xem đi tới một phần của trang
+  if(a.getAttribute('href')[0]==='#')a.addEventListener('click',()=>{if(innerWidth<=640)dong(false)});
+  return a;
+};
+const veThe=t=>{
+  const c=el('div','hm-the');c.append(el('b','',t.ten));
+  t.dong.forEach(x=>c.append(el('p','',x)));
+  if(t.muc){const d=el('dl');t.muc.forEach(([a,b])=>d.append(el('dt','',a),el('dd','',b)));c.append(d)}
+  const l=el('p','hm-lk');
+  if(t.loai==='dia')l.append(link('Xem ảnh','#'+t.id));
+  if(t.duong)l.append(link('Chỉ đường',t.duong));
+  if(t.nguon)l.append(link('Nguồn: '+t.nguon[0],t.nguon[1]));
+  if(l.children.length)c.append(l);return c;
+};
+const cuon=x=>{ds.scrollTop=x.offsetTop-ds.offsetTop-10};
+const noi=(ai,chu)=>{const t=el('div','hm-tin '+ai);t.append(el('p','hm-chu',chu));ds.append(t);return t};
+const veGoi=xs=>goi.replaceChildren(...xs.map(x=>{const b=el('button','',x);b.type='button';b.onclick=()=>hoi(x);return b}));
+
+// Chỉ tải dữ liệu khi có người mở khung chat
+const js=(src)=>new Promise((ok,loi)=>{const s=el('script');s.src=src;s.onload=ok;s.onerror=loi;document.head.append(s)});
+const json=u=>fetch(goc+u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+let may,lucTai=0;
+const tai=()=>{
+  if(may&&Date.now()-lucTai<36e5)return may;
+  lucTai=Date.now();
+  may=(async()=>{
+    const[d,s,x]=await Promise.all([json('hoi-meo/du-lieu.json'),json('su-kien/su-kien.json'),json('xu-huong/xu-huong.json').catch(()=>null),
+      typeof TraLoi==='undefined'&&js(goc+'hoi-meo/tra-loi.js?v='+the.dataset.v),typeof Lich==='undefined'&&js(goc+'su-kien/lich.js'),typeof LE_HOI==='undefined'&&js(goc+'su-kien/le-hoi.js')]);
+    return TraLoi.tao({...d,su_kien:s.su_kien,le_hoi:LE_HOI,xu_huong:x,Lich});
+  })();
+  may.catch(()=>{may=null});return may;
+};
+let ban=false;
+const hoi=async cau=>{
+  cau=cau.trim();if(!cau||ban)return;ban=true;
+  const minh=noi('minh',cau);goi.replaceChildren();cuon(minh);
+  try{
+    const r=(await tai()).hoi(cau),t=noi('meo',r.chu);
+    r.the.forEach(x=>t.append(veThe(x)));
+    if(r.them)t.append(link(r.them[0],r.them[1],'hm-them'));
+    veGoi(r.goi);
+    // Chỉ đếm loại câu hỏi, không ghi lại nội dung người xem gõ
+    if(window.gtag)gtag('event','select_content',{content_type:'hoi-meo',content_id:r.y});
+  }catch(e){console.error(e);noi('meo','Mèo chưa tải được dữ liệu. Bạn xem lại mạng rồi hỏi lại giúp mình nhé.');veGoi([cau])}
+  cuon(minh);ban=false;
+};
+f.addEventListener('submit',e=>{e.preventDefault();const c=o.value;if(ban)return;o.value='';hoi(c)});
+
+// Bàn phím điện thoại che mất ô nhập, nên co khung theo phần màn hình còn thấy
+const vv=window.visualViewport;
+const co=()=>{if(hop.hidden||!vv)return;const phim=innerHeight-vv.height-vv.offsetTop;hop.style.setProperty('--phim',(phim>80?phim:0)+'px');hop.style.setProperty('--cao',vv.height+'px')};
+if(vv){vv.addEventListener('resize',co);vv.addEventListener('scroll',co)}
+const moRa=()=>{
+  hop.hidden=false;mo.hidden=true;mo.setAttribute('aria-expanded','true');co();tai().catch(()=>{});
+  if(!ds.children.length){noi('meo','Meo! Mình là robot Mèo Siêu Quậy. Bạn muốn đi đâu, xem gì ở Sài Gòn? Gõ không dấu mình cũng hiểu.');veGoi(['Hôm nay có gì vui?','Cuối tuần đi đâu với bé?','Chỗ chơi miễn phí','Lịch trình một ngày'])}
+  (chamTay?tat:o).focus({preventScroll:true});
+};
+const dong=(tra=true)=>{hop.hidden=true;mo.hidden=false;mo.setAttribute('aria-expanded','false');if(tra)mo.focus({preventScroll:true})};
+mo.addEventListener('click',moRa);tat.addEventListener('click',()=>dong());
+hop.addEventListener('keydown',e=>{if(e.key==='Escape')dong()});
+}
