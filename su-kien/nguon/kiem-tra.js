@@ -1,8 +1,8 @@
 // Kiểm tra su-kien.json trước khi đăng: node su-kien/nguon/kiem-tra.js   (thoát mã 1 nếu có lỗi)
 const fs=require('fs'),loi=[],bao=x=>loi.push(x);
 const d=JSON.parse(fs.readFileSync('su-kien/su-kien.json')),anh=[...Object.keys(JSON.parse(fs.readFileSync('nguon/anh.json'))),'phao-hoa','lang-ong'];
-const L=['le-hoi','am-nhac','san-khau','trien-lam','gia-dinh','the-thao','am-thuc','mua-sam','ton-giao'],K=['trung-tam','lan-can','xa'];
-const TRUONG=['id','ten','loai','khu','tu','den','het','gio','dia_diem','ban_do','gia','mien_phi','noi_bat','anh','mo_ta','nguon','trang_thai','nhan_hang','chua_ro_den','nghe_si','chuong_trinh'];
+const L=['le-hoi','am-nhac','san-khau','phim','trien-lam','gia-dinh','the-thao','am-thuc','mua-sam','ton-giao'],K=['trung-tam','lan-can','xa'];
+const TRUONG=['id','ten','loai','khu','tu','den','het','gio','dia_diem','ban_do','gia','mien_phi','noi_bat','anh','mo_ta','nguon','trang_thai','nhan_hang','chua_ro_den','chua_ro_noi','nghe_si','chuong_trinh'];
 const ngay=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 if(isNaN(Date.parse(d.cap_nhat))||!/\+07:00$/.test(d.cap_nhat))bao('cap_nhat phải là giờ Việt Nam, dạng 2027-01-05T06:00:00+07:00');
 if(!Array.isArray(d.su_kien)||!d.su_kien.length)bao('danh sách trống');

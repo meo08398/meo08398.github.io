@@ -34,8 +34,11 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 - Mở thẳng một ngày trong lịch: thêm `#9-1` vào địa chỉ, `#9-1-mp`, `#9-1-tt`, `#9-1-mp-tt` để bật sẵn bộ lọc miễn phí, trung tâm
 - Xem thử một ngày khác: thêm `?ngay=2027-02-01` vào địa chỉ
 
-Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, trien-lam, gia-dinh, the-thao, am-thuc, mua-sam, ton-giao), `khu`, `tu`, `den`, `dia_diem`, `mo_ta`, `nguon` và tùy chọn `gio`, `gia`, `mien_phi`, `ban_do`, `anh`, `noi_bat`, `nhan_hang` (tên nhãn hàng hoặc trung tâm thương mại tổ chức, để lọc riêng), `chua_ro_den` (true khi chưa công bố ngày kết thúc: `den` chỉ là hạn phải kiểm tra lại, trang không hiện ngày đó), `het` (giờ kết thúc, sau đó tự ẩn), `trang_thai` (`doi` hoặc `huy`).
+Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, phim, trien-lam, gia-dinh, the-thao, am-thuc, mua-sam, ton-giao), `khu`, `tu`, `den`, `dia_diem`, `mo_ta`, `nguon` và tùy chọn `gio`, `gia`, `mien_phi`, `ban_do`, `anh`, `noi_bat`, `nhan_hang` (tên nhãn hàng hoặc trung tâm thương mại tổ chức, để lọc riêng), `chua_ro_den` (true khi chưa công bố ngày kết thúc: `den` chỉ là hạn phải kiểm tra lại, trang không hiện ngày đó), `het` (giờ kết thúc, sau đó tự ẩn), `trang_thai` (`doi` hoặc `huy`).
 - `gio`: khung giờ đầu và cuối, như `19:00–22:30`. Chỉ biết giờ bắt đầu thì ghi `Từ 19:00`; nguồn ghi dự kiến thì thêm `(dự kiến)`. Không viết "Buổi tối" trơ trọi: chưa có giờ thì ghi mốc đã biết trước rồi thêm `ban tổ chức chưa công bố giờ mở màn` (cụm này tự bỏ khỏi bài đăng). Bỏ trống thì trang tự ghi "ban tổ chức chưa công bố giờ"
+- `phim`: buổi ra mắt phim, suất giao lưu với đoàn phim (cinetour), liên hoan phim ở TP.HCM. Mỗi phim mỗi ngày một mục, `chuong_trinh` ghi giờ và rạp, `ban_do` là một rạp dễ tới. Lịch cinetour xem ở momo.vn/cinema/cinetour. Danh sách diễn viên trên trang bán vé là dàn diễn viên của phim, không phải người tới rạp, nên chỉ ghi `nghe_si` khi có nguồn nói rõ ai tới. Buổi chỉ dành cho khách mời thì ghi rõ trong `mo_ta`. Suất chiếu thường không có giao lưu thì không đưa vào sự kiện
+- `chua_ro_noi`: true khi chưa công bố địa điểm, trang sẽ bỏ nút Chỉ đường
+- Mở trang với bộ lọc có sẵn: thêm `?loai=phim` (hoặc mã `loai` khác) vào địa chỉ
 - `nghe_si`: mảng tên người biểu diễn hoặc khách mời, người nổi tiếng nhất đứng đầu vì tên đó thành hashtag. Chỉ ghi người được công bố cho đúng đêm ở đúng thành phố đó. Người xem tìm được theo tên này. Sự kiện `am-nhac` bỏ trống thì trang tự ghi "Nghệ sĩ: chưa công bố"
 - `chuong_trinh`: mảng dòng ngắn dưới 90 ký tự, có giờ thì ghi `20:30: bắt đầu biểu diễn`
 - Đêm nhạc nằm trong lễ hội nhiều ngày, hoặc các vở kịch khác diễn viên, thì tách thành mục riêng đúng ngày để tên nghệ sĩ không hiện sang ngày khác
@@ -51,7 +54,10 @@ Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, trien-lam,
 - `bai-dang.json`: bài mẫu cho người xây kênh, khóa là đúng `ten` của chủ đề. Mỗi chủ đề có đủ 5 nền tảng `tt`, `fb`, `ig`, `yt`, `th` (TikTok, Facebook, Instagram, YouTube Shorts, Threads), mỗi nền tảng là `[cách làm, bài mẫu, [hashtag không có dấu #]]`. `yt` là tiêu đề dưới 100 ký tự. Số hashtag: `tt` và `ig` 2–5, `fb` 1–3, `yt` 2–3, `th` đúng 1 chủ đề. Số liệu trong bài mẫu phải khớp `vi_sao` và nguồn; đổi chủ đề thì xóa bài mẫu cũ
 - `nghe_si.bang`: tổng lượt nghe 7 ngày trên Spotify Việt Nam của nghệ sĩ Việt đứng tên chính trong 100 bài đầu bảng Kworb. Chép bảng ra tệp rồi chạy `node xu-huong/nguon/tinh-nghe.js tep.txt` để cộng. `den_ngay` là ngày của bảng. `dien` là lịch diễn đã được công bố
 - `nghe_si.binh_chon`: giải thưởng đang bình chọn. `su_kien`: xếp theo ngày, có `tu`, `den`, `noi`, `mien_phi`
-- `viec`: `nhieu` (số chỗ cần tuyển), `kho` (số chỗ trên mỗi người tìm việc), `luong` (thu nhập tháng)
+- `phim`: phim chiếu rạp. `ngay` là ngày của số liệu, luôn lấy ngày gần nhất đã trọn, không lấy hôm nay vì số còn đang chạy. Nguồn: momo.vn/cinema/doanh-thu, chọn đúng ngày rồi chép
+  - `chieu`: 5–10 phim, xếp theo `ngay_thu` (doanh thu ngày đó, triệu đồng). `tong` là tổng doanh thu (tỷ đồng), không có thì bỏ. Không tính buổi phát concert. `loai` ghi thể loại, độ tuổi, thời lượng; nguồn ghi độ tuổi khác nhau thì bỏ độ tuổi. `tom` dưới 160 ký tự, không lộ kết phim. `viet`: true với phim Việt
+  - `sap`: phim sắp ra rạp, `tu` là ngày khởi chiếu, qua ngày đó thì tự ẩn. Phim vừa ra rạp thì chuyển sang `chieu`
+  - Không dùng áp phích hay ảnh cắt từ phim vì chưa có giấy phép
 - Không ghi năm trong tên trang. Không đăng tin đồn đời tư, tai nạn, vụ án
 
 ## Trang bí quyết xây kênh (`bi-quyet/`)

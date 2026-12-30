@@ -40,10 +40,8 @@
 .sk-ds .khi{margin:0;font:700 24px/1.2 Fraunces,Georgia,serif;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.sk-ds .khi span{font:700 14px/1.4 "Be Vietnam Pro",sans-serif;color:#0b6b43}
 .sk-ds h3{margin-top:8px}.sk-ds .noi{color:var(--mo);font-size:15px;margin-top:2px}
 .trong{margin-top:32px;padding:28px;background:var(--xam);border-radius:var(--r)}
-/* Việc làm */
-#viec-lam .lead{max-width:52em}.vl{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}.ct{margin:4px 0 0;color:var(--mo);font-size:15px}
-.tc{margin-top:12px}.tc li{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:12px 0;border:0}.tc b{white-space:nowrap}.tc .vach{grid-column:1/-1;margin-top:6px}
-.lg{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:16px}.lg>div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-top:1px solid #d3dcdf}.lg dt{font-weight:400}.lg dd{text-align:right}.lg small{display:block;color:var(--mo);font-size:14px}
+/* Phim chiếu rạp: dùng lại bảng nghệ sĩ và lưới sự kiện */
+.muc .loai{margin:0;font-size:15px;color:var(--mo)}.loai b{color:#0b6b43;margin-right:10px}
 
 @media(max-width:1000px){.dau,.sk-ds{grid-template-columns:1fr 1fr;row-gap:24px}.cd,.bc{grid-template-columns:1fr}.ns>li{grid-template-columns:52px 1fr}.ns .nd{grid-column:2}}
 @media(max-width:640px){
@@ -53,5 +51,5 @@
 .dau{gap:18px 18px;margin-top:26px}.dau b{font-size:18px}
 .cd{margin-top:24px}.cd>li{padding-left:52px}.cd>li::before,.ns>li::before{font-size:38px}.cd>li:nth-child(n+10)::before{font-size:32px}.xh .cd h3{font-size:20px}.cd .co-anh{padding:0 0 18px}.cd .co-anh img{height:210px}.cd .co-anh .nd{padding-left:52px}.cd .co-anh::before{top:228px}.xh .cd .co-anh h3{font-size:24px}
 .ns>li{grid-template-columns:40px 1fr;gap:0 12px}.xh .ns h3{font-size:24px}
-.sk-ds{grid-template-columns:1fr;gap:24px;margin-top:24px}.vl,.lg{grid-template-columns:1fr}.lk a{padding-block:11px}.xh .phu-de{margin-top:38px;font-size:25px}
+.sk-ds{grid-template-columns:1fr;gap:24px;margin-top:24px}.lk a{padding-block:11px}.xh .phu-de{margin-top:38px;font-size:25px}
 }

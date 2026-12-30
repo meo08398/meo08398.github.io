@@ -2,8 +2,8 @@
 {
 const nay=new Date(Date.now()+7*36e5).toISOString().slice(0,10);
 document.querySelectorAll('[data-den]').forEach(x=>x.hidden=x.dataset.den<nay);
-const s=document.querySelector('.sk-ds');document.querySelector('#het-sk').hidden=!!s.querySelector('li:not([hidden])');
-document.querySelector('.bc-khoi').hidden=!document.querySelector('.bc li:not([hidden])');
+const s=document.querySelector('#su-kien .sk-ds');document.querySelector('#het-sk').hidden=!!s.querySelector('li:not([hidden])');
+for(const[k,l]of[['.bc-khoi','.bc'],['.sap-khoi','.sap-khoi .sk-ds']])document.querySelector(k).hidden=!document.querySelector(l+' li:not([hidden])');
 const links=[...document.querySelectorAll('nav a[href^="#"]:not(.ten)')],secs=[...document.querySelectorAll('section')];
 const mark=()=>{let id='';for(const x of secs)if(x.getBoundingClientRect().top<innerHeight*.4)id=x.id;for(const l of links)l.hash==='#'+id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')};
 addEventListener('scroll',mark,{passive:true});mark();

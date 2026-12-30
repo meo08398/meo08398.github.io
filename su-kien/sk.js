@@ -3,7 +3,7 @@
 const SO_NGAY=10,$=(s,r=document)=>r.querySelector(s),{ngay,tach,lanToi}=Lich;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const THU=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
-const LOAI={'le-hoi':'Lễ hội','am-nhac':'Âm nhạc','san-khau':'Sân khấu, phim','trien-lam':'Triển lãm, sách','gia-dinh':'Gia đình','the-thao':'Thể thao','am-thuc':'Ẩm thực','mua-sam':'Mua sắm','ton-giao':'Tôn giáo'};
+const LOAI={'le-hoi':'Lễ hội','am-nhac':'Âm nhạc','san-khau':'Sân khấu','phim':'Phim, gặp đoàn phim','trien-lam':'Triển lãm, sách','gia-dinh':'Gia đình','the-thao':'Thể thao','am-thuc':'Ẩm thực','mua-sam':'Mua sắm','ton-giao':'Tôn giáo'};
 const NHOM={'dan-gian':'Lễ hội, ngày lễ lớn','chua':'Chùa, miếu','cong-giao':'Công giáo','hoi-giao':'Hồi giáo','an-giao':'Ấn giáo'};
 const thu=new URLSearchParams(location.search).get('ngay');             // ?ngay=2027-02-01 để xem thử một ngày khác
 const luc=()=>thu&&/^\d{4}-\d\d-\d\d$/.test(thu)?Date.parse(thu+'T08:00:00+07:00'):Date.now();
@@ -13,7 +13,7 @@ const dm=n=>{const t=tach(n);return t.d+'/'+t.m},dmy=n=>dm(n)+'/'+tach(n).y;
 const web=u=>/^https:\/\//.test(u)?u:null;
 const U=location.origin+location.pathname;
 const HIEN=8; // số sự kiện hiện sẵn ở mỗi khu, còn lại nằm sau nút Xem thêm
-let nay=homNay(),ds=[],loc='',tim='';
+let nay=homNay(),ds=[],loc=new URLSearchParams(location.search).get('loai')||'',tim=''; // ?loai=phim mở sẵn bộ lọc
 // So chữ không phân biệt dấu, hoa thường: gõ "soobin" hay "toc tien" đều ra
 const tron=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 const gioXem=e=>e.gio||(e.le?'':'ban tổ chức chưa công bố giờ');
@@ -51,7 +51,7 @@ const muc=(e,kieu)=>{
   if(e.gia)n.append(el('p','gia','Giá: '+e.gia));
   if(e.mo_ta)n.append(el('p','mt',e.mo_ta));
   const go=el('p','lk');
-  go.append(lien('Chỉ đường','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||e.dia_diem+', TP Hồ Chí Minh')));
+  if(!e.chua_ro_noi)go.append(lien('Chỉ đường','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||e.dia_diem+', TP Hồ Chí Minh')));
   (e.nguon||[]).forEach(([a,u])=>web(u)&&go.append(lien('Nguồn: '+a,u)));
   n.append(go);li.append(o,n);return li;
 };
@@ -111,7 +111,7 @@ const veHangNam=()=>{
 // ---- Lịch tháng: số sự kiện mỗi ngày, bấm vào ngày để xem tóm tắt và chép bài đăng ----
 const DAI=21; // sự kiện dài hơn số ngày này chỉ tính vào ngày mở cửa, các ngày sau nằm ở dòng "Đang mở dài ngày"
 const NEN=[['th','Threads','https://www.threads.com/intent/post?text='],['fb','Facebook','https://www.facebook.com/'],['zl','Zalo','https://chat.zalo.me/'],['tt','TikTok','https://www.tiktok.com/upload'],['ig','Instagram','https://www.instagram.com/']];
-const THE={'le-hoi':'lehoi','am-nhac':'amnhac','san-khau':'sankhau','trien-lam':'trienlam','gia-dinh':'giadinh','the-thao':'thethao','am-thuc':'amthuc','mua-sam':'muasam','ton-giao':'tongiao'};
+const THE={'le-hoi':'lehoi','am-nhac':'amnhac','san-khau':'sankhau','phim':'phimchieurap','trien-lam':'trienlam','gia-dinh':'giadinh','the-thao':'thethao','am-thuc':'amthuc','mua-sam':'muasam','ton-giao':'tongiao'};
 let thang=null,chonNgay=null,nen='th';
 const locLich={mp:false,tt:false}; // bộ lọc của lịch: miễn phí, trung tâm; bật được cả hai
 const qua=e=>(!locLich.mp||e.mien_phi)&&(!locLich.tt||e.khu==='trung-tam');
@@ -150,7 +150,7 @@ const veNgay=()=>{
   k.append(h,el('p','ph',c.chinh.length?c.chinh.length+' sự kiện'+(locLich.mp?' miễn phí':'')+(locLich.tt?' ở trung tâm':', '+c.chinh.filter(e=>e.khu==='trung-tam').length+' ở trung tâm')+'. Bấm vào tên để xem thêm.':locLich.mp||locLich.tt?'Không có sự kiện nào khớp bộ lọc trong ngày này.':'Chưa có sự kiện nào được công bố riêng cho ngày này.'));
   const dong=e=>{const li=el('li'),ar=el('article'),d=el('details'),s=el('summary');s.append(el('h3','',e.ten),el('p','',[gioNgay(e)||(!e.gio||/chưa công bố/.test(e.gio)?gioXem(e):''),noiGon(e)].filter(Boolean).join(' · ')));if(e.nghe_si)s.append(el('p','ns',e.nghe_si.slice(0,3).join(', ')+(e.nghe_si.length>3?' và '+(e.nghe_si.length-3)+' người nữa':'')));
     if(e.mien_phi)s.children[1].append(' ',el('span','mp','Miễn phí'));d.append(s);if(e.mo_ta)d.append(el('p','mt',e.mo_ta));phanDien(e,d);if(e.gia)d.append(el('p','','Giá: '+e.gia));if(e.gio&&!gioNgay(e))d.append(el('p','','Giờ: '+e.gio));
-    const g=el('p','lk');g.append(lien('Chỉ đường','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||e.dia_diem+', TP Hồ Chí Minh')));(e.nguon||[]).forEach(([a,u])=>web(u)&&g.append(lien('Nguồn: '+a,u)));d.append(g);ar.append(d);li.append(ar);return li};
+    const g=el('p','lk');if(!e.chua_ro_noi)g.append(lien('Chỉ đường','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||e.dia_diem+', TP Hồ Chí Minh')));(e.nguon||[]).forEach(([a,u])=>web(u)&&g.append(lien('Nguồn: '+a,u)));d.append(g);ar.append(d);li.append(ar);return li};
   if(c.chinh.length){const ul=el('ul','tomtat'),ms=c.chinh.map(dong);ul.append(...ms);k.append(ul);
     if(ms.length>7){ms.forEach((x,i)=>x.hidden=i>=5);const b=el('button','nut them','Xem thêm '+(ms.length-5)+' sự kiện');b.type='button';b.onclick=()=>{b.remove();ms.forEach(x=>x.hidden=false);ms[5].querySelector('summary').focus({preventScroll:true})};k.append(b)}}
   if(c.dai.length){const d=el('details','mo-dai'),ul=el('ul','tomtat');ul.append(...c.dai.map(dong));d.append(el('summary','',c.dai.length+' nơi đang mở dài ngày'),ul);k.append(d)}

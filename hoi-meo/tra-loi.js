@@ -7,8 +7,8 @@ const bo=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
 // Từ nối, bỏ qua khi tìm theo tên sự kiện
 const NOI=new Set('có gì không ko k hông nào ở tại đâu là và các những cho với đi chơi xem mình tôi em anh chị bạn mèo ơi ạ nhé nha vậy thì được muốn hỏi về của khi bao giờ mấy sự kiện lễ hội diễn ra tổ chức sài gòn tphcm tp hcm hồ chí minh thành phố ngày tháng hôm nay mai tối chiều sáng đêm cuối tuần này sau tới sắp vui hay hot đang trong một nơi chỗ khu biết thông tin giá vé miễn phí năm mới nhất gần đây giao thừa bắn quận tổ chức công bố lịch nên thứ bảy sáu hai ba tư chủ nhật mốt kia rồi nữa thế mở cửa xin cần thích đẹp nhiều ít sắp hiện tại bây giờ trưa show trung tâm nghệ sĩ hát bài ca'.split(' '));
 const NOI0=new Set([...NOI].map(bo));
-const SK=['sự kiện','lễ hội','có gì vui','có gì hay','có gì chơi','gì hot','diễn ra','concert','ca nhạc','âm nhạc','hòa nhạc','nhạc hội','liveshow','biểu diễn','triển lãm','pháo hoa','countdown','đếm ngược','hội chợ','hội sách','festival','workshop','nhãn hàng','chạy bộ','marathon','giải chạy','sân khấu','vở kịch','xem kịch','kịch nói','tổ chức gì','honda','coca','pepsi','heineken','tiger'];
-const LOAI=[['am-nhac',['concert','ca nhạc','âm nhạc','hòa nhạc','nhạc hội','liveshow','nhạc'],'âm nhạc'],['trien-lam',['triển lãm','hội sách','trưng bày'],'triển lãm, sách'],['san-khau',['sân khấu','vở kịch','xem kịch','kịch nói','!kịch','xiếc','múa rối'],'sân khấu, phim'],['the-thao',['thể thao','chạy bộ','marathon','giải chạy','bóng đá'],'thể thao'],['am-thuc',['ẩm thực','món ngon','lễ hội ăn uống'],'ẩm thực'],['mua-sam',['mua sắm','hội chợ','khuyến mãi','giảm giá'],'mua sắm'],['gia-dinh',['trẻ em','trẻ nhỏ','em bé','cho bé','các bé','bé đi','bé nhà','con nít','thiếu nhi','gia đình','trẻ con','với bé','với con','cho con','bọn trẻ'],'gia đình']];
+const SK=['sự kiện','lễ hội','có gì vui','có gì hay','có gì chơi','gì hot','diễn ra','concert','ca nhạc','âm nhạc','hòa nhạc','nhạc hội','liveshow','biểu diễn','triển lãm','pháo hoa','countdown','đếm ngược','hội chợ','hội sách','festival','workshop','nhãn hàng','chạy bộ','marathon','giải chạy','sân khấu','vở kịch','xem kịch','kịch nói','tổ chức gì','đoàn phim','ra mắt phim','premiere','cinetour','liên hoan phim','gặp diễn viên','honda','coca','pepsi','heineken','tiger'];
+const LOAI=[['am-nhac',['concert','ca nhạc','âm nhạc','hòa nhạc','nhạc hội','liveshow','nhạc'],'âm nhạc'],['trien-lam',['triển lãm','hội sách','trưng bày'],'triển lãm, sách'],['san-khau',['sân khấu','vở kịch','xem kịch','kịch nói','!kịch','xiếc','múa rối'],'sân khấu'],['the-thao',['thể thao','chạy bộ','marathon','giải chạy','bóng đá'],'thể thao'],['am-thuc',['ẩm thực','món ngon','lễ hội ăn uống'],'ẩm thực'],['mua-sam',['mua sắm','hội chợ','khuyến mãi','giảm giá'],'mua sắm'],['gia-dinh',['trẻ em','trẻ nhỏ','em bé','cho bé','các bé','bé đi','bé nhà','con nít','thiếu nhi','gia đình','trẻ con','với bé','với con','cho con','bọn trẻ'],'gia đình'],['phim',['gặp đoàn phim','đoàn phim','ra mắt phim','premiere','cinetour','liên hoan phim','gặp diễn viên'],'gặp đoàn phim, ra mắt phim']];
 const THICH={'mien-phi':['miễn phí','không tốn tiền','không mất tiền','free','0 đồng'],'kien-truc':['kiến trúc','sống ảo','chụp ảnh','chụp hình','check in','checkin'],'lich-su':['lịch sử','bảo tàng','di tích','chiến tranh'],'chua':['!chùa','đi chùa','chùa nào','ngôi chùa','chùa đẹp','nhà thờ','tâm linh','cầu duyên','cầu an'],'cho':['!chợ','đi chợ','chợ nào','khu chợ','mua sắm','mua quà','đặc sản'],'tre':LOAI[6][1],'toi':['chiều tối','buổi tối','ban đêm','về đêm','hoàng hôn','ngắm cảnh','hẹn hò','người yêu'],'bien':['!biển','đi biển','tắm biển','bãi biển','thiên nhiên','ngoài trời','!đảo','ra đảo','!rừng']};
 // Lễ hàng năm: id trong le-hoi.js và cách gọi thường gặp
 const LE={'tet':['tết','tết nguyên đán','tết âm','mùng 1 tết','đường hoa','tết ta'],'nguyen-tieu':['nguyên tiêu','rằm tháng giêng'],'khai-ha':['khai hạ','lăng ông'],'via-ngoc-hoang':['vía ngọc hoàng','vía trời'],'chua-ba-binh-duong':['lễ hội chùa bà bình dương','rước kiệu bà'],'dinh-co':['dinh cô'],'ao-dai':['áo dài'],'eid-fitr':['eid','ramadan'],'phuc-sinh':['phục sinh'],'gio-to':['giỗ tổ','hùng vương'],'via-ba':['vía bà'],'30-4':['30/4','1/5','giải phóng','thống nhất đất nước','quốc tế lao động'],'phat-dan':['phật đản'],'vu-lan':['vu lan'],'2-9':['2/9','quốc khánh'],'trung-thu':['trung thu','lồng đèn'],'nghinh-ong-can-gio':['nghinh ông'],'mariamman':['mariamman'],'phi-yen':['phi yến'],'noel':['noel','giáng sinh'],'gio-tran':['trần hưng đạo'],'gio-ta-quan':['tả quân','lê văn duyệt'],'trung-cuu':['trùng cửu','long sơn']};
@@ -85,13 +85,25 @@ const traMot=(cau,luc,bodau)=>{
 
   // ---- Bắt đầu chọn câu trả lời
   if(co('cảm ơn','cám ơn','thank','thanks','tạm biệt','bye'))return kq('chao','Không có chi! Đi chơi vui nhé, nhớ mang nước và áo mưa. Meo!',[],GOI);
+  // Trang không có tin tuyển dụng; chặn ở đây để không khớp nhầm tên người
+  if(co('việc làm','tuyển dụng','tìm việc'))return kq('khong-ro','Mèo không có tin việc làm. Mình chỉ rành địa điểm, sự kiện ở Sài Gòn và phim chiếu rạp thôi.',[],['Phim nào đang hot?','Hôm nay có gì vui?']);
 
   // Xu hướng: hỏi chung, hoặc gõ đủ tên một chủ đề đang hot
   const xh=(D.xu_huong?D.xu_huong.chu_de:[]).filter(x=>!x.den||so(x.den)>=nay),nghe=D.xu_huong?D.xu_huong.nghe_si.bang:[];
   const theXh=x=>({loai:'xh',ten:x.ten,dong:[x.vi_sao],nguon:(x.nguon||[])[0]}),XH=['Xem trang Top xu hướng','xu-huong/'],tuQ=new Set(q.trim().split(' '));
   if(D.xu_huong){
     if(!hoiSk&&!chu.length&&co('nghệ sĩ','ca sĩ','nghe nhiều','bài hát hot'))return kq('xu-huong','Nghệ sĩ Việt được nghe nhiều nhất tuần qua trên Spotify Việt Nam: '+nghe.slice(0,5).map(x=>x.ten).join(', ')+'.',nghe.slice(0,2).map(theXh),['Từ khóa đang hot','Cuối tuần có ca nhạc gì?'],XH);
-    if(co('xu hướng','hot trend','trending','trend','viral','từ khóa hot','đang hot','từ khóa đang hot','việc làm','tuyển dụng'))return kq('xu-huong',co('việc làm','tuyển dụng')?'Mục việc làm đang cần người nằm ở trang Top xu hướng nhé.':'Mọi người đang quan tâm:',co('việc làm','tuyển dụng')?[]:xh.slice(0,4).map(theXh),['Nghệ sĩ nào đang hot?','Hôm nay có gì vui?'],co('việc làm','tuyển dụng')?['Xem mục việc làm','xu-huong/#viec-lam']:XH);
+    // Phim chiếu rạp: hỏi tên một phim, phim sắp chiếu, hoặc hỏi chung
+    const P=D.xu_huong.phim;
+    if(P&&!hoiSk){
+      const so1=(x,n)=>x.toLocaleString('vi-VN',{maximumFractionDigits:n}),thu=x=>x.ngay_thu>=1000?so1(x.ngay_thu/1000,2)+' tỷ':so1(x.ngay_thu,0)+' triệu',np=dm(so(P.ngay));
+      const theP=x=>({loai:'xh',ten:x.ten,dong:[(x.viet?'Phim Việt. ':'')+x.loai,x.tom,x.tu?'Ra rạp '+dm(so(x.tu)):'Thu '+thu(x)+' ngày '+np+(x.tong?', tổng '+so1(x.tong,1)+' tỷ':'')],nguon:x.nguon[0]});
+      const XP=['Xem top phim chiếu rạp','xu-huong/#phim'],sap0=P.sap.filter(x=>so(x.tu)>=nay),sapTet=co('phim tết')?sap0.filter(x=>x.loai.includes('Phim Tết')):[],sap=sapTet.length?sapTet:sap0,GP=['Gặp đoàn phim ở đâu?','Phim sắp chiếu','Phim nào đang hot?'];
+      const f=[...P.chieu,...P.sap].filter(x=>[x.ten,x.ten.split(/[:–]/)[0]].some(c=>{const t=[...tu(c)];return(t.length>1||t[0].length>3)&&t.every(k=>tuQ.has(k))}));
+      if(f.length)return kq('phim','Phim này đây nhé:',f.slice(0,2).map(theP),GP,XP);
+      if(co('phim','phòng vé','chiếu rạp','!rạp'))return co('sắp chiếu','sắp ra','sắp tới','phim mới','khởi chiếu','phim tết','tháng sau','tuần sau')&&sap.length?kq('phim','Phim sắp ra rạp:',sap.slice(0,4).map(theP),[GP[0],GP[2]],XP):kq('phim','Mấy phim này đang bán vé tốt nhất, tính ngày '+np+':',P.chieu.slice(0,4).map(theP),GP.slice(0,2),XP);
+    }
+    if(co('xu hướng','hot trend','trending','trend','viral','từ khóa hot','đang hot','từ khóa đang hot'))return kq('xu-huong','Mọi người đang quan tâm:',xh.slice(0,4).map(theXh),['Phim nào đang hot?','Nghệ sĩ nào đang hot?','Hôm nay có gì vui?'],XH);
     const x=xh.find(x=>[x.ten,...x.tu_khoa].some(c=>{const t=[...tu(c)];return t.length>1&&t.every(k=>tuQ.has(k))}));
     if(x&&!hoiSk)return kq('xu-huong','Chuyện này đang được quan tâm:',[theXh(x)],['Từ khóa đang hot','Hôm nay có gì vui?'],XH);
   }
@@ -164,12 +176,12 @@ const traMot=(cau,luc,bodau)=>{
   if(kv||co('đi đâu','chơi gì','chơi ở đâu','địa điểm','chỗ nào','nên đi','gợi ý','du lịch'))
     return kq('goi-y','Mới tới lần đầu thì nên đi mấy nơi này trước:',(kv?D.dia.filter(p=>p.kv===kv).map(p=>p.id):['dinh-doc-lap','buu-dien','bach-dang','cu-chi']).slice(0,4).map(i=>theDia(DIA[i])),GOI,['Xem tất cả địa điểm','#dia-diem']);
   if(co('chào','xin chào','hello','hi','alo','hey','!mèo ơi','mèo là ai','bạn là ai','giúp gì','làm được gì'))
-    return kq('chao','Meo! Mình là robot Mèo Siêu Quậy. Bạn hỏi mình về địa điểm, giờ mở cửa, giá vé, lịch trình hoặc sự kiện ở Sài Gòn nhé.',[],GOI);
+    return kq('chao','Meo! Mình là robot Mèo Siêu Quậy. Bạn hỏi mình về địa điểm, giờ mở cửa, giá vé, lịch trình, sự kiện ở Sài Gòn hoặc phim đang chiếu nhé.',[],GOI);
 };
 return{hoi(cau,luc=Date.now()){
   cau=String(cau).slice(0,300);
   const dau=bo(thanh(cau))!==thanh(cau);
-  return(dau&&traMot(cau,luc,false))||traMot(cau,luc,true)||{y:'khong-ro',chu:'Câu này Mèo chưa biết trả lời. Mình chỉ rành địa điểm, giờ mở cửa, giá vé, lịch trình và sự kiện ở Sài Gòn thôi.',the:[],goi:['Hôm nay có gì vui?','Chỗ chơi miễn phí','Lịch trình một ngày','Đi metro thế nào?'],them:['Tìm câu này trên Google','https://www.google.com/search?q='+encodeURIComponent(cau+' TP Hồ Chí Minh')]};
+  return(dau&&traMot(cau,luc,false))||traMot(cau,luc,true)||{y:'khong-ro',chu:'Câu này Mèo chưa biết trả lời. Mình chỉ rành địa điểm, giờ mở cửa, giá vé, lịch trình, sự kiện ở Sài Gòn và phim chiếu rạp thôi.',the:[],goi:['Hôm nay có gì vui?','Chỗ chơi miễn phí','Lịch trình một ngày','Đi metro thế nào?'],them:['Tìm câu này trên Google','https://www.google.com/search?q='+encodeURIComponent(cau+' TP Hồ Chí Minh')]};
 }}};
 g.TraLoi={tao};
 if(typeof module!=='undefined')module.exports=g.TraLoi;
