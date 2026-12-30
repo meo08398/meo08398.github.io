@@ -24,14 +24,15 @@ const muc=(e,kieu)=>{
   const li=el('li','sk '+kieu+(e.a<=nay?' dang':'')),t=tach(Math.max(e.a,nay));
   if(kieu==='to')anh(e.anh,li);
   const o=el('div','o');
-  if(e.a<=nay&&e.b>nay){o.append(el('small','','đến'),el('b','',tach(e.b).d),el('small','','tháng '+tach(e.b).m))}
+  if(e.a<=nay&&e.chua_ro_den)o.append(el('small','','đang'),el('b','','mở'),el('small','','cửa'));
+  else if(e.a<=nay&&e.b>nay){o.append(el('small','','đến'),el('b','',tach(e.b).d),el('small','','tháng '+tach(e.b).m))}
   else o.append(el('small','',e.a<=nay?'Hôm nay':THU[t.w]),el('b','',t.d),el('small','','tháng '+t.m));
   const n=el('div','nd');
   const tag=el('p','tag');tag.append(el('span','tt',nhan(e.a,e.b)),el('span','',LOAI[e.loai]||'Sự kiện'));if(e.mien_phi)tag.append(el('span','mp','Miễn phí'));
   if(e.nhan_hang)tag.append(el('span','','Tổ chức: '+e.nhan_hang));
   if(e.trang_thai==='doi')tag.append(el('span','bao','Đã đổi lịch'));
   n.append(tag,el('h3','',e.ten));
-  const g=el('p','khi',khoang(e.a,e.b)+(e.gio?' · '+e.gio:''));
+  const g=el('p','khi',(e.chua_ro_den?'Từ '+dmy(e.a):khoang(e.a,e.b))+(e.gio?' · '+e.gio:''));
   n.append(g,el('p','noi',e.dia_diem));
   if(e.gia)n.append(el('p','gia','Giá: '+e.gia));
   if(e.mo_ta)n.append(el('p','mt',e.mo_ta));
