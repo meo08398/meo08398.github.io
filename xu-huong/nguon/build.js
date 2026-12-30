@@ -43,23 +43,22 @@ for(const x of[...d.phim.chieu,...d.phim.sap]){ktNguon(x.ten,x.nguon);if(!x.loai
 for(const x of d.phim.chieu){if(!(x.ngay_thu>0))bao(x.ten+': ngay_thu là số triệu đồng');if(x.tong!=null&&!(x.tong*1000>=x.ngay_thu))bao(x.ten+': tong là số tỷ đồng, không nhỏ hơn doanh thu một ngày')}
 if(d.phim.chieu.some((x,i,a)=>i&&a[i-1].ngay_thu<x.ngay_thu))bao('phim.chieu phải xếp theo ngay_thu giảm dần');
 if(d.phim.sap.some((x,i,a)=>!ngay(x.tu)||i&&a[i-1].tu>x.tu))bao('phim.sap: tu là ngày khởi chiếu, xếp theo ngày');
-for(const x of d.phim.premiere){ktNguon('premiere '+x.ten,x.nguon);if(!ngay(x.ngay)||x.ngay>d.cap_nhat.slice(0,10))bao('premiere '+x.ten+': ngay là ngày đã diễn ra');if(!x.noi||!x.tom||x.tom.length>160)bao('premiere '+x.ten+': thiếu noi, hoặc tom không đúng 1–160 ký tự');if(!Array.isArray(x.khach)||!x.khach.length||x.khach.length>6)bao('premiere '+x.ten+': cần 1–6 khach')}
-if(d.phim.premiere.some((x,i,a)=>i&&a[i-1].ngay<x.ngay))bao('phim.premiere xếp mới nhất trước');
 // Sáu mục cố định: tin, trend, bai_hat, fan, show, mon
 const dai=(x,k,n)=>{if(!x[k]||x[k].length>n)bao((x.ten||'?')+`: ${k} cần 1–${n} ký tự`)},giam=(xs,k,t)=>{if(xs.some((x,i)=>i&&xs[i-1][k]<x[k]))bao(t+' phải xếp theo '+k+' giảm dần')},nay10=d.cap_nhat.slice(0,10);
 if(d.tin.length<5||d.tin.length>7)bao('tin cần 5–7 mục');for(const x of d.tin){dai(x,'nhom',20);dai(x,'ten',70);dai(x,'ngan',32);dai(x,'tom',170);ktNguon(x.ten,x.nguon);if(!ngay(x.ngay)||x.ngay>nay10)bao(x.ten+': ngay sai');if(x.anh&&!ANH[x.anh])bao(x.ten+': không có ảnh')}
 for(const x of d.trend.bang){dai(x,'tren',30);dai(x,'tom',170);dai(x,'cach',170)}for(const x of d.trend.cau){dai(x,'y',110);ktNguon(x.ten,x.nguon)}
 for(const x of d.trend.nen_tang){dai(x,'moc',70);ktNguon(x.ten,[x.nguon]);if(x.bang.length<3||x.bang.length>5||x.bang.some((y,i,a)=>y.length!==3||!(y[1]>0)||i&&a[i-1][1]<y[1]))bao(x.ten+': bang cần 3–5 dòng [tên, số, chữ], số giảm dần')}
 if(d.bai_hat.bang.length!==10)bao('bai_hat.bang cần đúng 10 bài');giam(d.bai_hat.bang,'luot','bai_hat.bang');ktNguon('bai_hat',[d.bai_hat.nguon,d.bai_hat.youtube.nguon]);if(!ngay(d.bai_hat.den_ngay)||isNaN(Date.parse(d.bai_hat.youtube.luc)))bao('bai_hat: ngày sai');for(const x of[...d.bai_hat.bang,...d.bai_hat.youtube.bang])dai(x,'ai',40);
-for(const x of d.fan.bang){dai(x,'danh',32);dai(x,'tom',170);ktNguon(x.ten,x.nguon)}ktNguon('fan.dan_dau',[d.fan.dan_dau.nguon]);if(!ngay(d.fan.dan_dau.ngay)||!ngay(d.fan.dan_dau.den))bao('fan.dan_dau: ngày sai');
+for(const x of d.fan.bang){if(x.den&&!ngay(x.den))bao(x.ten+': den sai');dai(x,'danh',32);dai(x,'tom',170);ktNguon(x.ten,x.nguon)}ktNguon('fan.dan_dau',[d.fan.dan_dau.nguon]);if(!ngay(d.fan.dan_dau.ngay)||!ngay(d.fan.dan_dau.den))bao('fan.dan_dau: ngày sai');
 if(!/^\d{4}-\d\d$/.test(d.show.thang)||d.show.thang>=d.cap_nhat.slice(0,7))bao('show.thang là tháng đã trọn');if(d.show.bang.length!==10)bao('show.bang cần đúng 10 show');giam(d.show.bang,'diem','show.bang');ktNguon('show',[d.show.nguon]);for(const x of d.show.dang_chieu){dai(x,'khi',20);dai(x,'tom',130);ktNguon(x.ten,x.nguon);if(x.den&&!ngay(x.den))bao(x.ten+': den sai')}
 for(const x of d.mon){dai(x,'mon',40);dai(x,'dc',70);dai(x,'gia',40);dai(x,'tom',170);ktNguon(x.ten,x.nguon);if(!HINH[x.hinh])bao(x.ten+': hinh là một trong '+Object.keys(HINH))}
+for(const x of[...d.chu_de,...d.su_kien,...d.fan.bang,...d.fan.binh_chon,...d.show.dang_chieu])if(x.den&&x.den<nay10)bao(x.ten+': đã qua ngày, xóa khỏi danh sách');for(const x of d.phim.sap)if(x.tu<nay10)bao(x.ten+': đã ra rạp, bỏ khỏi phim.sap');
 if(loi.length){console.error(loi.join('\n'));process.exit(1)}
 
 // --- Tạo trang
 const vn=(x,n)=>x.toLocaleString('vi-VN',n==null?{}:{maximumFractionDigits:n}),dm=x=>+x.slice(8)+'/'+ +x.slice(5,7),khoang=x=>x.tu===x.den?dm(x.tu):`${dm(x.tu)} – ${dm(x.den)}`;
 const c=d.cap_nhat,luc=`${c.slice(11,16)} ngày ${dm(c.slice(0,10))}/${c.slice(0,4)}`;
-const them=(x,n)=>new Date(Date.parse(x)+n*864e5).toISOString().slice(0,10); // premiere cũ quá 45 ngày thì tự ẩn
+const them=(x,n)=>new Date(Date.parse(x)+n*864e5).toISOString().slice(0,10);
 const nguon=n=>n?`<p class="lk">${n.map(([a,u])=>`<a href="${e(u)}" target="_blank" rel="noopener">Nguồn: ${e(a)}</a>`).join('')}</p>`:'';
 const den=x=>x.den?` data-den="${x.den}"`:'',cot=(x,max)=>`<span class="vach"><i style="width:${(x/max*100).toFixed(1)}%"></i></span>`;
 const svg=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
@@ -78,7 +77,6 @@ const ngheSi=x=>`<li class="muc"><div class="ai"><h3>${e(x.ten)}</h3>${cot(x.luo
 const nguoi=x=>`<li class="muc"><h3>${e(x.ten)}</h3><p class="so"><b>${vn(x.diem)}</b> điểm</p><p>${e(x.vi_sao)}</p>${nguon(x.nguon)}</li>`;
 const phim=x=>`<li class="muc"><div class="ai"><h3>${e(x.ten)}</h3>${cot(x.ngay_thu,mP)}<p class="so"><b>${tien(x.ngay_thu)}</b> trong ngày${x.tong?`, tổng ${vn(x.tong,1)} tỷ`:''}</p></div><div class="nd"><p class="loai">${x.viet?'<b>Phim Việt</b>':''}${e(x.loai)}</p><p>${e(x.tom)}</p>${nguon(x.nguon)}</div></li>`;
 const suKien=x=>`<li class="muc"${den(x)}><p class="khi">${khoang(x)}${x.mien_phi?'<span>Miễn phí</span>':''}${x.nhan?`<span class="do">${e(x.nhan)}</span>`:''}</p><h3>${e(x.ten)}</h3><p class="noi">${e(x.noi)}</p><p>${e(x.vi_sao)}</p>${nguon(x.nguon)}</li>`;
-const premiere=x=>`<li class="muc" data-den="${them(x.ngay,45)}"><p class="khi">${dm(x.ngay)}</p><h3>${e(x.ten)}</h3><p class="noi">${e(x.noi)}</p><p class="khach"><span>Khách mời:</span> ${x.khach.map(e).join(', ')}</p><p>${e(x.tom)}</p>${nguon(x.nguon)}</li>`;
 const show=x=>`<li class="muc"><div class="ai"><h3>${e(x.ten)}</h3>${cot(x.diem,mS)}<p class="so"><b>${vn(x.diem)}</b> điểm</p></div><div class="nd">${x.ghi?`<p>${e(x.ghi)}</p>`:''}</div></li>`;
 // Tin quá 10 ngày thì tự ẩn. Tin đầu có ảnh, nằm lớn
 const tin=(x,i)=>{const a=!i&&ANH[x.anh];return`<li class="muc${a?' lon':''}" data-den="${them(x.ngay,10)}">${a?`<img src="${g(a[0].slice(3))}" width="${a[1]}" height="${a[2]}" alt="${e(a[3])}" loading="lazy">`:''}<div><p class="nhom"><b>${e(x.nhom)}</b> ${dm(x.ngay)}</p><h3>${e(x.ten)}</h3><p>${e(x.tom)}</p>${nguon(x.nguon)}</div></li>`};
@@ -107,7 +105,7 @@ fs.writeFileSync('xu-huong/index.html',`<!DOCTYPE html>
 <div class="yt-khoi"><h3 class="phu-de">MV đang lên trên YouTube</h3><p class="lead">Thứ hạng trong mọi video thịnh hành ở Việt Nam, lúc ${gio(BH.youtube.luc)}.</p><ul class="mv">${BH.youtube.bang.map(x=>`<li class="muc"><b>${x.hang}</b><div><h3>${e(x.ten)}</h3><p>${e(x.ai)}</p></div></li>`).join('')}</ul>${nguon([BH.youtube.nguon])}</div></div></div></section>
 <section id="nghe-si"><div class="in"><h2>Nghệ sĩ Việt được nghe nhiều nhất</h2><p class="lead">Cộng lượt nghe 7 ngày của mọi bài trên Spotify Việt Nam, tính tới ${dm(N.den_ngay)}.</p>
 ${xep(N.bang,5,'ns',ngheSi,'nghệ sĩ')}<p class="lk"><a href="${N.nguon[1]}" target="_blank" rel="noopener">Nguồn lượt nghe: ${e(N.nguon[0])}</a></p></div></section>
-<section id="fan" class="xam"><div class="in"><h2>Ca sĩ được fan quan tâm</h2><p class="lead">${e(FA.gioi_thieu)}</p><ul class="fan">${FA.bang.map(x=>`<li class="muc"><p class="danh">${e(x.danh)}</p><h3>${e(x.ten)}</h3><p>${e(x.tom)}</p>${nguon(x.nguon)}</li>`).join('')}</ul>
+<section id="fan" class="xam"><div class="in"><h2>Ca sĩ được fan quan tâm</h2><p class="lead">${e(FA.gioi_thieu)}</p><ul class="fan">${FA.bang.map(x=>`<li class="muc"${den(x)}><p class="danh">${e(x.danh)}</p><h3>${e(x.ten)}</h3><p>${e(x.tom)}</p>${nguon(x.nguon)}</li>`).join('')}</ul>
 <div class="dd"${den(FA.dan_dau)}><h3 class="phu-de">${e(FA.dan_dau.ten)}</h3><p class="lead">Thứ tự theo phiếu bầu, tính tới ${dm(FA.dan_dau.ngay)}.</p><div class="dd-bang">${FA.dan_dau.bang.map(([a,xs])=>`<div><h4>${e(a)}</h4><ol>${xs.map(x=>`<li>${e(x)}</li>`).join('')}</ol></div>`).join('')}</div>${nguon([FA.dan_dau.nguon])}</div>
 <div class="bc-khoi"><h3 class="phu-de">Đang được bình chọn</h3><ul class="bc">${FA.binh_chon.map(x=>`<li class="muc"${den(x)}><h3>${e(x.ten)}</h3><p class="khi">${e(x.han)}</p><p>${e(x.tom)}</p>${nguon(x.nguon)}</li>`).join('')}</ul></div></div></section>
 <section id="nguoi"><div class="in"><h2>Người được bàn luận nhiều nhất</h2><p class="lead">Bảng tháng ${+NG.thang.slice(5)}/${NG.thang.slice(0,4)}, xếp theo điểm thảo luận do ${e(NG.nguon[0])} chấm.</p>
@@ -117,7 +115,6 @@ ${xep(SH.bang,5,'ns',show,'show')}${nguon([SH.nguon])}
 <div class="dc-khoi"><h3 class="phu-de">Đang xem gì lúc này</h3><ul class="sk-ds ba">${SH.dang_chieu.map(x=>`<li class="muc"${den(x)}><p class="khi">${e(x.khi)}</p><h3>${e(x.ten)}</h3><p class="noi">${e(x.noi)}</p><p>${e(x.tom)}</p>${nguon(x.nguon)}</li>`).join('')}</ul></div></div></section>
 <section id="phim"><div class="in"><h2>Top phim chiếu rạp</h2><p class="lead">Xếp theo tiền vé cả nước trong ngày ${dm(P.ngay)}, MoMo ước tính.</p>
 ${xep(P.chieu,5,'ns',phim,'phim')}<p class="lk"><a href="${e(P.nguon[1])}" target="_blank" rel="noopener">Nguồn doanh thu: ${e(P.nguon[0])}</a></p>
-<div class="pre-khoi"><h3 class="phu-de">Premiere vừa diễn ra ở TP.HCM</h3>${xep(P.premiere,3,'sk-ds ba',premiere,'buổi','ul')}</div>
 <div class="sap-khoi"><h3 class="phu-de">Sắp ra rạp</h3><ul class="sk-ds">${P.sap.map(x=>`<li class="muc" data-den="${x.tu}"><p class="khi">${dm(x.tu)}${x.viet?'<span>Phim Việt</span>':''}</p><h3>${e(x.ten)}</h3><p class="noi">${e(x.loai)}</p><p>${e(x.tom)}</p>${nguon(x.nguon)}</li>`).join('')}</ul></div><p class="nuts"><a class="nut" href="../su-kien/?loai=ra-mat#sap-toi">Xem premiere sắp tới</a></p></div></section>
 <section id="mon" class="xam"><div class="in"><h2>Món và quán hot ở TP.HCM</h2><ul class="mon">${d.mon.map(quan).join('')}</ul></div></section>
 <section id="su-kien"><div class="in"><h2>Sự kiện đang được chờ đợi</h2>

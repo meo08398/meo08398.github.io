@@ -4,7 +4,7 @@ const nay=new Date(Date.now()+7*36e5).toISOString().slice(0,10);
 document.querySelectorAll('[data-den]').forEach(x=>x.hidden=x.dataset.den<nay);
 const con=x=>!!x.querySelector('li.muc:not([hidden])');
 document.querySelector('#het-sk').hidden=con(document.querySelector('#su-kien'));
-for(const x of document.querySelectorAll('#tin,.bc-khoi,.sap-khoi,.pre-khoi,.dc-khoi'))x.hidden=!con(x);
+for(const x of document.querySelectorAll('#tin,.bc-khoi,.sap-khoi,.dc-khoi'))x.hidden=!con(x);
 // Các mục đầu đã hết hạn thì mở luôn phần Xem thêm, hoặc bỏ nút khi phần đó cũng trống
 for(const x of document.querySelectorAll('.them')){if(!con(x))x.hidden=true;else if(!con(x.previousElementSibling))x.open=true}
 const ml=document.querySelector('.ml .in'),links=[...document.querySelectorAll('nav a[href^="#"]:not(.ten),.ml a')];

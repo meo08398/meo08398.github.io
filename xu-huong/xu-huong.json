@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-30T18:47:00+07:00",
+ "cap_nhat": "2026-12-30T18:50:00+07:00",
  "chu_de": [
   {
    "ten": "Pháo hoa đêm 31/12 ở TP.HCM",
@@ -182,7 +182,7 @@
    "nhom": "Bóng đá",
    "ten": "Man City bị Everton cầm hòa 0-0",
    "ngan": "Man City hòa Everton",
-   "tom": "Man City vẫn kém Arsenal 3 điểm ở Ngoại hạng Anh. Trận này được tìm nhiều nhất trên Google sáng nay.",
+   "tom": "Man City vẫn kém Arsenal 3 điểm ở Ngoại hạng Anh. Trận này có hơn 50.000 lượt tìm trên Google.",
    "nguon": [
     [
      "VnExpress",
@@ -416,7 +416,7 @@
     "ten": "Seven",
     "ai": "Jung Kook, Latto",
     "luot": 1156956,
-    "ghi": "Hơn ba năm chưa rời bảng"
+    "ghi": "Hơn ba năm trong bảng"
    },
    {
     "ten": "Tìm Em",
@@ -444,7 +444,7 @@
     "ten": "dự báo thời tiết hôm nay mưa",
     "ai": "GREY D",
     "luot": 804161,
-    "ghi": "Hơn bốn năm chưa rời bảng"
+    "ghi": "Hơn bốn năm trong bảng"
    },
    {
     "ten": "Love is Blind",
@@ -722,7 +722,8 @@
       "Tuổi Trẻ",
       "https://tuoitre.vn/quang-hung-masterd-to-chuc-fancon-dau-tien-trong-su-nghiep-100261128121248419.htm"
      ]
-    ]
+    ],
+    "den": "2027-01-09"
    }
   ],
   "dan_dau": {
@@ -1265,146 +1266,6 @@
      [
       "Trang phim Em",
       "https://phimem.com/"
-     ]
-    ]
-   }
-  ],
-  "premiere": [
-   {
-    "ten": "Trên Con Đường Mới",
-    "ngay": "2026-12-29",
-    "noi": "CGV Vạn Hạnh Mall",
-    "khach": [
-     "Quang Lê",
-     "Hoa hậu Ngọc Châu",
-     "Thái Công"
-    ],
-    "tom": "Trần Bảo Sơn đi thảm đỏ cùng dàn diễn viên hai miền, có Doãn Quốc Đam, Quang Sự. Hàng trăm khán giả tới xem.",
-    "nguon": [
-     [
-      "Ngôi Sao",
-      "https://ngoisao.vnexpress.net/con-gai-18-tuoi-cua-truong-ngoc-anh-hiem-hoi-xuat-hien-5161657.html"
-     ],
-     [
-      "CineLink",
-      "https://cinelink.vn/tin-tuc/khong-khi-ra-mat-tren-con-duong-moi-tro-nen-nong-hon-bao-gio-het-tai-van-hanh-mall"
-     ]
-    ]
-   },
-   {
-    "ten": "Độc Phụ",
-    "ngay": "2026-12-29",
-    "noi": "TP.HCM",
-    "khach": [
-     "Kỳ Duyên",
-     "Tóc Tiên",
-     "Thiên Ân"
-    ],
-    "tom": "Phim Thái có Kỳ Duyên đóng một vai, còn Tóc Tiên lồng tiếng cho Mai Davika.",
-    "nguon": [
-     [
-      "VnExpress",
-      "https://vnexpress.net/hoa-hau-ky-duyen-dong-phim-18-cung-my-nhan-thai-lan-5161751.html"
-     ],
-     [
-      "Hoa Học Trò",
-      "https://hoahoctro.tienphong.vn/toc-tien-gap-kho-khi-long-tieng-doc-phu-goi-canh-cua-ky-duyen-la-chan-dong-post1907528.tpo"
-     ],
-     [
-      "Kenh14",
-      "https://kenh14.vn/viral-khap-mxh-canh-ky-duyen-khoa-moi-my-nhan-hang-s-thien-an-tuc-toc-dan-truoc-1-dieu-215261229163547498.chn"
-     ]
-    ]
-   },
-   {
-    "ten": "Huyết Thống",
-    "ngay": "2026-12-21",
-    "noi": "TP.HCM",
-    "khach": [
-     "Tuấn Trần",
-     "Hiếu Nguyễn",
-     "Quốc Thuận"
-    ],
-    "tom": "Đồng nghiệp tới ủng hộ Quang Tuấn, Quách Ngọc Ngoan và Lan Phương.",
-    "nguon": [
-     [
-      "Tiền Phong",
-      "https://tienphong.vn/ca-showbiz-den-xem-quang-tuan-doi-dau-quach-ngoc-ngoan-post1905174.tpo"
-     ],
-     [
-      "Eva",
-      "https://eva.vn/lang-sao/quach-ngoc-ngoan-tuyen-bo-tim-chong-moi-cho-lan-phuong-con-hua-chi-toan-bo-tien-neu-phim-dat-200-ty-c20a693009.html"
-     ]
-    ]
-   },
-   {
-    "ten": "Phi Vụ Bông Tuyết Vàng",
-    "ngay": "2026-12-08",
-    "noi": "TP.HCM",
-    "khach": [
-     "Gil Lê",
-     "Xoài Non",
-     "Kiều Minh Tuấn",
-     "Trương Quỳnh Anh",
-     "Ưng Hoàng Phúc"
-    ],
-    "tom": "Phim đầu tay của nhạc sĩ Dương Khắc Linh, có Steven Nguyễn và Vân Trang.",
-    "nguon": [
-     [
-      "aFamily",
-      "https://afamily.vn/dan-sao-viet-do-bo-tham-do-phi-vu-bong-tuyet-vang-chuc-mung-duong-khac-linh-ra-mat-phim-dau-tay-236261209144059649.chn"
-     ],
-     [
-      "Kenh14",
-      "https://kenh14.vn/cap-tinh-cu-vbiz-hoi-ngo-chan-dong-tren-tham-do-khong-1-giay-dung-cham-ma-netizen-van-ran-ran-quay-lai-di-215261208214126985.chn"
-     ]
-    ]
-   },
-   {
-    "ten": "Con Mắt Thứ Ba",
-    "ngay": "2026-11-30",
-    "noi": "TP.HCM",
-    "khach": [
-     "Minh Hằng",
-     "Kỳ Duyên",
-     "Thiên Ân",
-     "Ngô Kiến Huy",
-     "Gil Lê",
-     "Phạm Quỳnh Anh"
-    ],
-    "tom": "Dàn diễn viên diễn lại màn trao trả cô dâu trong phim cho khách xem.",
-    "nguon": [
-     [
-      "CafeF",
-      "https://cafef.vn/nua-showbiz-do-bo-tham-do-con-mat-thu-ba-xoai-non-gil-le-phat-duong-ngot-lim-dj-mie-dep-nhu-tien-18826120109291054.chn"
-     ],
-     [
-      "Bazaar",
-      "https://bazaarvietnam.vn/tham-do-cong-chieu-phim-con-mat-thu-ba/"
-     ]
-    ]
-   },
-   {
-    "ten": "Mẹ Mìn",
-    "ngay": "2026-11-25",
-    "noi": "Vạn Hạnh Mall",
-    "khach": [
-     "Đông Nhi",
-     "Quyền Linh",
-     "Midu",
-     "Lương Thùy Linh",
-     "Trang Pháp",
-     "Hoàng Yến Chibi"
-    ],
-    "tom": "Minh Hằng đóng chính, nhiều nghệ sĩ tới chúc mừng dù phim dời lịch chiếu phút chót.",
-    "nguon": [
-     [
-      "Thế giới điện ảnh",
-      "https://thegioidienanh.vn/vuot-qua-song-gio-doi-lich-chieu-phut-chot-tham-do-ra-mat-phim-me-min-giao-keo-voi-quy-van-bung-no-suc-nong-90895.html"
-     ],
-     [
-      "VnExpress",
-      "https://vnexpress.net/dan-my-nhan-di-xem-phim-18-me-min-5148994.html"
      ]
     ]
    }

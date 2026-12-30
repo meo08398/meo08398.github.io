@@ -71,8 +71,9 @@ Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, ra-mat, ph
 - `phim`: phim chiếu rạp. `ngay` là ngày của số liệu, luôn lấy ngày gần nhất đã trọn, không lấy hôm nay vì số còn đang chạy. Nguồn: momo.vn/cinema/doanh-thu, chọn đúng ngày rồi chép
   - `chieu`: 5–10 phim, xếp theo `ngay_thu` (doanh thu ngày đó, triệu đồng). `tong` là tổng doanh thu (tỷ đồng), không có thì bỏ. Không tính buổi phát concert. `loai` ghi thể loại, độ tuổi, thời lượng; nguồn ghi độ tuổi khác nhau thì bỏ độ tuổi. `tom` dưới 160 ký tự, không lộ kết phim. `viet`: true với phim Việt
   - `sap`: phim sắp ra rạp, `tu` là ngày khởi chiếu, qua ngày đó thì tự ẩn. Phim vừa ra rạp thì chuyển sang `chieu`
-  - `premiere`: các buổi ra mắt phim đã diễn ra ở TP.HCM trong khoảng một tháng, mới nhất trước, quá 45 ngày tự ẩn. `khach` là 1–6 khách nổi tiếng được báo nêu tên có mặt, không ghi diễn viên của phim trừ khi nguồn nói tới dự. Premiere trong `su-kien.json` qua ngày thì tìm bài tường thuật rồi chuyển vào đây
+  - Premiere chỉ ghi buổi sắp tới, ở `su-kien.json` với `loai: ra-mat`. Buổi đã qua thì bỏ, không lập danh sách nhìn lại
   - Không dùng áp phích hay ảnh cắt từ phim vì chưa có giấy phép
+- Trang chỉ có chuyện đang và sắp diễn ra. Mọi mục có ngày (sự kiện, bình chọn, phim sắp ra rạp, premiere, buổi gặp fan) phải có `den` hoặc `tu` để tự ẩn khi qua ngày, và lệnh build báo lỗi nếu còn mục đã qua. Bảng xếp hạng và tin của kỳ mới nhất thì giữ. Quy tắc này áp dụng cho cả trang sự kiện
 - Không ghi năm trong tên trang. Không đăng tin đồn đời tư, tai nạn, vụ án
 
 ## Trang bí quyết xây kênh (`bi-quyet/`)

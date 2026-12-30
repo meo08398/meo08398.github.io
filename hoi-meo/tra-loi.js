@@ -97,7 +97,7 @@ const traMot=(cau,luc,bodau)=>{
     if(NG&&!hoiSk&&co('bàn luận','bàn tán','được nhắc','nhắc tới nhiều','nhắc nhiều','thảo luận nhiều','người nổi tiếng','kol','influencer'))return kq('xu-huong','Người được bàn luận nhiều nhất tháng '+ +NG.thang.slice(5)+' theo '+NG.nguon[0]+': '+NG.bang.map(x=>x.ten).join(', ')+'.',NG.bang.slice(0,3).map(theXh),['Từ khóa đang hot','Nghệ sĩ nào đang hot?'],['Xem lý do từng người','xu-huong/#nguoi']);
     // Sáu mục cố định của trang xu hướng
     const X=D.xu_huong,the6=(t,...dong)=>({loai:'xh',ten:t.ten,dong:dong.filter(Boolean),nguon:(t.nguon||[])[0]}),toi=(chu,id)=>[chu,'xu-huong/#'+id],GX=['Bài hát nào đang hot?','Trend nào đang hot?','Quán nào đang hot?'];
-    if(!hoiSk&&co('fan quan tâm','fandom','fan bầu','được bình chọn','fan yêu thích'))return kq('xu-huong','Ca sĩ được fan bầu chọn nhiều: '+X.fan.bang.map(x=>x.ten).join(', ')+'.',X.fan.bang.slice(0,3).map(x=>the6(x,x.danh,x.tom)),GX,toi('Xem ca sĩ được fan quan tâm','fan'));
+    if(!hoiSk&&co('fan quan tâm','fandom','fan bầu','được bình chọn','fan yêu thích'))return kq('xu-huong','Ca sĩ được fan bầu chọn nhiều: '+X.fan.bang.map(x=>x.ten).join(', ')+'.',X.fan.bang.filter(x=>!x.den||so(x.den)>=nay).slice(0,3).map(x=>the6(x,x.danh,x.tom)),GX,toi('Xem ca sĩ được fan quan tâm','fan'));
     if(co('bài hát','bài nào','nhạc hot','nhạc trend','nghe bài','nhạc gì hot','mv'))return kq('xu-huong','Bài hát nghe nhiều nhất tuần qua trên Spotify Việt Nam: '+X.bai_hat.bang.slice(0,5).map((x,i)=>(i+1)+'. '+x.ten+' ('+x.ai+')').join('; ')+'.',[],['Nghệ sĩ nào đang hot?',...GX.slice(1)],toi('Xem đủ 10 bài','bai-hat'));
     if(co('tin nổi bật','tin tức','tin hot','tin mới','có tin gì','đọc tin'))return kq('xu-huong','Tin được đọc nhiều:',X.tin.slice(0,4).map(x=>the6(x,x.tom)),GX,toi('Xem mọi tin nổi bật','tin'));
     if(!hoiSk&&co('quán hot','món hot','quán nào','quán ăn','quán ngon','ăn gì','món ngon','đồ ăn','ăn ở đâu','trà sữa','cà phê','cafe','bánh mì','burger','bánh tằm','quán nước','món gì')&&!dia.length){const m=X.mon.filter(x=>[...tu(x.mon)].some(k=>k.length>2&&!['nước','món','nuoc','mon'].includes(k)&&tuQ.has(k)));return kq('an-uong',m.length?'Quán này đang hot nè:':'Mấy quán đang hot ở TP.HCM:',(m.length?m:X.mon).slice(0,4).map(x=>({...the6(x,x.mon+', '+x.gia,x.dc,x.gio?'Giờ: '+x.gio:'',x.tom),duong:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.ten+', '+x.dc+', TP Hồ Chí Minh')})),['Cuối tuần có gì vui?',...GX.slice(0,2)],toi('Xem món và quán hot','mon'))}
@@ -106,11 +106,10 @@ const traMot=(cau,luc,bodau)=>{
     if(!hoiSk&&!chu.length&&co('nghệ sĩ','ca sĩ','nghe nhiều','bài hát hot'))return kq('xu-huong','Nghệ sĩ Việt được nghe nhiều nhất tuần qua trên Spotify Việt Nam: '+nghe.slice(0,5).map(x=>x.ten).join(', ')+'.',nghe.slice(0,2).map(theXh),['Từ khóa đang hot','Cuối tuần có ca nhạc gì?'],XH);
     // Phim chiếu rạp: hỏi tên một phim, phim sắp chiếu, hoặc hỏi chung
     const P=D.xu_huong.phim;
-    // Premiere: buổi sắp tới lấy ở trang sự kiện (không giới hạn 10 ngày), rồi tới các buổi vừa diễn ra
+    // Premiere: chỉ nói các buổi sắp tới, lấy ở trang sự kiện (không giới hạn 10 ngày)
     if(P&&co('premiere','thảm đỏ','ra mắt phim','buổi công chiếu')){
-      const toi=sk.filter(e=>e.loai==='ra-mat'&&e.b>=nay).sort((a,b)=>a.a-b.a),qua=P.premiere.map(x=>({loai:'xh',ten:x.ten,dong:[dm(so(x.ngay))+', '+x.noi,'Khách mời: '+x.khach.join(', '),x.tom],nguon:x.nguon[0]}));
-      const dung=[...toi.map(e=>[e.ten.replace(/^.*“|”.*$/g,''),theSk(e)]),...qua.map(x=>[x.ten,x])].filter(([t])=>[...tu(t)].every(k=>tuQ.has(k))).map(x=>x[1]);
-      return kq('phim',dung.length?'Buổi ra mắt phim này đây nhé:':toi.length?'Sắp tới có '+toi.length+' buổi premiere đã công bố ngày. Kèm theo là các buổi vừa diễn ra:':'Chưa có premiere sắp tới nào công bố ngày. Đây là các buổi vừa diễn ra:',(dung.length?dung:[...toi.map(theSk),...qua]).slice(0,4),['Phim nào đang hot?','Phim sắp chiếu'],['Xem các buổi premiere','xu-huong/#phim']);
+      const toi=sk.filter(e=>e.loai==='ra-mat'&&e.b>=nay).sort((a,b)=>a.a-b.a),dung=toi.filter(e=>[...tu(e.ten.replace(/^.*“|”.*$/g,''))].every(k=>tuQ.has(k)));
+      return kq('phim',dung.length?'Buổi ra mắt phim này đây nhé:':toi.length?'Sắp tới có '+toi.length+' buổi premiere đã công bố ngày:':'Chưa có premiere sắp tới nào công bố ngày.',(dung.length?dung:toi).slice(0,4).map(theSk),['Phim nào đang hot?','Phim sắp chiếu'],['Xem các buổi premiere','su-kien/?loai=ra-mat#sap-toi']);
     }
     if(P&&!hoiSk){
       const so1=(x,n)=>x.toLocaleString('vi-VN',{maximumFractionDigits:n}),thu=x=>x.ngay_thu>=1000?so1(x.ngay_thu/1000,2)+' tỷ':so1(x.ngay_thu,0)+' triệu',np=dm(so(P.ngay));
