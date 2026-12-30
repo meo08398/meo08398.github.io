@@ -2,15 +2,15 @@
 // Phần đầu (HuyChuong) chạy được trong Node để kiểm tra. Hình vẽ đều tự vẽ theo Mèo Siêu Quậy, không lấy từ trò chơi nào.
 (g=>{
 const dem=(ds,n)=>ds.filter(x=>x.nhan.includes(n)).length;
-// Mỗi huy chương có ba sao, moc là số cần đạt cho từng sao. Sửa ở đây thì chạy lại node ho-chieu/nguon/build.js
+// Mỗi huy chương có ba sao, moc là số cần đạt cho từng sao, dieu là điều kiện (Việt, Anh, Anh khi n là 1). Sửa ở đây thì chạy lại node ho-chieu/nguon/build.js
 const HC=[
 {id:'chan',hinh:'di-bo',ten:['Đôi chân không mỏi','Tireless Paws'],moc:[3,6,9],dieu:['{n} nơi gần trung tâm trong cùng một ngày','{n} places near the centre in one day'],so:ds=>{const n={};for(const x of ds)if(x.nhan.includes('tt'))n[x.ngay]=(n[x.ngay]||0)+1;return Math.max(0,...Object.values(n))}},
 {id:'tau',hinh:'metro',ten:['Né kẹt xe','Traffic Dodger'],moc:[1,2,3],dieu:['{n} trong 4 cách đi: metro, buýt sông, xe buýt, xe đạp','{n} of 4 rides: metro, water bus, city bus, shared bike'],so:ds=>dem(ds,'di')},
-{id:'an',hinh:'to',ten:['Bụng no lòng vui','Happy Belly'],moc:[1,3,6],dieu:['{n} quán ăn Mèo giới thiệu','{n} food stops from this site'],so:ds=>dem(ds,'an')},
-{id:'dem',hinh:'trang',ten:['Cú đêm Sài Gòn','Saigon Night Owl'],moc:[1,3,6],dieu:['{n} chỗ chơi hoặc sự kiện buổi tối','{n} evening spots or events'],so:ds=>dem(ds,'toi')},
-{id:'hoi',hinh:'phao',ten:['Chỗ nào vui có mặt','Never Miss a Party'],moc:[1,3,6],dieu:['{n} sự kiện hoặc lễ hội','{n} events or festivals'],so:ds=>dem(ds,'le')},
+{id:'an',hinh:'to',ten:['Bụng no lòng vui','Happy Belly'],moc:[1,3,6],dieu:['{n} quán ăn Mèo giới thiệu','{n} food stops from this site','1 food stop from this site'],so:ds=>dem(ds,'an')},
+{id:'dem',hinh:'trang',ten:['Cú đêm Sài Gòn','Saigon Night Owl'],moc:[1,3,6],dieu:['{n} chỗ chơi hoặc sự kiện buổi tối','{n} evening spots or events','1 evening spot or event'],so:ds=>dem(ds,'toi')},
+{id:'hoi',hinh:'phao',ten:['Chỗ nào vui có mặt','Never Miss a Party'],moc:[1,3,6],dieu:['{n} sự kiện hoặc lễ hội','{n} events or festivals','1 event or festival'],so:ds=>dem(ds,'le')},
 {id:'xua',hinh:'dinh',ten:['Nghe chuyện ngày xưa','Old Saigon Stories'],moc:[2,4,7],dieu:['{n} nơi lịch sử, nghệ thuật, chùa, nhà thờ','{n} museums, landmarks, temples or churches'],so:ds=>dem(ds,'vh')},
-{id:'xa',hinh:'duong',ten:['Đi xa hơn chút nữa','The Long Way Round'],moc:[1,3,5],dieu:['{n} nơi ngoài trung tâm','{n} places beyond the centre'],so:ds=>dem(ds,'xa')},
+{id:'xa',hinh:'duong',ten:['Đi xa hơn chút nữa','The Long Way Round'],moc:[1,3,5],dieu:['{n} nơi ngoài trung tâm','{n} places beyond the centre','1 place beyond the centre'],so:ds=>dem(ds,'xa')},
 {id:'day',hinh:'sao',ten:['Cuốn hộ chiếu dày','Thick Passport'],moc:[5,15,30],dieu:['{n} dấu trong hộ chiếu','{n} stamps in your passport'],so:ds=>ds.length}];
 const tinh=ds=>HC.map(h=>{const so=h.so(ds),sao=h.moc.filter(m=>so>=m).length;return{...h,so,sao,tiep:h.moc[sao]||null}});
 const moi=(truoc,sau)=>{const a=tinh(truoc),b=tinh(sau);return b.map((x,i)=>({...x,cu:a[i].sao})).filter(x=>x.sao>x.cu)};
@@ -18,6 +18,7 @@ const HuyChuong={HC,tinh,moi};
 if(typeof document==='undefined'){module.exports=HuyChuong;return}
 
 const H=g.HoChieu,{t,EN}=H,L=c=>EN?c[1]:c[0],el=(n,c,x)=>{const e=document.createElement(n);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+H.yeu=(h,n)=>EN&&n===1&&h.dieu[2]||L(h.dieu).replace('{n}',n);
 const it=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const SAO='M12 2.600l2.900 5.900 6.500.900-4.700 4.600 1.100 6.500L12 17.400l-5.800 3.100 1.100-6.500L2.600 9.400l6.500-.900z';
 let hinh={};H.noi().then(d=>{hinh=d.hinh}).catch(()=>{});
@@ -91,8 +92,8 @@ const thang=(ds,k)=>{const[x,...con]=ds,m=el('div','hcd-thang'+(it()?' yen':''))
   const o=el('div','hcd-hh');o.innerHTML=huyHieu(x.hinh,x.sao);const s=el('div','hcd-ba');s.innerHTML=[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=x.sao?i<=x.cu?'co cu':'co':''}" style="--i:${i-x.cu}"><path d="${SAO}"/></svg>`).join('');s.setAttribute('role','img');s.setAttribute('aria-label',x.sao+t(' trên 3 sao',' of 3 stars'));
   const h=el('h2','',L(x.ten));h.id='hcd-ten';h.tabIndex=-1;const meo=el('img','hcd-meo');meo.src=H.goc+'/anh/meo-sieu-quay.webp';meo.width=720;meo.height=707;meo.alt='';
   const b=el('button','nut vang',con.length?t('Còn nữa nè','There’s more'):t('Tiếp tục','Continue'));b.type='button';b.onclick=()=>con.length?thang(con,k):the(k,false);
-  m.append(tia,s,o,meo,el('p','hcd-loi',x.cu?t('Thêm sao mới!','Another star!'):t('Huy chương mới!','New medal!')),h,el('p','',L(x.dieu).replace('{n}',x.moc[x.sao-1])+'.'));
-  if(x.tiep)m.append(el('p','hcd-tiep',t('Sao tiếp theo: ','Next star: ')+L(x.dieu).replace('{n}',x.tiep)));m.append(b);hop.replaceChildren(nutDong(),m);hop.scrollTop=0;h.focus({preventScroll:true});
+  m.append(tia,s,o,meo,el('p','hcd-loi',x.cu?t('Thêm sao mới!','Another star!'):t('Huy chương mới!','New medal!')),h,el('p','',H.yeu(x,x.moc[x.sao-1])+'.'));
+  if(x.tiep)m.append(el('p','hcd-tiep',t('Sao tiếp theo: ','Next star: ')+H.yeu(x,x.tiep)));m.append(b);hop.replaceChildren(nutDong(),m);hop.scrollTop=0;h.focus({preventScroll:true});
   keu(LEN(x.sao-x.cu));for(let i=x.cu+1;i<=x.sao;i++)setTimeout(()=>{if(m.isConnected)no(s.children[i-1],i===3?22:10,i===3?170:90)},350+(i-x.cu)*380)};
 // truoc: danh sách dấu trước khi đóng; null là mở dấu cũ để sửa
 const hien=(k,truoc)=>{const h=khung();dangMo=dangMo||document.activeElement;if(!h.open)h.showModal();the(k,!!truoc);if(!truoc)return;

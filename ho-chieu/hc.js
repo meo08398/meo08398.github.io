@@ -4,6 +4,7 @@ const H=window.HoChieu,{t,EN,el,L}=H,$=s=>document.querySelector(s),$$=s=>[...do
 const ten=x=>EN?x.en:x.ten,TC=t('/','/en/'),TSK=t('/su-kien/','/en/events/');
 let hinh={},cat={noi:[],an:null,sk:null,di:[]},nhom='noi';
 const ic=k=>{const h=hinh[k]||hinh.sao||[H.SAO,''];return`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="to" d="${h[0]}"/>${h[1]?`<path d="${h[1]}"/>`:''}</svg>`};
+const KHU={'Trung tâm':'City centre','Chợ Lớn':'Chợ Lớn (Chinatown)','Vùng ven':'Outskirts','Biển đảo':'Coast & islands'};
 const sao5=n=>n?`<span class="s5" role="img" aria-label="${n} ${t('trên 5 sao','of 5 stars')}">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'co':''}" aria-hidden="true"><path d="${H.SAO}"/></svg>`).join('')}</span>`:'';
 
 // ---- Nick
@@ -43,18 +44,18 @@ const veDS=()=>{const dau=[...H.doc().dau].sort((a,b)=>a.ngay<b.ngay?1:a.ngay>b.
 
 // ---- Huy chương và mốc gần nhất
 const veHC=()=>{const ds=H.HuyChuong.tinh(H.doc().dau),dau=H.doc().dau;
-  $('#hc').replaceChildren(...ds.map(x=>{const l=el('li',x.sao?'co':'');l.innerHTML=H.huyHieu(x.hinh,x.sao)+H.saoHang(x.sao);const m=x.tiep||x.moc[2],p=Math.min(1,x.so/m);l.append(el('h3','',L(x.ten)),el('p','',L(x.dieu).replace('{n}',m)+'.'));
+  $('#hc').replaceChildren(...ds.map(x=>{const l=el('li',x.sao?'co':'');l.innerHTML=H.huyHieu(x.hinh,x.sao)+H.saoHang(x.sao);const m=x.tiep||x.moc[2],p=Math.min(1,x.so/m);l.append(el('h3','',L(x.ten)),el('p','',H.yeu(x,m)+'.'));
     const v=el('div','hc-vach');v.innerHTML=`<i style="width:${Math.round(p*100)}%"></i>`;l.append(v,el('small','',x.tiep?x.so+'/'+m+(x.sao?t(' cho sao tiếp theo',' to the next star'):''):t('Đủ ba sao!','All three stars!')));
     const vh=el('span','vh',x.sao+t(' trên 3 sao',' of 3 stars'));l.querySelector('h3').after(vh);return l}));
   const so=$$('#dem b'),nSao=ds.reduce((a,x)=>a+x.sao,0);so[0].textContent=dau.length;so[1].textContent=nSao;so[2].textContent=ds.filter(x=>x.sao).length;
-  if(dau.length){const g=ds.filter(x=>x.tiep).sort((a,b)=>(a.tiep-a.so)-(b.tiep-b.so)||b.sao-a.sao)[0];if(g){const con=g.tiep-g.so;$('#moc').textContent=t('Còn '+con+' bước nữa là có thêm một sao cho “'+L(g.ten)+'”: cần '+L(g.dieu).replace('{n}',g.tiep)+'.',(con===1?'Just one more':'Only '+con+' more')+' for the next star of “'+L(g.ten)+'”: '+L(g.dieu).replace('{n}',g.tiep)+'.')}else $('#moc').textContent=t('Bạn đã lấy đủ mọi ngôi sao. Mèo xin ngả mũ!','You’ve won every single star. The cat bows to you!')}
+  if(dau.length){const g=ds.filter(x=>x.tiep).sort((a,b)=>(a.tiep-a.so)-(b.tiep-b.so)||b.sao-a.sao)[0];if(g){const con=g.tiep-g.so;$('#moc').textContent=t('Còn '+con+' bước nữa là có thêm một sao cho “'+L(g.ten)+'”: cần '+H.yeu(g,g.tiep)+'.',(con===1?'Just one more':'Only '+con+' more')+' for the next star of “'+L(g.ten)+'”: '+H.yeu(g,g.tiep)+'.')}else $('#moc').textContent=t('Bạn đã lấy đủ mọi ngôi sao. Mèo xin ngả mũ!','You’ve won every single star. The cat bows to you!')}
   $('#khoe').hidden=!dau.length};
 
 // ---- Chọn từ danh sách
 const lienKet=x=>x.nhom==='di'?t('/di-lai/#','/en/getting-around/#')+({'di-metro':'metro','di-buyt-song':'buyt-song','di-xe-buyt':'xe-buyt','di-xe-dap':'xe-dap'})[x.k]:x.nhom==='an'?TC+'#an-uong':x.nhom==='sk'?TSK+'#sap-toi':x.muc&&!x.coThe?TC+'#buoi-toi':TC+'#'+x.k;
 const veChon=()=>{const u=$('#chon-ds');let ds=cat[nhom];if(!ds){u.replaceChildren(el('li','trong',t('Đang tải danh sách...','Loading...')));return}
   if(!ds.length){u.replaceChildren(el('li','trong',nhom==='sk'?t('Chưa có sự kiện nào bắt đầu trong những ngày này.','No events have started in the last few days.'):t('Chưa tải được danh sách. Bạn mở lại trang khi có mạng nhé.','Couldn’t load the list. Please reopen the page when you’re online.')));return}
-  u.replaceChildren(...ds.map(x=>{const l=el('li'),i=el('i');i.className='m-'+x.nhom;i.innerHTML=ic(x.hinh);const d=el('div'),a=el('a','',ten(x));a.href=lienKet(x);d.append(a);if(x.noi)d.append(el('small','',x.noi));l.append(i,d,H.nut(x));return l}))};
+  u.replaceChildren(...ds.map(x=>{const l=el('li'),i=el('i');i.className='m-'+x.nhom;i.innerHTML=ic(x.hinh);const d=el('div'),a=el('a','',ten(x));a.href=lienKet(x);d.append(a);if(x.noi)d.append(el('small','',t(x.noi,KHU[x.noi]||x.noi)));l.append(i,d,H.nut(x));return l}))};
 $$('#chon button').forEach(b=>b.onclick=()=>{nhom=b.dataset.n;$$('#chon button').forEach(x=>x.setAttribute('aria-pressed',x===b));veChon()});
 const veGoiY=()=>{const x=['nha-hat','buu-dien','duc-ba'].map(k=>cat.noi.find(y=>y.k===k)).filter(Boolean);$('#goi-y').replaceChildren(...x.map(y=>{const l=el('li'),a=el('a','',ten(y));a.href=lienKet(y);l.append(a,H.nut(y));return l}))};
 
@@ -97,7 +98,7 @@ const moKhoe=()=>{const h=el('dialog','hcd hc-khoe');h.setAttribute('aria-labell
   let duoc=false;try{duoc=!!navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})}catch{}
   g.hidden=!duoc;if(!duoc)tv.className='nut';g.onclick=async()=>{const f=await tep();if(f)try{await navigator.share({files:[f],text:loi()})}catch{}};tv.onclick=async()=>{const f=await tep();if(f)tai(f)};
   ch.onclick=async()=>{const cu=ch.textContent;try{await navigator.clipboard.writeText(loi());ch.textContent=t('Đã chép','Copied')}catch{ch.textContent=loi()}setTimeout(()=>ch.textContent=cu,3000)};
-  d.append(g,tv);nd.append(h2,c,n[0],m[0],el('p','hc-nho',t('Ảnh không có cảm nhận và ngày giờ bạn đi. Ảnh được vẽ trên máy bạn, chỉ đi đâu khi bạn gửi.','Your notes and dates are left out. The picture is made on your device and goes nowhere until you share it.')),d,ch);h.append(x,nd);document.body.append(h);h.addEventListener('close',()=>h.remove());h.addEventListener('click',e=>{if(e.target===h)h.close()});h.showModal();ve()};
+  d.append(g,tv);nd.append(h2,c,n[0],m[0],el('p','hc-nho',t('Ảnh không có cảm nhận và ngày giờ bạn đi. Ảnh được vẽ trên máy bạn, chỉ đi đâu khi bạn gửi.','Your notes and dates are left out. The picture is made on your device and goes nowhere until you share it.')),d,ch);if(!H.doc().nick)n[0].style.display='none';h.append(x,nd);document.body.append(h);h.addEventListener('close',()=>h.remove());h.addEventListener('click',e=>{if(e.target===h)h.close()});h.showModal();ve()};
 $('#khoe').onclick=moKhoe;
 
 // ---- Giữ và khôi phục
