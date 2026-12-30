@@ -52,7 +52,7 @@
 #them,.them{margin:20px 0 0;border-color:var(--ink);background:none;color:var(--ink)}#them:hover,.them:hover{background:var(--ink);color:#fff}
 #hang-nam{overflow:clip}#bang{margin:28px 0 20px}#bang .the{position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;color:#fff;background:#12385a}#bang .hinh{height:100%}
 #hang-nam .o{background:#fff}#hang-nam .phu{margin-top:44px}#hang-nam .phu .lh{grid-template-columns:76px 1fr;gap:16px}.phu .o b{font-size:26px}.phu .nd h3{font-size:17px}.phu .mt{display:none}
-.anh-cr{font-size:14px;line-height:1.8}.anh-cr summary{cursor:pointer;padding-block:10px}
+
 @media(max-width:1000px){.lich{grid-template-columns:minmax(0,1fr);gap:28px}.thang{position:static}.to-luoi{grid-template-columns:1fr 1fr}.to-luoi .to:first-child,.to-luoi[data-n="1"] .to:first-child{grid-column:span 2}.to-luoi[data-n="2"] .to{grid-column:span 1}.ds{grid-template-columns:1fr}.gon-ds{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){
 .bia-sk{min-height:min(620px,86svh);align-items:end}.bia-sk>img{width:100%;height:78%;object-position:50% 0}.bia-sk::after{inset:0;width:auto;background:linear-gradient(#15030300 30%,#150303f2 66%,#150303)}

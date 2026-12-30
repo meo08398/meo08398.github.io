@@ -59,6 +59,10 @@ Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, trien-lam,
 - `soat` là ngày soát lại toàn bộ nguồn, chỉ đổi khi đã soát thật
 - Sửa `style.css`, `hoi-meo/` hoặc `nguon/do-luong.js` thì chạy lại cả tệp build này
 
+## Chân trang
+
+Chân các trang công khai chỉ có tên, "Nguồn ảnh" và "Quyền riêng tư" (hai phần này thu gọn), nút và link. Ghi chú về cách làm nội dung nằm ở mục "Ghi chú về nội dung các trang" trong `bao-cao/nguon/build.js`, không đặt lại ở chân trang. "Quyền riêng tư" phải ở trang công khai theo điều khoản Google Analytics, "Nguồn ảnh" theo giấy phép ảnh.
+
 ## Trang báo cáo (`bao-cao/`)
 
 Địa chỉ: https://meo08398.github.io/bao-cao/, mở từ nút "Xem báo cáo lượt xem" ở chân hai trang.

@@ -25,6 +25,7 @@
 .bang-so table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.bang-so th,.bang-so td{text-align:right;padding:8px;border-bottom:1px solid var(--vien)}.bang-so th:first-child,.bang-so td:first-child{text-align:left}
 .so .thoat{border:0;background:none;text-decoration:underline;text-underline-offset:4px;min-height:48px;padding:0 4px;font-weight:700}
 @media(max-width:900px){.o-so{grid-template-columns:1fr 1fr}.hai{grid-template-columns:1fr}}
+.ghi-chu>div{max-height:none}.ghi-chu h3{font:700 16px/1.4 "Be Vietnam Pro",sans-serif;margin:16px 0 4px}.ghi-chu p{margin:0;max-width:62em}
 @media(max-width:640px){.o-so{gap:10px}.the{padding:16px}.o-so dd{font-size:30px}.cong{padding:26px 20px}.so{padding-top:24px}}
 .so .bao:empty{display:none}
 .rong-ca{margin-top:16px}.nhom{margin-top:40px;font-size:28px}.xep small{display:block;color:var(--mo);font-size:14px;margin-top:5px}
