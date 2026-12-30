@@ -18,6 +18,7 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 
 - `sitemap.xml`: danh sách trang gửi cho Google. Thêm trang mới thì thêm một dòng `<url>` ở đây. Không đưa `bao-cao/` vào
 - `robots.txt`: cho phép mọi máy tìm kiếm và chỉ tới `sitemap.xml`
+- `google7f0cabd69f45f01b.html`: tệp xác minh chủ trang của Google Search Console, xóa đi là mất quyền xem số liệu tìm kiếm
 
 ## Trang sự kiện (`su-kien/`)
 
