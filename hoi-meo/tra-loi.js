@@ -5,7 +5,7 @@ const thanh=s=>s.normalize('NFC').toLowerCase().replace(/o([àáảãạ])/g,(_,
 const gon=s=>' '+thanh(s).replace(/(\d)[-.](?=\d)/g,'$1/').replace(/[^\p{L}\p{N}/]+/gu,' ').trim()+' ';
 const bo=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 // Từ nối, bỏ qua khi tìm theo tên sự kiện
-const NOI=new Set('có gì không ko k hông nào ở tại đâu là và các những cho với đi chơi xem mình tôi em anh chị bạn mèo ơi ạ nhé nha vậy thì được muốn hỏi về của khi bao giờ mấy sự kiện lễ hội diễn ra tổ chức sài gòn tphcm tp hcm hồ chí minh thành phố ngày tháng hôm nay mai tối chiều sáng đêm cuối tuần này sau tới sắp vui hay hot đang trong một nơi chỗ khu biết thông tin giá vé miễn phí năm mới nhất gần đây giao thừa bắn quận tổ chức công bố lịch danh sách nên thứ bảy sáu hai ba tư chủ nhật mốt kia rồi nữa thế mở cửa xin cần thích đẹp nhiều ít sắp hiện tại bây giờ trưa show trung tâm nghệ sĩ hát bài'.split(' '));
+const NOI=new Set('có gì không ko k hông nào ở tại đâu là và các những cho với đi chơi xem mình tôi em anh chị bạn mèo ơi ạ nhé nha vậy thì được muốn hỏi về của khi bao giờ mấy sự kiện lễ hội diễn ra tổ chức sài gòn tphcm tp hcm hồ chí minh thành phố ngày tháng hôm nay mai tối chiều sáng đêm cuối tuần này sau tới sắp vui hay hot đang trong một nơi chỗ khu biết thông tin giá vé miễn phí năm mới nhất gần đây giao thừa bắn quận tổ chức công bố lịch nên thứ bảy sáu hai ba tư chủ nhật mốt kia rồi nữa thế mở cửa xin cần thích đẹp nhiều ít sắp hiện tại bây giờ trưa show trung tâm nghệ sĩ hát bài ca'.split(' '));
 const NOI0=new Set([...NOI].map(bo));
 const SK=['sự kiện','lễ hội','có gì vui','có gì hay','có gì chơi','gì hot','diễn ra','concert','ca nhạc','âm nhạc','hòa nhạc','nhạc hội','liveshow','biểu diễn','triển lãm','pháo hoa','countdown','đếm ngược','hội chợ','hội sách','festival','workshop','nhãn hàng','chạy bộ','marathon','giải chạy','sân khấu','vở kịch','xem kịch','kịch nói','tổ chức gì','honda','coca','pepsi','heineken','tiger'];
 const LOAI=[['am-nhac',['concert','ca nhạc','âm nhạc','hòa nhạc','nhạc hội','liveshow','nhạc'],'âm nhạc'],['trien-lam',['triển lãm','hội sách','trưng bày'],'triển lãm, sách'],['san-khau',['sân khấu','vở kịch','xem kịch','kịch nói','!kịch','xiếc','múa rối'],'sân khấu, phim'],['the-thao',['thể thao','chạy bộ','marathon','giải chạy','bóng đá'],'thể thao'],['am-thuc',['ẩm thực','món ngon','lễ hội ăn uống'],'ẩm thực'],['mua-sam',['mua sắm','hội chợ','khuyến mãi','giảm giá'],'mua sắm'],['gia-dinh',['trẻ em','trẻ nhỏ','em bé','cho bé','các bé','bé đi','bé nhà','con nít','thiếu nhi','gia đình','trẻ con','với bé','với con','cho con','bọn trẻ'],'gia đình']];
@@ -14,8 +14,7 @@ const THICH={'mien-phi':['miễn phí','không tốn tiền','không mất tiề
 const LE={'tet':['tết','tết nguyên đán','tết âm','mùng 1 tết','đường hoa','tết ta'],'nguyen-tieu':['nguyên tiêu','rằm tháng giêng'],'khai-ha':['khai hạ','lăng ông'],'via-ngoc-hoang':['vía ngọc hoàng','vía trời'],'chua-ba-binh-duong':['lễ hội chùa bà bình dương','rước kiệu bà'],'dinh-co':['dinh cô'],'ao-dai':['áo dài'],'eid-fitr':['eid','ramadan'],'phuc-sinh':['phục sinh'],'gio-to':['giỗ tổ','hùng vương'],'via-ba':['vía bà'],'30-4':['30/4','1/5','giải phóng','thống nhất đất nước','quốc tế lao động'],'phat-dan':['phật đản'],'vu-lan':['vu lan'],'2-9':['2/9','quốc khánh'],'trung-thu':['trung thu','lồng đèn'],'nghinh-ong-can-gio':['nghinh ông'],'mariamman':['mariamman'],'phi-yen':['phi yến'],'noel':['noel','giáng sinh'],'gio-tran':['trần hưng đạo'],'gio-ta-quan':['tả quân','lê văn duyệt'],'trung-cuu':['trùng cửu','long sơn']};
 const DUONG=['tết dương','tết dương lịch','tết tây'];
 // Từ chỉ loại chung chung, không phải tên riêng của sự kiện
-const CHUNG=new Set([...LOAI.flatMap(x=>x[1]),...Object.values(THICH).flat(),'nhãn hàng','workshop','festival'].flatMap(k=>k.replace('!','').split(' ')));
-const CHUNG0=new Set([...CHUNG].map(bo));
+const CHUNG=[...LOAI.flatMap(x=>x[1]),...Object.values(THICH).flat(),'nhãn hàng','workshop','festival'].map(k=>thanh(k.replace('!',''))).sort((a,b)=>b.length-a.length);
 const THU=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
 
 const tao=D=>{
@@ -73,7 +72,7 @@ const traMot=(cau,luc,bodau)=>{
   // ---- Tìm sự kiện theo tên, nhãn hàng, nơi tổ chức. Từ hiếm nặng hơn từ hay gặp
   const tu=s=>{const x=gon(s);return new Set((bodau?bo(x):x).trim().split(' '))};
   const ho=sk.map(e=>({e,t:tu(e.ten+' '+(e.nhan_hang||'')),n:tu(e.dia_diem)}));
-  const bo_=bodau?NOI0:NOI,chu=[...new Set(q.trim().split(' '))].filter(x=>x&&!bo_.has(x)&&!(bodau?CHUNG0:CHUNG).has(x)&&!/^\d{1,2}(\/\d+)*$/.test(x));
+  const bo_=bodau?NOI0:NOI,con=CHUNG.reduce((s,k)=>s.replace(' '+(bodau?bo(k):k)+' ',' | '),q),chu=[...new Set(con.trim().split(' '))].filter(x=>x&&x!=='|'&&!bo_.has(x)&&!/^\d{1,2}(\/\d+)*$/.test(x));
   const nang=x=>Math.log(1+ho.length/(1+ho.filter(h=>h.t.has(x)||h.n.has(x)).length)),tong=chu.reduce((s,x)=>s+nang(x),0);
   // Hai chữ đi liền nhau (Quốc Thiên, Nguyễn Huệ) khớp thì bỏ các kết quả chỉ trùng từng chữ rời
   const doi=chu.slice(1).map((x,i)=>' '+chu[i]+' '+x+' ').filter(x=>q.includes(x)),cap=e=>{const x=gon(e.ten+' '+(e.nhan_hang||'')+' '+e.dia_diem),y=bodau?bo(x):x;return doi.some(k=>y.includes(k))};
