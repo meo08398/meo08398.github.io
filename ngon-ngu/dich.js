@@ -52,7 +52,7 @@ const dichTrang=(html,duong,nn)=>{
   if(p===duong&&x.hash&&!x.search)return x.hash;
   return RIENG[p+x.hash]||(EN[p]&&(p===duong||fs.existsSync('.'+p+'index.html')||p==='/cam-nang/')?EN[p]+x.search+x.hash:'')};
  const di=n=>{
-  if(n.chu!=null){if(!/\p{L}/u.test(n.chu))return;const a=n.cha;
+  if(n.chu!=null){const a=n.cha;if(!/\p{L}/u.test(n.chu)){if(lay(a,'data-g')===null)n.chu=require('./en.js').doi(n.chu);return}
    if(a.ten==='a'&&/commons\.wikimedia|creativecommons/.test(lay(a,'href')||''))return;
    const r=tra(n.chu.replace(/&amp;/g,'&'));if(r===null){thieu.push(n.chu.trim());const k=khoi(a,['li','button','a','dt','dd','p','h3','summary','article','option']);an.push(k)}else n.chu=r.replace(/&(?!\w+;)/g,'&amp;');return}
   if(n.tho!=null)return;

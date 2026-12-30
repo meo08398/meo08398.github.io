@@ -1,0 +1,101 @@
+{
+"soat": "2026-12-31",
+"ty_gia": {"usd": 26000, "ngay": "2026-12-30", "ngan_hang": "Vietcombank"},
+"chon": [
+{"id": "troi-mua", "ten": ["Trời mưa", "It’s raining"], "hinh": "tau", "tom": ["Mưa rào thường ngắn, vào nhà ngồi đợi là vừa.", "Downpours are often short, so wait them out indoors."], "buoc": [
+["", "my-thuat", ["Bảo tàng Mỹ thuật", "Fine Arts Museum"], ["Dinh thự cũ, 30.000đ, mở 8:00–17:00.", "An old mansion, 30,000₫, open 8 am–5 pm."]],
+["", "chung-tich", ["Bảo tàng Chứng tích Chiến tranh", "War Remnants Museum"], ["60.000đ, mở 7:30–17:30.", "60,000₫, open 7:30 am–5:30 pm."]],
+["", "ben-thanh", ["Chợ Bến Thành", "Bến Thành Market"], ["Có mái che, mở tới 19:00.", "Under one roof, open until 7 pm."]],
+["18:30", "", ["Múa rối nước Rồng Vàng", "Golden Dragon Water Puppets (Rồng Vàng)"], ["Suất tối, 380.000đ.", "Evening show, 380,000₫."]]]},
+{"id": "nang-trua", "ten": ["Nắng trưa", "Midday heat"], "hinh": "bien", "tom": ["Từ 11:00 tới 15:00, chọn chỗ trong nhà.", "From 11 am to 3 pm, stay inside."], "buoc": [
+["", "chung-tich", ["Bảo tàng Chứng tích Chiến tranh", "War Remnants Museum"], ["Mở xuyên trưa.", "Open through lunch."]],
+["", "my-thuat", ["Bảo tàng Mỹ thuật", "Fine Arts Museum"], ["Cũng mở xuyên trưa.", "Also open through lunch."]],
+["", "", ["Cà phê trong chung cư 42 Nguyễn Huệ", "Cafés in the apartment block at 42 Nguyễn Huệ"], ["Nhiều tầng quán, nhìn xuống phố đi bộ.", "Floor upon floor of cafés looking down on the walking street."]],
+["", "", ["Đừng chọn giờ này", "Skip these now"], ["Bảo tàng Lịch sử nghỉ 11:30–13:30, chùa Bà Thiên Hậu nghỉ 11:30–13:00.", "The Museum of History closes 11:30 am–1:30 pm and Bà Thiên Hậu Pagoda 11:30 am–1 pm."]]]}
+],
+"gio": [
+["ben-thanh", ["Chợ Bến Thành", "Bến Thành Market"], ["Buổi sáng", "Morning"], ["Ăn sáng, mua sắm trước khi nắng gắt.", "Breakfast and shopping before the heat."]],
+["dinh-doc-lap", ["Dinh Độc Lập", "Independence Palace (Dinh Độc Lập)"], ["7:00–9:00", "7–9 am"], ["Mở từ 7:00, sân vườn còn mát.", "Opens at 7, and the gardens are still cool."]],
+["chung-tich", ["Bảo tàng Chứng tích Chiến tranh", "War Remnants Museum"], ["Giữa trưa", "Midday"], ["Trong nhà, không nghỉ trưa.", "Indoors, no lunch break."]],
+["thien-hau", ["Chùa Bà Thiên Hậu", "Bà Thiên Hậu Pagoda"], ["Trước 11:30", "Before 11:30 am"], ["Nghỉ trưa, đóng cửa lúc 16:30.", "Closes for lunch and again at 4:30 pm."]],
+["bach-dang", ["Bến Bạch Đằng và buýt sông", "Bạch Đằng Wharf and the water bus"], ["Khoảng 17:00", "Around 5 pm"], ["Hoàng hôn trên sông.", "Sunset on the river."]],
+["tan-dinh", ["Nhà thờ Tân Định", "Tân Định Church, the pink church"], ["Lúc trời vừa tối", "Dusk"], ["Nhà thờ hồng lên đèn.", "The pink church lights up."]],
+["nha-hat", ["Nhà hát Thành phố và phố Nguyễn Huệ", "Opera House and Nguyễn Huệ Street"], ["Sau 18:30", "After 6:30 pm"], ["Lên đèn, mát và đông vui.", "Lit up, cooler and lively."]]
+],
+"muc": [
+{"id": "san-bay", "hinh": "may-bay", "ten": ["Vừa xuống sân bay", "Just landed"], "tom": ["Mọi chuyến bay đang xuống Tân Sơn Nhất. Sân bay Long Thành chưa mở.", "Every flight lands at Tân Sơn Nhất. The new Long Thành airport isn’t open yet."], "the": [
+[["Xem bạn ở nhà ga nào", "Know your terminal"], ["Bay quốc tế thì xuống T2. Bay nội địa xuống T1 hoặc T3, xem trên vé.", "International flights use T2. Domestic flights use T1 or T3, so check your ticket."]],
+[["Xe công nghệ", "Ride apps"], ["Grab hoặc Xanh SM về trung tâm khoảng 120.000–250.000đ, 25–45 phút. Ở T2, xe đón trong nhà xe nhiều tầng ngay bên cạnh. Cứ đi theo điểm đón ghi trong ứng dụng.", "Grab or Xanh SM to the centre costs about 120,000–250,000₫ and takes 25–45 minutes. At T2 they pick up in the multi-storey car park next door. Trust the pick-up pin in the app."]],
+[["Taxi", "Taxi"], ["Về trung tâm khoảng 170.000–280.000đ, sau 23:00 đắt hơn. Chọn Vinasun hoặc Mai Linh ở bến taxi, nhìn đồng hồ bắt đầu chạy.", "About 170,000–280,000₫ to the centre, more after 11 pm. Take Vinasun or Mai Linh from the official rank and watch the meter start."]],
+[["Rẻ nhất: xe buýt", "Cheapest: the bus"], ["Tuyến 109 và 152 đều có trong danh sách tuyến miễn vé của thành phố, đi khoảng 45–60 phút. Lên xe vẫn chạm thẻ, và cầm sẵn ít tiền lẻ phòng khi bị thu vé.", "Buses 109 and 152 are both on the city’s list of free routes and take about 45–60 minutes. Tap your card as you board, and keep some small change in case you’re charged."], "../di-lai/#san-bay", ["Xem giờ và bến", "Times and stops"]],
+[["Ai mời xe trong sảnh, cứ lắc đầu", "Someone offers you a ride inside? Just say no"], ["Tháng 8/2026 có khách bị đòi gần 3 triệu đồng cho chuyến 30 phút từ sân bay. Công an tìm ra tài xế, khách mới nhận lại được tiền.", "In August 2026 a visitor was asked for nearly 3 million₫ for a 30-minute ride from the airport. She got her money back only after the police found the driver."]],
+[["SIM điện thoại", "SIM card"], ["Mua SIM phải có hộ chiếu, nên giữ sẵn trên tay.", "You need your passport to buy one, so keep it at hand."], null, null, "en"]
+], "nguon": [["Vietnam Tourism", "https://www.vietnamtourism.com/en/tan-son-nhat-airport-to-district-1-taxi-grab-bus-109-and-real-prices"], ["Thư viện Pháp luật", "https://thuvienphapluat.vn/ma-so-thue/phap-luat-thue/danh-sach-134-tuyen-xe-buyt-duoc-mien-phi-ve-tu-0172026-tai-tp-ho-chi-minh-226861.html"], ["Tiền Phong", "https://tienphong.vn/cong-an-tim-ra-tai-xe-bi-to-chat-chem-nu-du-khach-o-tphcm-post1872214.tpo"], ["VnExpress", "https://vnexpress.net/cam-nang-du-lich-tp-hcm-4608205.html"]]},
+{"id": "tien", "hinh": "the", "ten": ["Tiền bạc", "Money"], "tom": ["Mang ít tiền lẻ cho chợ và quán vỉa hè. Metro và xe buýt thì chạm thẻ.", "Carry small notes for markets and street food. On the metro and buses, just tap a card."], "the": [
+[["Tính nhẩm", "Quick maths"], ["", "US$1 is about 26,000₫ (Vietcombank, 30 Dec 2026). So 100,000₫ is a little under US$4, and 500,000₫ a little under US$20."], null, null, "en"],
+[["Hai tờ xanh dễ nhầm", "Two blue notes look alike"], ["Tờ 20.000đ và 500.000đ đều màu xanh. Đếm số 0 trước khi đưa.", "The 20,000₫ and 500,000₫ notes are both blue. Count the zeros before you hand one over."]],
+[["Rút tiền", "Cash machines"], ["Ngân hàng trong nước thường cho rút 2–3 triệu mỗi lần, ngân hàng quốc tế 5–10 triệu.", "Local banks usually give 2–3 million₫ per withdrawal, international banks 5–10 million₫."]],
+[["Quét mã QR", "Paying by QR"], ["", "Apps such as WeChat Pay can scan VietQR codes in many shops, and similar links exist for visitors from Korea, Thailand, Laos and Cambodia. Otherwise use a card or cash."], null, null, "en"],
+[["Tiền boa", "Tipping"], ["Không bắt buộc. Thường có với hướng dẫn viên riêng và tiệm làm đẹp, còn lại tùy lòng.", "Not expected, but appreciated. It’s most common for private guides and beauty salons."]],
+[["Hỏi giá trước", "Ask the price first"], ["Ở chợ, xe ôm, quán không có bảng giá: hỏi rồi mới nhận hàng. Ở chợ Bến Thành, trả giá là chuyện bình thường.", "At markets, with street drivers and at stalls with no price list, ask before you accept anything. At Bến Thành Market, friendly bargaining is normal."]]
+], "nguon": [["Vietnam National Authority of Tourism", "https://vietnam.travel/things-to-do/currency-and-payments-vietnam"], ["VOV", "https://english.vov.vn/en/economy/qr-payments-make-vietnam-more-convenient-for-international-visitors-post1336844.vov"]]},
+{"id": "tranh-mat-tien", "hinh": "tin", "ten": ["Tránh bị chặt chém", "Avoid being overcharged"], "tom": ["Phần lớn người Sài Gòn rất tốt bụng. Biết trước vài chiêu này là đủ yên tâm.", "Most people here are kind. Knowing these few tricks is enough to relax."], "the": [
+[["Giữ điện thoại", "Hold on to your phone"], ["Hay gặp nhất là giật đồ từ xe máy. Đứng lùi vào trong lề rồi hãy xem bản đồ, đeo túi phía xa lòng đường.", "Snatching from a passing motorbike is the usual theft. Step back from the kerb before you check the map, and wear your bag on the side away from the road."]],
+[["Taxi nhái", "Look-alike taxis"], ["Có xe sơn giống hãng lớn. Đặt qua ứng dụng rồi đối chiếu biển số, hoặc ra bến taxi chính thức.", "Some cars copy the colours of the big companies. Book in an app and match the number plate, or use an official taxi rank."]],
+[["Chụp ảnh với gánh dừa", "The coconut-pole photo"], ["Người ta đặt gánh lên vai bạn để chụp ảnh, rồi tính tiền dừa rất cao. Cười và từ chối.", "Someone puts a shoulder pole on you for a photo, then charges a lot for coconuts. Smile and decline."]],
+[["Đánh giày không mời", "Uninvited shoe repair"], ["Có người cúi xuống sửa, đánh giày rồi đòi tiền. Rút chân lại và đi tiếp.", "Someone kneels to fix or shine your shoes, then demands money. Pull your foot back and walk on."]],
+[["Thối tiền thiếu", "Wrong change"], ["Đọc to mệnh giá khi đưa tiền, rồi đếm lại tiền thối ngay tại chỗ.", "Say the amount out loud as you hand it over, then count your change on the spot."]],
+[["“Chỗ đó đóng cửa rồi”", "“That place is closed today”"], ["Người lạ bảo điểm bạn sắp tới đóng cửa để mời đi tour khác. Cứ tới tận nơi, hoặc xem giờ mở cửa trên trang này.", "A stranger says the sight is shut and offers a different tour. Go and see for yourself, or check the opening hours on this site."]]
+], "nguon": [["Local Vietnam", "https://localvietnam.com/blog/scams-in-vietnam/"], ["Vietnam National Authority of Tourism", "https://vietnam.travel/plan-your-trip/health-safety"]]},
+{"id": "qua-duong", "hinh": "di-bo", "ten": ["Qua đường như người Sài Gòn", "Cross the road like a local"], "tom": ["Xe không dừng hẳn, xe lách qua bạn. Bí quyết là đi thật đều.", "Traffic doesn’t stop, it flows around you. The trick is to be predictable."], "the": [
+[["Đi đều, đừng chạy", "Steady, never run"], ["Bước chậm và đều để người lái đoán được đường đi của bạn. Đừng lùi lại đột ngột.", "Walk slowly at one pace so riders can read your path. Don’t dart, and don’t jump back."]],
+[["Nhìn vào người lái", "Look at the riders"], ["Chỉ bước xuống khi thấy họ đã nhìn thấy bạn, giơ một tay lên cho dễ thấy.", "Step out once they’ve seen you, with one hand raised so you’re easy to spot."]],
+[["Nhường xe to", "Let the big ones pass"], ["Xe buýt, xe tải: đợi qua hẳn rồi mới đi.", "Wait until buses and trucks have gone."]],
+[["Đèn xanh vẫn phải nhìn", "Look even on green"], ["Xe rẽ vẫn có thể đang chạy tới. Đông nhất là 7:00–9:00 và 16:30–18:30.", "Turning vehicles may still be coming. It’s busiest 7–9 am and 4:30–6:30 pm."]]
+], "nguon": [["Local Vietnam", "https://localvietnam.com/blog/crossing-the-road-in-vietnam/"], ["Visit HCMC", "https://visithcmc.vn/"]]},
+{"id": "cu-xu", "hinh": "dinh", "ten": ["Vào chùa, chụp ảnh, chào hỏi", "Temples, photos, hellos"], "tom": ["Vài phép lịch sự nhỏ, đổi lại nhiều nụ cười.", "Small courtesies that earn big smiles."], "the": [
+[["Áo che vai, quần quá gối", "Cover shoulders and knees"], ["Ở chùa, đền, nhà thờ. Bỏ giày dép và nón trước khi vào gian thờ.", "At pagodas, temples and churches. Take off shoes and hat before entering the prayer hall."]],
+[["Xin phép trước khi chụp người", "Ask before photographing people"], ["Giơ máy lên, cười và đợi họ gật đầu.", "Lift the camera, smile, wait for the nod."]],
+[["Đưa bằng hai tay", "Use both hands"], ["Đưa tiền, đưa đồ cho người lớn tuổi thì dùng hai tay hoặc tay phải. Tránh xoa đầu, chỉ tay vào người khác.", "Pass things to older people with both hands or your right. Avoid pointing at people or touching their head."]],
+[["Đừng mang thuốc lá điện tử", "Leave the vape at home"], ["Thuốc lá điện tử, thuốc lá nung nóng bị cấm với mọi người, kể cả du khách. Phạt 3–5 triệu đồng và tịch thu máy.", "E-cigarettes and heated tobacco are banned for everyone, visitors included. The fine is 3–5 million₫ and the device is taken away."]]
+], "nguon": [["Vietnam National Authority of Tourism", "https://vietnam.travel/things-to-do/vietnamese-etiquette-travellers"], ["Vietnam Tourism", "https://www.vietnamtourism.com/en/vietnam-s-vape-ban-what-travellers-risk-with-e-cigarettes"]]},
+{"id": "an-uong", "hinh": "to", "ten": ["Ăn uống yên tâm", "Eat and drink with ease"], "tom": ["Quán đông khách, nấu tại chỗ là lựa chọn tốt nhất.", "A busy stall that cooks in front of you is your best bet."], "the": [
+[["Nước uống", "Water"], ["Uống nước đóng chai, đừng uống thẳng từ vòi.", "Stick to bottled water. Don’t drink from the tap."]],
+[["Ăn chay", "Vegetarian"], ["Tìm chữ “chay”: quán chay, cơm chay, phở chay. Mùng 1 và rằm có nhiều món chay hơn.", "Look for the word “chay”: quán chay is a vegetarian restaurant, phở chay is meat-free phở. On the 1st and 15th of the lunar month there’s even more choice."]],
+[["Nước mắm có ở khắp nơi", "Fish sauce is everywhere"], ["", "Even in dishes that look vegetarian. Say “không nước mắm” (no fish sauce), or show the card further down."], null, null, "en"],
+[["Dị ứng thức ăn", "Food allergies"], ["Nói với quán trước khi gọi món. Đậu phộng, tôm, nước mắm có trong rất nhiều món.", "Show the staff an allergy card before you order (see the cards below). Peanuts, shrimp and fish sauce turn up in a great many dishes."]]
+], "nguon": [["Vietnam National Authority of Tourism", "https://vietnam.travel/plan-your-trip/health-safety"], ["Vietnam National Authority of Tourism, ăn chay", "https://vietnam.travel/things-to-do/vegetarian-guide-vietnam"]]},
+{"id": "nang-mua", "hinh": "bien", "ten": ["Nắng và mưa", "Heat and rain"], "tom": ["Khô ráo từ tháng 12 tới tháng 4. Từ tháng 5 tới tháng 11 hay mưa rào buổi chiều.", "Dry from December to April. From May to November, expect afternoon downpours."], "the": [
+[["Trong túi nên có", "In your bag"], ["Nón, kem chống nắng, chai nước, áo mưa mỏng và bọc ni lông cho điện thoại.", "Hat, sunscreen, water, a thin raincoat and a plastic bag for your phone."]],
+[["Mệt vì nắng", "If the heat gets to you"], ["Thấy yếu, chóng mặt hoặc buồn nôn thì vào chỗ mát và gọi giúp đỡ ngay, 115 là cấp cứu.", "If you feel weak, dizzy or sick, get out of the sun and get medical help straight away. 115 is the ambulance."]],
+[["Dự báo theo từng sự kiện", "Forecast for each event"], ["Lịch sự kiện của Mèo có dự báo 10 ngày tới.", "My event calendar shows the weather for the next 10 days."], "../su-kien/#lich", ["Mở lịch", "Open the calendar"]]
+], "nguon": [["Vietnam National Authority of Tourism", "https://vietnam.travel/plan-your-trip/health-safety"]]},
+{"id": "ngay-nghi", "hinh": "lich", "ten": ["Ngày nào đóng cửa", "Closed days and holidays"], "tom": ["Xem nhanh trước khi lên lịch.", "Check these before you fix your plans."], "the": [
+[["Thứ Hai", "Mondays"], ["Bảo tàng Lịch sử nghỉ.", "The Museum of History is closed."]],
+[["Tết Dương lịch 1/1", "New Year’s Day, 1 January"], ["Metro miễn phí cả ngày. Trung tâm rất đông từ tối 31/12.", "The metro is free all day. The centre is packed from the evening of the 31st."], null, null, "", "2027-01-01"],
+[["Tết Nguyên đán 2027", "Tết 2027 (Lunar New Year)"], ["Mùng 1 là thứ Bảy 6/2/2027, cơ quan nghỉ 4–10/2. Tết 2026, nhiều quán nhỏ nghỉ từ 29 Tết tới mùng 6, mùng 7, quán còn mở có thể phụ thu.", "New Year’s Day is Saturday 6 February 2027, and public offices close 4–10 February. At Tết 2026 many small restaurants shut for a week or more, and some that stayed open added a holiday surcharge."], null, null, "", "2027-02-12"],
+[["Tết vẫn đi được", "What stayed open at Tết"], ["Tết 2026, Bảo tàng Chứng tích Chiến tranh mở xuyên Tết, Bảo tàng Mỹ thuật chỉ nghỉ ngày 29. Đường sách và quán cà phê ở 42 Nguyễn Huệ vẫn mở.", "In 2026 the War Remnants Museum opened every day and the Fine Arts Museum closed for just one. Book Street and the cafés at 42 Nguyễn Huệ stayed open too."], null, null, "", "2027-02-12"]
+], "nguon": [["VTC News", "https://vtcnews.vn/lich-nghi-tet-nguyen-dan-dinh-mui-2027-ar1054475.html"], ["Dân trí", "https://dtinews.dantri.com.vn/culture-and-sport/hcm-city-museums-remain-open-over-tet-20260214140734623.htm"], ["Znews", "https://znews.vn/khach-ngoai-boi-roi-vi-quan-an-tphcm-dong-cua-nghi-tet-post1629062.html"]]},
+{"id": "can-gap", "hinh": "ghim", "ten": ["Khi cần gấp", "When you need it fast"], "tom": ["Nhà thuốc mở cả đêm, nhà vệ sinh và chuyện nhỏ hay quên.", "All-night pharmacies, toilets and small things people forget."], "the": [
+[["Nhà thuốc 24/7", "24-hour pharmacies"], ["Pharmacity: 97 Hai Bà Trưng, 13A Lê Thánh Tôn, 327 Phạm Ngũ Lão, 124 Cống Quỳnh.", "Pharmacity: 97 Hai Bà Trưng, 13A Lê Thánh Tôn, 327 Phạm Ngũ Lão, 124 Cống Quỳnh."]],
+[["Phòng khám 24/7", "24-hour clinic"], ["Family Medical Practice, Diamond Plaza, 34 Lê Duẩn. Gọi 028 3822 7848.", "Family Medical Practice, Diamond Plaza, 34 Lê Duẩn. Call 028 3822 7848."]],
+[["Nhà vệ sinh", "Toilets"], ["Có nhà vệ sinh miễn phí dọc phố Bùi Viện. Ở nơi khác, ghé quán cà phê hoặc nơi đang tham quan là chắc nhất.", "There are free ones along Bùi Viện Street. Elsewhere, your safest bet is a café or the sight you’re visiting."]],
+[["Ổ cắm điện", "Power sockets"], ["", "220 volts, and most sockets take round two-pin plugs."], null, null, "en"]
+], "nguon": [["Pharmacity", "https://www.pharmacity.vn/nha-thuoc-24-24-o-tp-hcm.htm"], ["Family Medical Practice", "https://www.vietnammedicalpractice.com/"], ["VnExpress", "https://vnexpress.net/cam-nang-du-lich-tp-hcm-4608205.html"]]}
+],
+"so": [
+["113", ["Công an", "Police"], ["", ""]],
+["115", ["Cấp cứu", "Ambulance"], ["", ""]],
+["114", ["Cứu hỏa", "Fire"], ["", ""]],
+["1087", ["Tổng đài du lịch, 24/7", "Tourist hotline, 24/7"], ["", ""]],
+["1022", ["Hỗ trợ du khách, bấm phím 8", "Visitor support, then press 8"], ["", ""]],
+["028 38 27 27 27", ["Taxi Vinasun", "Vinasun taxi"], ["", ""]]
+],
+"tro_giup": ["Bị chặt chém hay lạc đường, ghé Trung tâm Hỗ trợ Du khách ở Công viên 23/9, góc Phạm Ngũ Lão – Đề Thám, mở 8:00–20:30.", "Overcharged or lost? Visit the Visitor Information and Support Center in 23/9 Park, corner of Phạm Ngũ Lão and Đề Thám, open 8 am–8:30 pm."],
+"cau": [
+["Say it", [["Xin chào", "sin chow", "Hello"], ["Cảm ơn", "gahm uhn", "Thank you"], ["Bao nhiêu tiền?", "bow nyew tee-en", "How much is it?"], ["Mắc quá!", "mahk wah", "Too expensive! (say it with a smile)"], ["Không, cảm ơn", "khohm, gahm uhn", "No, thank you"], ["Tính tiền giùm", "tin tee-en yoom", "The bill, please"], ["Ngon quá!", "ngon wah", "Delicious!"], ["Em ơi", "em oy", "Excuse me (to call a younger waiter)"]]],
+["Show it to your driver", [["Cho tôi tới chợ Bến Thành.", "", "Please take me to Bến Thành Market."], ["Cho tôi tới Nhà hát Thành phố.", "", "Please take me to the Opera House."], ["Cho tôi tới sân bay Tân Sơn Nhất, ga quốc tế T2.", "", "Please take me to Tân Sơn Nhất Airport, international terminal T2."], ["Cho tôi xuống ở đây.", "", "Please let me out here."]]],
+["Show it at the restaurant", [["Tôi ăn chay, không ăn thịt, cá, tôm và nước mắm.", "", "I’m vegetarian: no meat, fish, shrimp or fish sauce."], ["Tôi bị dị ứng đậu phộng. Món này có đậu phộng không?", "", "I’m allergic to peanuts. Does this dish have peanuts?"], ["Tôi bị dị ứng tôm, cua và hải sản có vỏ. Món này có không?", "", "I’m allergic to shrimp, crab and shellfish. Does this dish have any?"], ["Đừng cho cay giùm tôi.", "", "Please make it not spicy."]]],
+["Show it when you need help", [["Nhà vệ sinh ở đâu?", "", "Where is the toilet?"], ["Tôi cần bác sĩ. Gọi giùm tôi 115.", "", "I need a doctor. Please call 115 for me."], ["Tôi bị mất đồ. Đồn công an gần nhất ở đâu?", "", "My things were stolen. Where is the nearest police station?"], ["Nhà thuốc gần nhất ở đâu?", "", "Where is the nearest pharmacy?"]]]
+]
+}

@@ -39,7 +39,7 @@
 {"so": "109", "ten": "Nhà ga T3 – Hàm Nghi – Lê Lai", "y": [["Giờ chạy", "5:30–22:40"], ["Vé", "15.000đ cả tuyến, 8.000đ nửa tuyến"], ["Đi mất", "khoảng 45 phút"], ["Đón ở đâu", "chỉ nhà ga T3"]]},
 {"so": "152", "ten": "Nhà ga T1, T2 – Hàm Nghi – Trần Hưng Đạo", "y": [["Giờ chạy", "5:15–19:00"], ["Vé", "5.000–6.000đ"], ["Đón ở đâu", "nhà ga T1 và T2"]]}
 ],
-"ghi": "Sau 19:00 ở T1, T2 và sau 22:40 ở T3 thì gọi xe công nghệ hoặc taxi.",
+"ghi": "Hai tuyến này đều có trong danh sách miễn vé của thành phố từ tháng 7/2026, nên giá trên là giá khi không miễn. Sau 19:00 ở T1, T2 và sau 22:40 ở T3 thì gọi xe công nghệ hoặc taxi.",
 "nguon": [["VNPAY", "https://vnpayapp.vn/blog/san-bay-tan-son-nhat"], ["Tuổi Trẻ", "https://tuoitre.vn/dieu-chinh-hoat-dong-tuyen-xe-buyt-so-1-4-15-43-65-va-152-20260111085106193.htm"], ["MIA.vn", "https://mia.vn/cam-nang-du-lich/cac-tuyen-xe-buyt-tp-hcm-17419"]]
 },
 "xe_buyt": {

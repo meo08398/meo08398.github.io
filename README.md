@@ -5,6 +5,8 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 - `index.html`: toàn bộ nội dung
 - `style.css`: màu sắc, bố cục
 - `di-lai/`: trang đi lại
+- `cam-nang/`: trang mẹo cho khách
+- `ngon-ngu/`: bản tiếng Anh. `en/` là trang tiếng Anh tự tạo, không sửa tay
 - `trang.js`: lọc địa điểm, khung chi tiết, băng ảnh, chia sẻ
 - `anh/`: logo Mèo Siêu Quậy và ảnh địa điểm (bản `-nho` cho điện thoại)
 - `chia-se.jpg`: ảnh hiện ra khi gửi link
@@ -31,7 +33,7 @@ Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ
 
 - `nguon/menu.js`: nơi duy nhất sửa Menu. `NHOM` là các nhóm theo thứ tự khách cần: tham quan, ăn và chơi, đi lại, sự kiện, lịch trình, phần còn lại. Mỗi mục là `[tên, hình, trang, phần]`, hình vẽ nằm ở `HINH`. Tên dưới 18 ký tự để vừa ô trên điện thoại. Hàng tiêu đề của bảng để dành chỗ cho nút đổi ngôn ngữ
 - `menu.js` ở thư mục gốc: mở và đóng bảng. Kiểu dáng: phần `.mn` trong `style.css`
-- Sửa xong chạy lại cả năm tệp `build.js` (`su-kien/nguon/`, `xu-huong/nguon/`, `bi-quyet/nguon/`, `nguon/`, rồi `di-lai/nguon/`). Đổi `id` của một phần trong trang thì sửa cả ở `NHOM`
+- Sửa xong chạy lại cả sáu tệp `build.js` (`su-kien/nguon/`, `xu-huong/nguon/`, `bi-quyet/nguon/`, `di-lai/nguon/`, `cam-nang/nguon/`, rồi `nguon/`). Đổi `id` của một phần trong trang thì sửa cả ở `NHOM`
 - Thêm trang công khai mới thì gọi `menu.nut` trong `<nav>` ngay sau logo và `menu.bang('ten-trang/')` sau `<footer>`. Không đưa `bao-cao/` vào Menu
 - Phần dạng `loc-...` mở sẵn bộ lọc địa điểm của trang du lịch, ví dụ `#loc-gan`, `#loc-toi`, `#loc-tre`
 
@@ -44,6 +46,36 @@ Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ
 - `nguon/toa-do.json`: tọa độ `[vĩ độ, kinh độ]` của địa điểm, xem trên Google Maps
 - Chỉ ghi giờ, giá, tuyến đọc được ở nguồn chính thức hoặc báo. Không tìm được thì bỏ, không đoán
 - Mỗi tối chủ nhật soát lại: giờ và giá metro, tuyến buýt được miễn vé (đang tới hết 31/12/2027), tuyến 109 và 152 đón ở nhà ga nào, bảng giờ buýt sông (ảnh trên saigonwaterbus.com/lich-khoi-hanh), giá xe đạp TNGo. Ngày lễ có giờ riêng hoặc miễn vé thì ghi vào `metro.bao`, có `den` để tự ẩn; hết hạn thì thay bằng thông báo mới, không có thì giữ nguyên vì trang đã tự ẩn
+
+## Trang mẹo cho khách (`cam-nang/`)
+
+Địa chỉ: https://meo08398.github.io/cam-nang/ và https://meo08398.github.io/en/guide/. Chủ trang yêu cầu (30/12/2026): hữu ích hơn cả hướng dẫn viên lâu năm.
+
+- `cam-nang/cam-nang.json`: toàn bộ nội dung, mỗi câu là cặp `[tiếng Việt, tiếng Anh]`. Sửa xong chạy `node cam-nang/nguon/build.js`
+- Thẻ trong `the`: `[tên, lời khuyên, link, chữ của link, "en" nếu chỉ dành cho khách nước ngoài, ngày hết hạn]`. Qua ngày hết hạn thì trang tự ẩn thẻ đó
+- `cau`: thẻ câu nói để khách chìa cho người bán, tài xế xem. `so`: số khẩn cấp, chỉ sửa khi đã mở nguồn nhà nước
+- Chỉ ghi điều đọc được ở nguồn còn mới. Không khuyên về y tế hay luật, chỉ nói gọi ai. Danh sách nhà vệ sinh công cộng của thành phố chưa có nguồn mới nên chưa đưa vào
+- Mỗi tháng soát lại giá xe từ sân bay, buýt 109 và 152, nhà thuốc 24/7, rồi đổi `soat`. Trước Tết soát thẻ Tết
+
+## Tiếng Anh (`ngon-ngu/`)
+
+Chủ trang yêu cầu (30/12/2026): chuyển qua lại Việt – Anh ở mọi trang, phần nào chưa có tiếng Anh thì ẩn đi cho gọn. Xu hướng và Bí quyết chỉ có tiếng Việt.
+
+**Khi cập nhật hằng ngày, chỉ có hai việc:**
+
+- Sự kiện mới trong `su-kien.json`: thêm `en` ngay lúc viết, dạng `"en":{"ten":"...","mo_ta":"..."}`. Thêm `gio`, `gia`, `dia_diem`, `chuong_trinh` khi trong đó có chữ tiếng Việt cần dịch; xem các sự kiện đang có làm mẫu. Chuyện chỉ hợp người Việt (kịch nói, buổi gặp fan) thì ghi `"en":false`, trang tiếng Anh bỏ qua
+- Quán mới trong `mon`: thêm `en` giống các quán đang có
+
+Rồi chạy `node su-kien/nguon/kiem-tra.js`. Dòng CẢNH BÁO cho biết chỗ còn thiếu tiếng Anh; thiếu thì trang tiếng Anh tự ẩn mục đó, trang tiếng Việt vẫn đủ, nên không phải chờ mới đăng được. Dịch ngắn, tự nhiên, giữ tên riêng có dấu, giờ dạng `7 pm`, giá dạng `60,000₫`.
+
+**Khi sửa giao diện hay nội dung khác:**
+
+- Chữ tiếng Việt là khóa. Sửa một câu thì sửa cả câu đó trong `ngon-ngu/en-trang.js`, không thì lệnh build báo CẢNH BÁO và câu đó bị ẩn ở trang tiếng Anh
+- `en-trang.js`: chữ trong trang. `en.js`: chữ do mã trong trình duyệt hiện ra, gọi bằng `T('... {n} ...',{n})`. `en-le-hoi.js`: lễ hội hằng năm. `cam-nang.json` tự có cặp Việt – Anh
+- `dich.js`: mỗi tệp `build.js` gọi `ghi(tep, html)` để viết trang tiếng Việt và trang tiếng Anh tương ứng. Bọc `<!--vi-->...<!--/vi-->` quanh phần chỉ có ở trang tiếng Việt, `<!--en ... en-->` quanh phần chỉ có ở trang tiếng Anh
+- `nn.js`: nút đổi ngôn ngữ, nhớ lựa chọn trong máy người xem, đổi link trong trang. Người dùng trình duyệt không phải tiếng Việt vào lần đầu thì có dòng mời xem tiếng Anh, không tự chuyển
+- Hỏi Mèo tiếng Anh: `hoi-meo/tra-loi-en.js`, dữ liệu `du-lieu-en.json` tự tạo khi chạy `node nguon/build.js`
+- Thêm ngôn ngữ khác: chép `en.js`, `en-trang.js`, `en-le-hoi.js` sang mã mới rồi khai báo ở đầu `dich.js` và `nn.js`
 
 ## Gần bạn lúc này (`gan-ban.js`)
 
@@ -213,4 +245,4 @@ Khung chat ở góc dưới bên phải của trang du lịch, trang sự kiện
 - `hoi.js`, `hoi.css`: khung chat. Google Analytics chỉ nhận loại câu hỏi (`hoi-meo`), không nhận nội dung người xem gõ
 - `du-lieu.json`: tự tạo khi chạy `node nguon/build.js`, không sửa tay. Sự kiện và xu hướng đọc thẳng từ `su-kien/su-kien.json`, `xu-huong/xu-huong.json` nên luôn theo bản mới nhất
 - `nguon/du-lieu.js`: tên gọi khác của từng địa điểm. Thêm địa điểm mới vào `nguon/build.js` thì phải thêm tên gọi ở đây
-- Sửa bất kỳ tệp nào trong `hoi-meo/` thì chạy lại cả ba tệp `build.js` (`nguon/`, `su-kien/nguon/`, `xu-huong/nguon/`)
+- Sửa bất kỳ tệp nào trong `hoi-meo/` thì chạy lại cả sáu tệp `build.js`. Đổi cách trả lời thì xem cả `tra-loi-en.js`

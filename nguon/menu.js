@@ -2,12 +2,13 @@
 // Mỗi mục: [tên, hình, trang ('' là trang du lịch), phần trong trang]. Phần dạng "loc-..." là bộ lọc địa điểm, trang.js xử lý.
 const fs=require('fs'),h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8);
 const NHOM=[
-['Tham quan','lam',[['Nơi nên đến trước','sao','','noi-bat'],['Gần trung tâm','ghim','','loc-gan'],['Miễn phí','ve','','loc-mien-phi'],['Mọi địa điểm','dinh','','dia-diem']]],
+['Tham quan','lam',[['Nơi nên đến trước','sao','','noi-bat'],['Gần trung tâm','ghim','','loc-gan'],['Miễn phí','ve','','loc-mien-phi'],['Mọi địa điểm','dinh','','dia-diem'],['Trang chủ','nha','','top']]],
 ['Ăn và chơi','do',[['Ăn gần trung tâm','to','','an-uong'],['Buổi tối','trang','','buoi-toi'],['Đi cùng trẻ nhỏ','bong','','loc-tre'],['Phim chiếu rạp','phim','xu-huong/','phim']]],
 ['Đi lại','luc',[['Đi bộ một vòng','di-bo','di-lai/','tuyen'],['Tới từng điểm','ghim','di-lai/','toi-noi'],['Metro','metro','di-lai/','metro'],['Từ sân bay','may-bay','di-lai/','san-bay'],['Xe buýt','buyt','di-lai/','xe-buyt'],['Buýt sông','tau','di-lai/','buyt-song'],['Xe đạp','xe-dap','di-lai/','xe-dap'],['Trả tiền, vé','the','di-lai/','tra-tien']]],
+['Mẹo cho khách','vang',[['Vừa xuống sân bay','may-bay','cam-nang/','san-bay'],['Tiền bạc','the','cam-nang/','tien'],['Tránh bị chặt chém','tin','cam-nang/','tranh-mat-tien'],['Qua đường','di-bo','cam-nang/','qua-duong'],['Mưa, nắng gắt','bien','cam-nang/','theo-troi'],['Ngày đóng cửa','lich','cam-nang/','ngay-nghi'],['Số khẩn cấp','cuu','cam-nang/','khan-cap'],['Say it in Vietnamese','noi','cam-nang/','cau-noi','en']]],
 ['Sự kiện','do',[['Lịch từng ngày','lich','su-kien/','lich'],['Sắp diễn ra','phao','su-kien/','sap-toi'],['Đêm nhạc','nhac','su-kien/?loai=am-nhac','sap-toi'],['Lễ hội cả năm','den','su-kien/','hang-nam']]],
 ['Lịch trình','lam',[['Đi bộ theo giờ','di-bo','','tuyen'],['Gợi ý theo ngày','duong','','lich-trinh'],['Biển, thiên nhiên','bien','','loc-bien'],['Phà, ra Côn Đảo','tau','','di-lai']]],
-['Đang hot và thêm nữa','vang',[['Xu hướng','lua','xu-huong/','chu-de'],['Tin nổi bật','tin','xu-huong/','tin'],['Bí quyết xây kênh','bong-den','bi-quyet/',''],['Trang chủ','nha','','top']]]];
+['Đang hot và thêm nữa','vang',[['Xu hướng','lua','xu-huong/','chu-de'],['Tin nổi bật','tin','xu-huong/','tin'],['Bí quyết xây kênh','bong-den','bi-quyet/','']],'vi']];
 // Hình vẽ khung 24 x 24: [phần tô nhạt, phần nét]
 const SAO='M12 3.200l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 17l-5.400 2.900 1.100-6.100-4.500-4.200 6.100-.8z',GHIM='M12 21.500s7.500-6.500 7.500-12a7.500 7.500 0 0 0-15 0c0 5.500 7.500 12 7.500 12z';
 const SONG='M2.500 21c1.600 0 1.600-1 3.200-1s1.600 1 3.200 1 1.600-1 3.100-1 1.600 1 3.200 1 1.600-1 3.200-1 1.600 1 3.100 1',tron=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0-${2*r} 0z`;
@@ -46,6 +47,7 @@ tin:['M7.500 8.500h6V12h-6z','M4 5h13v14.500H6a2 2 0 0 1-2-2zM17 9h3.500v8.500a2
 nhac:[tron(6.5,18,2.5)+tron(16.5,16,2.5),'M9 18V6l10-2v12'],
 'bong-den':['M12 3a6.500 6.500 0 0 1 3.800 11.800c-.6.5-.8 1.200-.8 2.200H9c0-1-.2-1.700-.8-2.200A6.500 6.500 0 0 1 12 3z','M9.500 20h5'],
 nha:['M6 9.500 12 4.500l6 5V20H6z','M3.500 11.500 12 4.500l8.500 7M10 20v-5.500h4V20']};
+HINH.cuu=[tron(12,12,9),'M12 7.500v9M7.500 12h9'];HINH.noi=['M4 5h16v11h-8l-4.500 4V16H4z','M8 9h8M8 12h5'];
 const hinh=k=>{const[a,b]=HINH[k];return`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="to" d="${a}"/>${b?`<path d="${b}"/>`:''}</svg>`};
 const BA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></svg>';
 // Nút trên thanh điều hướng, đặt ngay sau logo
@@ -55,6 +57,6 @@ const gan=(lop,chu='Gần bạn lúc này',phu='Chỗ đang mở và sự kiện
 // Bảng Menu. trang: '' (du lịch), 'su-kien/', 'xu-huong/', 'bi-quyet/', 'di-lai/'
 const bang=trang=>{const goc=trang?'../':'',di=(t,p)=>t===trang?'#'+(p||'top'):goc+t+(p&&p!=='top'?'#'+p:'')||'./';
  return`<dialog id="menu" class="mn" aria-labelledby="mn-ten"><div class="mn-dau"><h2 id="mn-ten">Bạn cần tìm gì?</h2></div>
-<div class="mn-ruot">${gan('mn-gan')}${NHOM.map(([ten,mau,ds],i)=>`<div class="mn-nhom mn-${mau}"><h3 id="mn-${i}">${ten}</h3><ul aria-labelledby="mn-${i}">${ds.map(([a,k,t,p])=>`<li><a href="${di(t,p)}"><i>${hinh(k)}</i>${a}</a></li>`).join('')}</ul></div>`).join('')}</div>
+<div class="mn-ruot">${gan('mn-gan')}${NHOM.map(([ten,mau,ds,rieng],i)=>`${rieng==='vi'?'<!--vi-->':''}<div class="mn-nhom mn-${mau}"><h3 id="mn-${i}">${ten}</h3><ul aria-labelledby="mn-${i}">${ds.map(([a,k,t,p,en])=>en?`<!--en<li><a href="${t===trang?'#'+p:'/en/guide/#'+p}"><i>${hinh(k)}</i>${a}</a></li>en-->`:`<li><a href="${di(t,p)}"><i>${hinh(k)}</i>${a}</a></li>`).join('')}</ul></div>${rieng==='vi'?'<!--/vi-->':''}`).join('')}</div>
 <button type="button" class="mn-dong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Đóng menu</span></button></dialog><script src="${goc}menu.js?v=${h('menu.js')}" defer></script>`};
 module.exports={nut,bang,hinh,gan,NHOM};
