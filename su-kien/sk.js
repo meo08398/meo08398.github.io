@@ -203,7 +203,10 @@ addEventListener('hashchange',()=>{if(/^#\d/.test(location.hash)){daMo=false;ve(
 // Tới từ Menu ở trang khác: danh sách vẽ xong mới biết vị trí đúng, nên cuộn lại tới phần được chọn
 let daToi=false;
 const ve=()=>{nay=homNay();moNgay();veLich();veNgay();veSapToi();veHangNam();ThoiTiet.tai();
-  if(!daToi){daToi=true;const x=/^#[a-z-]+$/.test(location.hash)&&$(location.hash);if(x&&x.matches('section')&&scrollY<innerHeight*3)setTimeout(()=>x.scrollIntoView({behavior:'instant'}),60)}};
+  if(!daToi){daToi=true;const x=/^#[a-z-]+$/.test(location.hash)&&$(location.hash);if(x&&x.matches('section')&&scrollY<innerHeight*3)setTimeout(()=>{
+    // Dự báo thời tiết tải sau làm các khung phía trên cao thêm: giữ đúng mục tới khi người xem chạm, cuộn hoặc hết 3 giây
+    const ve=()=>x.scrollIntoView({behavior:'instant'}),ro=new ResizeObserver(ve),thoi=()=>ro.disconnect();
+    ve();ro.observe(document.body);['wheel','touchstart','pointerdown','keydown'].forEach(k=>addEventListener(k,thoi,{once:true,passive:true}));setTimeout(thoi,3000)},60)}};
 const tai=()=>fetch('/su-kien/su-kien.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
   ds=EN?EN.suKien(d.su_kien):d.su_kien;const t=Math.floor((Date.parse(d.cap_nhat)+7*36e5)/864e5);$('#moi').textContent=T('Danh sách cập nhật ngày {x}.',{x:dmy(t)});ve();
 }).catch(()=>{ve();$('#moi').textContent=T('Chưa tải được danh sách sự kiện mới. Bạn thử mở lại trang nhé.')});
