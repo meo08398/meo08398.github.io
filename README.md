@@ -114,6 +114,7 @@ Chủ trang yêu cầu (30/12/2026): mỗi sự kiện có dự báo nhiệt đ�
 
 - Tự cập nhật: trình duyệt của người xem tải thẳng từ Open-Meteo khi mở trang và giữ lại 3 giờ. Lượt cập nhật mỗi tối không phải làm gì. Không có khóa nào trong mã
 - Open-Meteo miễn phí cho trang phi thương mại, không quảng cáo, dưới 10.000 lượt gọi mỗi ngày tính theo địa chỉ mạng, và phải ghi nguồn CC BY 4.0 (open-meteo.com/en/terms). Trang đặt quảng cáo hoặc thu phí thì phải mua gói trả tiền hoặc đổi nguồn
+- Nguồn dự phòng: MET Norway (api.met.no), chỉ hỏi khi Open-Meteo lỗi, chậm quá 7 giây hoặc báo hết lượt. Lượt của Open-Meteo tính theo địa chỉ mạng, nên người dùng mạng di động chung địa chỉ có thể hết lượt dù trang ít người xem. MET Norway cũng miễn phí, CC BY 4.0, cho trang ít người xem gọi thẳng từ trình duyệt (dưới 20 lượt mỗi giây toàn trang). Nguồn này có khoảng 9 ngày, không có phần trăm khả năng mưa, UV và gió giật chỉ có 60 giờ đầu. Trang ghi đúng tên nguồn đang dùng
 - Chỉ gửi tọa độ cố định của khu tổ chức (`NOI`): Sài Gòn dùng một điểm chung, `xa` chọn theo tên trong `dia_diem` (Vũng Tàu, Bình Dương, Cần Giờ, Côn Đảo). Nơi `xa` mới thì thêm vào `NOI` và `XA`, không có thì `kiem-tra.js` báo lỗi
 - Khung giờ đọc từ `gio`. Chưa rõ giờ thì xem 8–18 giờ, chỉ ghi "tối" thì 18–23 giờ, chỉ có giờ bắt đầu thì tính 3–4 giờ. Sự kiện nhiều ngày thì xem ngày gần nhất còn mở; bấm từng ngày trên lịch để xem ngày khác
 - Trong nhà hay ngoài trời đoán theo tên nơi (`TRONG`, `NGOAI`). Đoán sai thì ghi `cho` cho sự kiện đó

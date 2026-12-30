@@ -1,4 +1,4 @@
-// Dự báo thời tiết cho từng sự kiện và ký hiệu trên lịch. Trình duyệt của người xem tự tải từ Open-Meteo, không cần khóa.
+// Dự báo thời tiết cho từng sự kiện và ký hiệu trên lịch. Trình duyệt của người xem tự tải từ Open-Meteo, dự phòng là MET Norway, đều không cần khóa.
 // Trang vẫn chạy bình thường khi không tải được. Ngưỡng, nguồn và cách xem thử: README, phần Thời tiết.
 (g=>{
 const L=g.Lich||require('./lich.js'),CO=typeof document!=='undefined';
@@ -18,11 +18,11 @@ const VI={
  ngay:'Thời tiết Sài Gòn cả ngày',
  kyNang:'Nắng gắt: từ 35°C hoặc chỉ số UV từ 11',kyMua:'Mưa to: trên 50 mm một ngày hoặc trên 25 mm trong 12 giờ',
  khong:n=>'Từ nay đến '+n+' chưa có ngày nào nắng gắt hay mưa to.',
- nguon:(t)=>['Dự báo tải lúc '+t+', có cho 10 ngày tới, càng xa càng dễ đổi. Số liệu: ',', Mèo gộp theo giờ sự kiện.'],
+ nguon:(t)=>['Dự báo tải lúc '+t+', có cho tối đa 10 ngày tới, càng xa càng dễ đổi. Số liệu: ',', Mèo gộp theo giờ sự kiện.'],
  bao:['Đây không phải tin cảnh báo bão. Tin bão chính thức: ','Trung tâm Dự báo Khí tượng Thủy văn Quốc gia','.'],
  loi:['Chưa tải được dự báo thời tiết. Xem tại ','Trung tâm Dự báo Khí tượng Thủy văn Quốc gia','.'],
  mau:'Số liệu mẫu để xem thử, không phải dự báo thật.',
- rieng:'Dự báo thời tiết tải thẳng từ Open-Meteo. Trang chỉ gửi tọa độ khu tổ chức sự kiện, không gửi vị trí của bạn. Như mọi trang web, Open-Meteo thấy địa chỉ mạng của máy bạn.',
+ rieng:'Dự báo thời tiết tải thẳng từ Open-Meteo hoặc Viện Khí tượng Na Uy (MET Norway). Trang chỉ gửi tọa độ khu tổ chức sự kiện, không gửi vị trí của bạn. Như khi mở mọi trang web, các nơi này thấy địa chỉ mạng của máy bạn.',
  link:'https://www.nchmf.gov.vn/kttv/'};
 const gioEn=h=>(h%12||12)+(h>=12&&h<24?' pm':' am');
 const EN={
@@ -35,11 +35,11 @@ const EN={
  ngay:'Saigon weather, whole day',
  kyNang:'Strong sun: 35°C or more, or UV index 11 or more',kyMua:'Heavy rain: over 50 mm in a day, or over 25 mm in 12 hours',
  khong:n=>'No day of strong sun or heavy rain from now to '+n+'.',
- nguon:t=>['Forecast loaded at '+t+', covering the next 10 days. The further off, the less certain. Data: ',', combined by event hours for this site.'],
+ nguon:t=>['Forecast loaded at '+t+', covering up to the next 10 days. The further off, the less certain. Data: ',', combined by event hours for this site.'],
  bao:['This is not a storm warning. Official storm bulletins: ','National Centre for Hydro-Meteorological Forecasting','.'],
  loi:['The weather forecast could not be loaded. Check the ','National Centre for Hydro-Meteorological Forecasting','.'],
  mau:'Preview with sample figures, not a real forecast.',
- rieng:'The weather forecast comes straight from Open-Meteo. This site sends only the coordinates of the event area, never your location. As with any website, Open-Meteo sees your network address.',
+ rieng:'The weather forecast comes straight from Open-Meteo or MET Norway. This site sends only the coordinates of the event area, never your location. As with any website you open, they see your network address.',
  link:'https://www.nchmf.gov.vn/KttvsiteE/en-US/2/index.html'};
 const enCo=CO&&document.documentElement.lang==='en',C=enCo?EN:VI;
 const dm=n=>{const t=L.tach(n);return enCo?t.d+' '+'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[t.m-1]:t.d+'/'+t.m};
@@ -81,6 +81,21 @@ const doc=(ds,noi,luc)=>{ // câu trả lời của Open-Meteo thành kho; sai d
   if(xs.length!==noi.length)throw Error('thiếu nơi');
   noi.forEach((n,i)=>{const h=xs[i].hourly;k.d[n]={};for(const b in BIEN){if(!Array.isArray(h[BIEN[b]]))throw Error('thiếu '+b);k.d[n][b]=h[BIEN[b]]}});
   return k};
+// Nguồn dự phòng MET Norway: 60 giờ đầu theo từng giờ, sau đó 6 giờ một mốc, tới khoảng 9 ngày, không có khả năng mưa. Đổi về cùng dạng với Open-Meteo
+const docMet=(xs,noi,luc)=>{
+  const ngay=Math.floor((luc/36e5+7)/24),k={luc,ngay,nguon:'met',d:{}},n=(NGUONG.ngay+1)*24;
+  const maCua=c=>!c?null:/thunder/.test(c)?95:/heavyrain/.test(c)?65:/rain|sleet/.test(c)?61:/fog/.test(c)?45:/clearsky|fair/.test(c)?1:/partlycloudy/.test(c)?2:3;
+  noi.forEach((x,j)=>{const d=k.d[x]=Object.fromEntries(Object.keys(BIEN).map(b=>[b,Array(n).fill(null)])),ts=xs[j].properties.timeseries.map(t=>({h:Date.parse(t.time)/36e5+7-ngay*24,...t.data}));
+    if(!ts.length)throw Error('trống');
+    ts.forEach((t,i)=>{const sau=ts[i+1],i1=t.instant.details,m=t.next_1_hours||t.next_6_hours,dai=t.next_1_hours?1:6,buoc=sau?sau.h-t.h:1;
+      for(let q=0;q<buoc;q++){const h=t.h+q;if(h<0||h>=n)continue;const u=sau?q/buoc:0,may=i1.cloud_area_fraction;
+        d.nhiet[h]=i1.air_temperature+(sau?(sau.instant.details.air_temperature-i1.air_temperature)*u:0);
+        d.ma[h]=maCua(m?.summary?.symbol_code);
+        if(i1.ultraviolet_index_clear_sky!=null&&!(may>60))d.uv[h]=i1.ultraviolet_index_clear_sky;
+        if(i1.wind_speed_of_gust!=null)d.gio[h]=i1.wind_speed_of_gust*3.6}
+      if(m)for(let q=1;q<=Math.min(dai,buoc);q++){const h=t.h+q;if(h>=0&&h<n)d.mua[h]=(m.details?.precipitation_amount||0)/dai}});
+    // Giờ đã qua trong ngày hôm nay không có trong câu trả lời: để trống
+  });return k};
 const to=x=>x.length?Math.max(...x):null;
 // Tóm tắt từ giờ a tới giờ b của ngày n. Mưa, khả năng mưa và gió giật của Open-Meteo là của một giờ trước mốc
 const tom=(noi,n,a,b)=>{
@@ -102,7 +117,7 @@ const meoCua=(x,cho)=>{const M=C.meo,uot=/^(mua|dong)/.test(x.loai);
   if(uot)return x.nangTo?M.nangMua:x.loai==='mua'?M.mua:M.muaNhe;
   return x.nangTo&&x.uv>=NGUONG.uvTo?M.gat:x.t1>=NGUONG.nong?M.nong:x.ngayGio&&x.uv>=3?M.nang:x.t1<=27?M.mat:M.thuong};
 
-g.ThoiTiet={noiCua,gioCua,ngayXem,choCua,doc,tom,dacBiet,meoCua,NGUONG,VI,EN,nap:k=>{kho=k},NOI};
+g.ThoiTiet={noiCua,gioCua,ngayXem,choCua,doc,docMet,tom,dacBiet,meoCua,NGUONG,VI,EN,nap:k=>{kho=k},NOI};
 if(!CO){module.exports=g.ThoiTiet;return}
 
 // ---- Vẽ ----
@@ -153,10 +168,10 @@ const veChung=()=>{
   k.replaceChildren();s.replaceChildren();
   if(trang==='loi'){s.append(C.loi[0],lien(C.loi[1],C.link),C.loi[2]);return}
   const a=el('li'),b=el('li');a.append(hinh('nang-gat'),C.kyNang);b.append(hinh('mua-to'),C.kyMua);k.append(a,b);if(trang!=='xong')return;
-  const xs=[...Array(NGUONG.ngay+1).keys()].map(i=>kho.ngay+i);if(!xs.some(dacBiet))k.append(el('li','',C.khong(dm(xs[NGUONG.ngay]))));
+  const xs=[...Array(NGUONG.ngay+1).keys()].map(i=>kho.ngay+i).filter(n=>tom('sai-gon',n,8,18)||tom('sai-gon',n,0,24));if(xs.length&&!xs.some(dacBiet))k.append(el('li','',C.khong(dm(xs[xs.length-1]))));
   const t=new Date(kho.luc+7*36e5),[x,y]=C.nguon(t.getUTCHours()+':'+String(t.getUTCMinutes()).padStart(2,'0')+', '+dm(Math.floor(t/864e5)));
   if(mau){s.append(el('b','',C.mau));return}
-  s.append(x,lien('Open-Meteo','https://open-meteo.com/'),' (',lien('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),')'+y+' ',C.bao[0],lien(C.bao[1],C.link),C.bao[2])};
+  s.append(x,kho.nguon==='met'?lien('MET Norway','https://www.met.no/en'):lien('Open-Meteo','https://open-meteo.com/'),' (',lien('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),')'+y+' ',C.bao[0],lien(C.bao[1],C.link),C.bao[2])};
 const veLai=()=>{for(const x of[...cho])x.o.isConnected?x.lam():cho.delete(x);veChung()};
 
 // ---- Tải: giữ trong máy người xem 3 giờ; quá 3 giờ mà mất mạng thì dùng tạm bản cũ tới 24 giờ ----
@@ -173,9 +188,11 @@ const tai=()=>{
   let cu=kho;if(!cu)try{cu=JSON.parse(localStorage.getItem(KHOA))}catch{}
   if(du(cu)&&moi(cu)){dung(cu);veLai();return}
   veLai();if(dangTai)return;
-  const u='https://api.open-meteo.com/v1/forecast?latitude='+noi.map(x=>NOI[x][0])+'&longitude='+noi.map(x=>NOI[x][1])+'&hourly='+Object.values(BIEN)+'&forecast_days='+(NGUONG.ngay+1)+'&timezone=Asia%2FHo_Chi_Minh';
-  const dung_=new AbortController(),h=setTimeout(()=>dung_.abort(),12e3);
-  dangTai=fetch(u,{signal:dung_.signal,credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{const k=doc(j,noi,Date.now());dung(k);try{localStorage.setItem(KHOA,JSON.stringify(k))}catch{}})
-    .catch(()=>{if(cu&&cu.d&&cu.d['sai-gon']&&Date.now()-cu.luc<TOI_DA)dung(cu);else trang='loi'}).finally(()=>{clearTimeout(h);dangTai=null;veLai()})};
+  const lay=(u,cho_,them)=>{const a=new AbortController(),h=setTimeout(()=>a.abort(),cho_);return fetch(u,{signal:a.signal,credentials:'omit',...them}).then(r=>{if(!r.ok)throw r.status;return r.json()}).finally(()=>clearTimeout(h))};
+  const om=()=>lay('https://api.open-meteo.com/v1/forecast?latitude='+noi.map(x=>NOI[x][0])+'&longitude='+noi.map(x=>NOI[x][1])+'&hourly='+Object.values(BIEN)+'&forecast_days='+(NGUONG.ngay+1)+'&timezone=Asia%2FHo_Chi_Minh',7e3,{referrerPolicy:'no-referrer'}).then(j=>doc(j,noi,Date.now()));
+  // Open-Meteo đếm lượt theo địa chỉ mạng, mạng di động nhiều người chung một địa chỉ có thể hết lượt: khi đó hỏi MET Norway
+  const met=()=>Promise.all(noi.map(x=>lay('https://api.met.no/weatherapi/locationforecast/2.0/complete?lat='+NOI[x][0]+'&lon='+NOI[x][1],12e3))).then(j=>docMet(j,noi,Date.now()));
+  dangTai=om().catch(met).then(k=>{dung(k);try{localStorage.setItem(KHOA,JSON.stringify(k))}catch{}})
+    .catch(()=>{if(cu&&cu.d&&cu.d['sai-gon']&&Date.now()-cu.luc<TOI_DA)dung(cu);else trang='loi'}).finally(()=>{dangTai=null;veLai()})};
 Object.assign(g.ThoiTiet,{suKien,caNgay,oLich,tai});
 })(globalThis);
