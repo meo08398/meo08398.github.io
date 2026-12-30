@@ -39,6 +39,9 @@ header p{margin:.9vw 0 0;font-size:clamp(16px,1.1vw,21px);line-height:1.45}heade
 /* Thông tin nhanh */
 .nhanh{position:relative;z-index:3;margin-top:-22px;background:#fff;border-radius:var(--r);box-shadow:0 10px 34px #14252e24;display:grid;grid-template-columns:repeat(3,1fr);padding:28px 10px}
 .nhanh li{display:flex;gap:16px;padding-inline:24px;line-height:1.5}.nhanh li+li{border-left:1px solid var(--vien)}.nhanh b{display:block;font-size:17.5px}.nhanh svg{width:32px;height:32px;color:var(--do);margin-top:2px}
+/* Lối vào trang sự kiện */
+.sk-loi{margin-top:36px;display:flex;align-items:center;gap:26px;padding-right:28px;border-radius:var(--r);overflow:hidden;background:#150303;color:#fff;text-decoration:none}
+.sk-loi img{width:230px;height:150px;object-fit:cover;object-position:50% 28%;flex:none}.sk-loi .chu{flex:1}.sk-loi b{display:block;font:700 28px/1.2 Fraunces,Georgia,serif;margin-bottom:6px}.sk-loi .nut{flex:none}
 section{padding-block:clamp(60px,5.6vw,84px)}.xam{background:var(--xam)}
 /* Băng ảnh nổi bật */
 .mo{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
@@ -95,6 +98,8 @@ body{font-size:16px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 nav{position:fixed;inset:auto 0 0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -1px 0 var(--vien)}
 nav .in{padding-inline:4px;gap:0;display:grid;grid-template-columns:repeat(5,1fr);height:64px}nav .ten{display:none}
 nav a:not(.ten){display:grid;justify-items:center;align-content:center;gap:2px;height:64px;padding:0;font-size:13px;line-height:1.4;white-space:nowrap;border:0}nav svg{display:block}
+nav a[href="#noi-bat"]:not(.ten){display:none}
+.sk-loi{flex-wrap:wrap;gap:0;padding:0 18px 20px;margin-top:24px}.sk-loi img{width:calc(100% + 36px);max-width:none;margin:0 -18px 16px;height:150px}.sk-loi .chu{flex:1 1 100%}.sk-loi b{font-size:25px}.sk-loi .nut{margin-top:16px;width:100%}
 nav a[aria-current]:not(.ten){color:var(--do);box-shadow:inset 0 3px 0 var(--do)}
 .nhanh{grid-template-columns:1fr;margin-top:-30px;padding:8px 18px}.nhanh li{padding:14px 0}.nhanh li+li{border-left:0;border-top:1px solid var(--vien)}
 section{padding-block:48px}h2{font-size:32px}.mo{margin-bottom:18px}.js .mui{display:none}

@@ -1,0 +1,23 @@
+// Kiểm tra su-kien.json trước khi đăng: node su-kien/nguon/kiem-tra.js   (thoát mã 1 nếu có lỗi)
+const fs=require('fs'),loi=[],bao=x=>loi.push(x);
+const d=JSON.parse(fs.readFileSync('su-kien/su-kien.json')),anh=[...Object.keys(JSON.parse(fs.readFileSync('nguon/anh.json'))),'phao-hoa','lang-ong'];
+const L=['le-hoi','am-nhac','trien-lam','gia-dinh','the-thao','am-thuc','ton-giao'],K=['trung-tam','lan-can','xa'];
+const TRUONG=['id','ten','loai','khu','tu','den','het','gio','dia_diem','ban_do','gia','mien_phi','noi_bat','anh','mo_ta','nguon','trang_thai'];
+const ngay=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
+if(isNaN(Date.parse(d.cap_nhat))||!/\+07:00$/.test(d.cap_nhat))bao('cap_nhat phải là giờ Việt Nam, dạng 2027-01-05T06:00:00+07:00');
+if(!Array.isArray(d.su_kien)||!d.su_kien.length)bao('danh sách trống');
+const id=new Set(),ten=new Set();
+for(const e of d.su_kien||[]){const t=e.id||e.ten;
+ for(const k of['id','ten','loai','khu','tu','den','dia_diem','mo_ta'])if(!e[k]||typeof e[k]!=='string')bao(t+': thiếu '+k);
+ for(const k in e)if(!TRUONG.includes(k))bao(t+': trường lạ '+k);
+ if(id.has(e.id))bao(t+': trùng id');id.add(e.id);
+ const n=(e.ten+e.tu).toLowerCase();if(ten.has(n))bao(t+': trùng tên và ngày');ten.add(n);
+ if(!L.includes(e.loai))bao(t+': loai sai');if(!K.includes(e.khu))bao(t+': khu sai');
+ if(!ngay(e.tu)||!ngay(e.den)||e.den<e.tu)bao(t+': ngày sai');
+ if(e.het&&isNaN(Date.parse(e.het)))bao(t+': het sai');
+ if(e.anh&&!anh.includes(e.anh))bao(t+': không có ảnh '+e.anh);
+ if(e.trang_thai&&!['huy','doi'].includes(e.trang_thai))bao(t+': trang_thai sai');
+ if(!Array.isArray(e.nguon)||!e.nguon.length||e.nguon.some(x=>x.length!==2||!/^https:\/\//.test(x[1])))bao(t+': cần nguồn [tên, link https]');
+ if(/<|>/.test(JSON.stringify(e)))bao(t+': không dùng thẻ HTML');
+ if((e.mo_ta||'').length>330)bao(t+': mo_ta quá dài');}
+if(loi.length){console.error(loi.join('\n'));process.exit(1)}console.log('OK,',d.su_kien.length,'sự kiện');

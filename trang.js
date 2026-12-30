@@ -75,4 +75,11 @@ const mark=()=>{
   for(const l of links)l.hash==='#'+id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current');
 };
 addEventListener('scroll',mark,{passive:true});new ResizeObserver(mark).observe(document.body);mark();
+
+// Lấy vài sự kiện nổi bật ở trung tâm cho khung mời xem trang sự kiện
+fetch('su-kien/su-kien.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+  const g=n=>new Date(Date.now()+7*36e5+n*864e5).toISOString().slice(0,10),nay=g(0),het=g(10);
+  const x=d.su_kien.filter(e=>e.khu==='trung-tam'&&e.trang_thai!=='huy'&&e.den>=nay&&e.tu<=het&&!(e.het&&Date.parse(e.het)<Date.now())).sort((a,b)=>!!b.noi_bat-!!a.noi_bat||(a.tu<b.tu?-1:1)).slice(0,3);
+  if(x.length)$('#sk-tin').textContent='Trong 10 ngày tới: '+x.map(e=>e.ten).join('; ')+'.';
+}).catch(()=>{});
 }
