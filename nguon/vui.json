@@ -1,0 +1,11 @@
+{
+"soat": "2026-12-30",
+"noi": [
+{"id": "nguyen-hue", "hinh": "di-bo", "ten": "Phố đi bộ Nguyễn Huệ", "chu": "Dạo phố, ngồi xem người qua lại, lên quán cà phê trong chung cư số 42.", "gio": "Vui nhất buổi tối", "gia": "Miễn phí", "dc": "Đường Nguyễn Huệ, phường Sài Gòn", "nguon": ["Vietnam Tourism", "https://www.vietnamtourism.com/vi/nha-hat-lon-sai-gon-lich-su-cac-buoi-dien-ve-va-cach-tham"], "trung": "nha-hat"},
+{"id": "rong-vang", "hinh": "mat-na", "ten": "Múa rối nước Rồng Vàng", "chu": "Khoảng 45 phút, không cần biết tiếng Việt vẫn hiểu.", "gio": "18:30 mỗi tối", "gia": "380.000đ", "dc": "55B Nguyễn Thị Minh Khai, phường Bến Thành", "nguon": ["Đi Vui", "https://divui.com/blog/kinh-nghiem-xem-mua-roi-nuoc-sai-gon-rong-vang-phuong-nam/"]},
+{"id": "skydeck", "hinh": "thap", "ten": "Saigon Skydeck", "chu": "Ngắm thành phố lên đèn từ tòa Bitexco.", "gio": "9:30–21:30, vào muộn nhất 20:45", "mo": "9:30–20:45", "gia": "240.000đ", "dc": "Tòa nhà Bitexco, lối vào 2 Hải Triệu, phường Sài Gòn", "nguon": ["Vietnam Tourism", "https://www.vietnamtourism.com/vi/thap-bitexco-va-saigon-skydeck-lich-su-tam-nhin-ve-va-danh"]},
+{"id": "bui-vien", "hinh": "ly", "ten": "Phố Bùi Viện", "chu": "Phố đêm nhộn nhịp nhất thành phố, tối cuối tuần cấm xe.", "gio": "Đông nhất 21:00–1:00 sáng", "gia": "Vào phố miễn phí", "dc": "Đường Bùi Viện, phường Bến Thành", "nguon": ["Vietnam Tourism", "https://www.vietnamtourism.com/vi/pho-bui-vien-thanh-pho-ho-chi-minh-gio-mo-cua-gia-ca-an-toan"]},
+{"id": "duong-sach", "hinh": "sach", "ten": "Đường sách Nguyễn Văn Bình", "chu": "Đọc sách, uống cà phê ngay cạnh Bưu điện.", "gio": "8:00–22:00", "gia": "Miễn phí", "dc": "Đường Nguyễn Văn Bình, phường Sài Gòn", "nguon": ["MIA.vn", "https://mia.vn/cam-nang-du-lich/duong-sach-nguyen-van-binh-dac-sac-ngay-trung-tam-sai-gon-12474"]},
+{"id": "a-o-show", "hinh": "bong", "ten": "À Ố Show", "chu": "Xiếc tre và nhạc dân tộc, khoảng một giờ. Ngày diễn đổi theo tháng.", "gio": "18:00, xem lịch trước khi đi", "gia": "Giá theo hạng ghế", "dc": "Nhà hát Thành phố, 7 Công trường Lam Sơn", "nguon": ["Vietnam Tourism", "https://www.vietnamtourism.com/vi/ao-show-tai-nha-hat-thanh-pho-ho-chi-minh-lich-dien-ve"], "chi_trang": true}
+]
+}

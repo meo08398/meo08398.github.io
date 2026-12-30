@@ -4,6 +4,7 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 
 - `index.html`: toàn bộ nội dung
 - `style.css`: màu sắc, bố cục
+- `di-lai/`: trang đi lại
 - `trang.js`: lọc địa điểm, khung chi tiết, băng ảnh, chia sẻ
 - `anh/`: logo Mèo Siêu Quậy và ảnh địa điểm (bản `-nho` cho điện thoại)
 - `chia-se.jpg`: ảnh hiện ra khi gửi link
@@ -19,11 +20,26 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 
 Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ và đi phương tiện công cộng, tra được mọi phần chính từ một nút Menu ở bất cứ đâu trên trang.
 
-- `nguon/menu.js`: nơi duy nhất sửa Menu. `NHOM` là các nhóm theo thứ tự khách cần: tham quan, ăn, chơi, sự kiện, đi lại, lịch trình, phần còn lại. Mỗi mục là `[tên, hình, trang, phần]`, hình vẽ nằm ở `HINH`. Tên dưới 22 ký tự để vừa ô trên điện thoại
+- `nguon/menu.js`: nơi duy nhất sửa Menu. `NHOM` là các nhóm theo thứ tự khách cần: tham quan, ăn và chơi, đi lại, sự kiện, lịch trình, phần còn lại. Mỗi mục là `[tên, hình, trang, phần]`, hình vẽ nằm ở `HINH`. Tên dưới 18 ký tự để vừa ô trên điện thoại. Hàng tiêu đề của bảng để dành chỗ cho nút đổi ngôn ngữ
 - `menu.js` ở thư mục gốc: mở và đóng bảng. Kiểu dáng: phần `.mn` trong `style.css`
-- Sửa xong chạy lại cả bốn tệp `build.js` (`nguon/`, `su-kien/nguon/`, `xu-huong/nguon/`, `bi-quyet/nguon/`). Đổi `id` của một phần trong trang thì sửa cả ở `NHOM`
+- Sửa xong chạy lại cả năm tệp `build.js` (`su-kien/nguon/`, `xu-huong/nguon/`, `bi-quyet/nguon/`, `nguon/`, rồi `di-lai/nguon/`). Đổi `id` của một phần trong trang thì sửa cả ở `NHOM`
 - Thêm trang công khai mới thì gọi `menu.nut` trong `<nav>` ngay sau logo và `menu.bang('ten-trang/')` sau `<footer>`. Không đưa `bao-cao/` vào Menu
 - Phần dạng `loc-...` mở sẵn bộ lọc địa điểm của trang du lịch, ví dụ `#loc-gan`, `#loc-toi`, `#loc-tre`
+
+## Trang đi lại (`di-lai/`)
+
+Địa chỉ: https://meo08398.github.io/di-lai/. Viết cho khách ở trung tâm, đi bộ và đi phương tiện công cộng.
+
+- `di-lai/di-lai.json`: toàn bộ chữ, giờ, giá, nguồn. Sửa xong chạy `node di-lai/nguon/build.js`. `soat` là ngày soát lại nguồn, chỉ đổi khi đã mở lại nguồn
+- `nguon/di-bo.json`: quãng đi bộ từ ga metro tới từng nơi và đường đi của tuyến đi bộ, tính bằng mét, đo bằng OSRM trên dữ liệu OpenStreetMap. Không ước chừng: nơi mới thì đo lại bằng `https://routing.openstreetmap.de/routed-foot/route/v1/foot/KINH,VI;KINH,VI?overview=false`. `xe` là cách đi xe buýt tới nơi xa. Dòng "Tới đó" của từng địa điểm ở trang du lịch cũng lấy từ đây (`nguon/toi-do.js`)
+- `nguon/toa-do.json`: tọa độ `[vĩ độ, kinh độ]` của địa điểm, xem trên Google Maps
+- Chỉ ghi giờ, giá, tuyến đọc được ở nguồn chính thức hoặc báo. Không tìm được thì bỏ, không đoán
+- Mỗi tối chủ nhật soát lại: giờ và giá metro, tuyến buýt được miễn vé (đang tới hết 31/12/2027), tuyến 109 và 152 đón ở nhà ga nào, bảng giờ buýt sông (ảnh trên saigonwaterbus.com/lich-khoi-hanh), giá xe đạp TNGo. Ngày lễ có giờ riêng hoặc miễn vé thì ghi vào `metro.bao`, có `den` để tự ẩn; hết hạn thì thay bằng thông báo mới, không có thì giữ nguyên vì trang đã tự ẩn
+
+## Ăn uống và buổi tối ở trang du lịch
+
+- Mục Ăn uống lấy thẳng từ `mon` trong `xu-huong/xu-huong.json`: chạy `node xu-huong/nguon/build.js` là trang du lịch dựng lại theo
+- Mục Buổi tối: `nguon/vui.json`, mỗi chỗ có `gio`, `gia`, `dc`, `nguon`. Soát lại giờ và giá mỗi tháng, sửa xong chạy `node nguon/build.js`
 
 ## Sinh nhật trang và lời chúc năm mới (`mung.js`)
 

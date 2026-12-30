@@ -129,3 +129,5 @@ ${menu.bang('xu-huong/')}
 const sm=fs.readFileSync('sitemap.xml','utf8'),dong=`<url><loc>${U}</loc><lastmod>${c.slice(0,10)}</lastmod></url>`,cu=/<url><loc>[^<]*\/xu-huong\/<\/loc>.*?<\/url>/;
 fs.writeFileSync('sitemap.xml',cu.test(sm)?sm.replace(cu,dong):sm.replace('</urlset>',dong+'\n</urlset>'));
 console.log('OK,',d.chu_de.length,'chủ đề,',d.tin.length,'tin,',TR.bang.length,'trend,',BH.bang.length,'bài hát,',FA.bang.length,'ca sĩ fan bầu,',SH.bang.length,'show,',d.mon.length,'quán,',N.bang.length,'nghệ sĩ,',NG.bang.length,'người được bàn luận,',P.chieu.length,'phim đang chiếu,',d.su_kien.length,'sự kiện');
+// Mục Ăn uống ở trang du lịch lấy quán từ xu-huong.json, nên dựng lại trang đó luôn
+require('child_process').execFileSync(process.execPath,['nguon/build.js'],{stdio:'inherit'});

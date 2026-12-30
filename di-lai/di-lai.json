@@ -1,0 +1,75 @@
+{
+"soat": "2026-12-30",
+"tieu_de": "Đi lại ở trung tâm Sài Gòn",
+"mo_dau": "Khu trung tâm gọn, đi bộ là chính. Đi xa hơn đã có metro, xe buýt, buýt sông và xe đạp.",
+"tuyen": {
+"ten": "Đi bộ một vòng trung tâm",
+"tom": "Bắt đầu ở ga metro Bến Thành khoảng 8:00, kết thúc ở bến Bạch Đằng để đón buýt sông lúc chiều muộn.",
+"diem": {
+"ben-thanh": ["Chợ Bến Thành", "Ăn sáng trong chợ rồi đi."],
+"dinh-doc-lap": ["Dinh Độc Lập", "Vào xem bên trong, vé từ 40.000đ."],
+"chung-tich": ["Bảo tàng Chứng tích Chiến tranh", "Vé 60.000đ. Mỏi chân thì bỏ điểm này, đi thẳng tới Nhà thờ Đức Bà."],
+"duc-ba": ["Nhà thờ Đức Bà", "Ngắm từ quảng trường phía trước."],
+"buu-dien": ["Bưu điện Trung tâm", "Vào xem sảnh vòm, gửi bưu thiếp."],
+"duong-sach": ["Đường sách Nguyễn Văn Bình", "Ngay cạnh Bưu điện, nghỉ chân ở đây hợp nhất."],
+"nha-hat": ["Nhà hát Thành phố", "Từ đây xuống ga metro chỉ vài phút, muốn dừng lúc nào cũng được."],
+"nguyen-hue": ["Phố đi bộ Nguyễn Huệ", "Chung cư số 42 có nhiều tầng quán cà phê."],
+"skydeck": ["Saigon Skydeck", "Ngắm thành phố từ trên cao, vé 240.000đ."],
+"bach-dang": ["Bến Bạch Đằng", "Ngồi bờ sông hoặc lên buýt sông, vé 15.000đ."]
+}
+},
+"toi_noi": {
+"ten": "Tới từng điểm",
+"tom": "Ga metro gần nhất và quãng đi bộ từ ga. Cửa ra gần hơn thì còn ngắn hơn.",
+"them": [["nguyen-hue", "Phố đi bộ Nguyễn Huệ"], ["duong-sach", "Đường sách Nguyễn Văn Bình"], ["skydeck", "Saigon Skydeck"], ["bui-vien", "Phố Bùi Viện"], ["rong-vang", "Múa rối nước Rồng Vàng"]]
+},
+"metro": {
+"ten": "Metro số 1",
+"tom": "14 ga từ Bến Thành tới Bến xe Suối Tiên. Ba ga đầu nằm ngay trung tâm.",
+"ga": [["Bến Thành", "ben-thanh"], ["Nhà hát Thành phố", "nha-hat"], ["Ba Son", "ba-son"], ["Công viên Văn Thánh"], ["Tân Cảng", "tan-cang"], ["Thảo Điền"], ["An Phú"], ["Rạch Chiếc"], ["Phước Long"], ["Bình Thái"], ["Thủ Đức"], ["Khu Công nghệ cao"], ["Đại học Quốc gia"], ["Bến xe Suối Tiên"]],
+"y": [["Giờ chạy", "5:00–22:00. Thứ Sáu tới Chủ nhật chạy đến 23:00."], ["Vé lượt", "6.000–19.000đ khi trả không tiền mặt, 7.000–20.000đ tiền mặt."], ["Vé ngày", "40.000đ một ngày, 90.000đ ba ngày, đi không giới hạn."], ["Lên tàu", "Chạm thẻ Visa, Mastercard, JCB hoặc Apple Pay ngay cổng soát vé. Hoặc mua ở máy bán vé, ứng dụng HCMC Metro HURC, MoMo, ZaloPay."]],
+"bao": {"den": "2027-01-01", "chu": "Ngày 1/1/2027 metro miễn phí cho mọi người, chạy 0:30–2:00 và 5:00–23:00. Quẹt căn cước gắn chip, hoặc lấy vé giấy miễn phí ở máy trong ga.", "nguon": ["VnExpress", "https://vnexpress.net/metro-ben-thanh-suoi-tien-mien-ve-tang-chuyen-dip-tet-duong-lich-5161673.html"]},
+"nguon": [["MIA.vn", "https://mia.vn/cam-nang-du-lich/tuyen-metro-so-1-ben-thanh-suoi-tien-17298"], ["SGGP", "https://www.sggp.org.vn/tuyen-metro-so-1-tang-chuyen-keo-dai-thoi-gian-hoat-dong-den-23-gio-post884640.html"], ["The Myst Đồng Khởi", "https://themystdongkhoihotel.com/hcm-metro-map-ben-thanh-suoi-tien"]]
+},
+"san_bay": {
+"ten": "Từ sân bay Tân Sơn Nhất",
+"tom": "Xem vé máy bay ghi nhà ga nào trước khi ra bến: hai tuyến đón ở hai nơi khác nhau.",
+"xe": [
+{"so": "109", "ten": "Nhà ga T3 – Hàm Nghi – Lê Lai", "y": [["Giờ chạy", "5:30–22:40"], ["Vé", "15.000đ cả tuyến, 8.000đ nửa tuyến"], ["Đi mất", "khoảng 45 phút"], ["Đón ở đâu", "chỉ nhà ga T3"]]},
+{"so": "152", "ten": "Nhà ga T1, T2 – Hàm Nghi – Trần Hưng Đạo", "y": [["Giờ chạy", "5:15–19:00"], ["Vé", "5.000–6.000đ"], ["Đón ở đâu", "nhà ga T1 và T2"]]}
+],
+"ghi": "Sau 19:00 ở T1, T2 và sau 22:40 ở T3 thì gọi xe công nghệ hoặc taxi.",
+"nguon": [["VNPAY", "https://vnpayapp.vn/blog/san-bay-tan-son-nhat"], ["Tuổi Trẻ", "https://tuoitre.vn/dieu-chinh-hoat-dong-tuyen-xe-buyt-so-1-4-15-43-65-va-152-20260111085106193.htm"], ["MIA.vn", "https://mia.vn/cam-nang-du-lich/cac-tuyen-xe-buyt-tp-hcm-17419"]]
+},
+"xe_buyt": {
+"ten": "Xe buýt",
+"tom": "Tuyến trong thành phố miễn vé tới hết năm 2027, kể cả khách nước ngoài. Khi lên xe vẫn phải xác thực.",
+"xe": [
+{"so": "1", "ten": "Công trường Mê Linh – Hàm Nghi – Chợ Lớn", "di": "Chùa Bà Thiên Hậu, chợ Bình Tây", "gio": "5:00–20:15", "gia": "Miễn vé"},
+{"so": "13", "ten": "Lê Lai – Bến xe Củ Chi", "di": "Địa đạo Củ Chi, còn một chặng gọi xe", "gio": "4:00–19:45", "gia": "Miễn vé"},
+{"so": "75", "ten": "Lê Lai – Cần Giờ", "di": "Rừng ngập mặn, Đảo Khỉ. Chuyến thưa, 1,5–3,5 giờ mới có một xe", "gio": "4:00–17:20", "gia": "Miễn vé"},
+{"so": "172", "ten": "Lê Lai – Vũng Tàu", "di": "Bãi biển, 2,5–3 giờ", "gio": "4:00–19:00", "gia": "30.000–110.000đ"}
+],
+"nguon": [["Tuổi Trẻ: miễn vé tới 2027", "https://tuoitre.vn/tphcm-tiep-tuc-mien-phi-di-xe-buyt-nam-2027-100261209144503416.htm"], ["Tuổi Trẻ: tuyến 1", "https://tuoitre.vn/dieu-chinh-hoat-dong-tuyen-xe-buyt-so-1-4-15-43-65-va-152-20260111085106193.htm"], ["MIA.vn", "https://mia.vn/cam-nang-du-lich/cac-tuyen-xe-buyt-tp-hcm-17419"], ["VnExpress: tuyến 172", "https://vnexpress.net/buyt-tu-trung-tam-tp-hcm-di-vung-tau-khong-duoc-mien-ve-5088456.html"]]
+},
+"buyt_song": {
+"ten": "Buýt sông",
+"tom": "15.000đ một lượt, đi từ Bến Bạch Đằng. Chuyến gần hoàng hôn hay hết chỗ, nên mua vé sớm.",
+"di": ["08:30", "11:00", "14:30", "16:30", "17:10", "18:05", "19:50", "21:20"],
+"cuoi_tuan": ["09:30", "13:00", "15:00"],
+"y": [["Đi dạo ngắn", "Tới Thảo Điền mất 27 phút, dọc đường ghé Thủ Thiêm, Ba Son, Bình An."], ["Đi hết tuyến", "Tới Linh Đông có chuyến 8:30, 11:00, 14:30, 17:10, thêm 9:30 cuối tuần."], ["Quay về", "Từ Thảo Điền về Bạch Đằng: 10:18, 13:48, 16:33, 17:20, 18:58, 19:05, 20:35, 22:05. Cuối tuần thêm 11:33, 14:00, 15:45."], ["Miễn vé", "Người từ 70 tuổi, trẻ dưới 1 tuổi, người khuyết tật."]],
+"nguon": [["Saigon Waterbus", "https://saigonwaterbus.com/lich-khoi-hanh"]]
+},
+"xe_dap": {
+"ten": "Xe đạp công cộng",
+"tom": "Hơn 100 trạm TNGo, hợp với quãng hơi xa để đi bộ.",
+"y": [["Xe đạp thường", "5.000đ mỗi 30 phút, 10.000đ một giờ."], ["Xe đạp điện", "10.000đ 15 phút, 20.000đ 30 phút, 35.000đ một giờ."], ["Cách thuê", "Đăng ký và trả tiền trong ứng dụng TNGo-HCM."]],
+"nguon": [["VnExpress", "https://vnexpress.net/tp-hcm-them-xe-dap-dien-vao-mang-luoi-giao-thong-cong-cong-5005435.html"], ["Thanh Niên", "https://thanhnien.vn/tu-ngay-mai-tphcm-chinh-thuc-co-xe-dap-dien-cong-cong-phuc-vu-nguoi-dan-18526031419014314.htm"], ["Một Thế Giới", "https://1thegioi.vn/giao-thong-xanh-tp-hcm-mo-rong-xe-dap-dien-tang-toc-chuyen-doi-xe-buyt-263241.html"]]
+},
+"tra_tien": {
+"ten": "Trả tiền thế nào",
+"tom": "Một thẻ Visa hoặc Mastercard không tiếp xúc là đủ cho metro và xe buýt.",
+"dong": [["Metro", "Chạm thẻ, Apple Pay, ứng dụng hoặc máy bán vé trong ga"], ["Xe buýt miễn vé", "Chạm thẻ ngân hàng hoặc ví điện tử, căn cước, VNeID, ứng dụng MultiGo. Khách nước ngoài chạm Visa, Mastercard, Apple Pay, Google Pay, Samsung Pay"], ["Buýt sông", "Mua ở quầy Bến Bạch Đằng hoặc trên saigonwaterbus.com"], ["Xe đạp", "Trong ứng dụng TNGo-HCM"]],
+"nguon": [["Tuổi Trẻ", "https://tuoitre.vn/du-khach-quoc-te-di-xe-buyt-mien-phi-tai-tphcm-xac-thuc-ra-sao-100260717134130349.htm"], ["The Myst Đồng Khởi", "https://themystdongkhoihotel.com/hcm-metro-map-ben-thanh-suoi-tien"]]
+}
+}

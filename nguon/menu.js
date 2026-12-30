@@ -3,16 +3,22 @@
 const fs=require('fs'),h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8);
 const NHOM=[
 ['Tham quan','lam',[['Nơi nên đến trước','sao','','noi-bat'],['Gần trung tâm','ghim','','loc-gan'],['Miễn phí','ve','','loc-mien-phi'],['Mọi địa điểm','dinh','','dia-diem']]],
-['Ăn uống','do',[['Món và quán ngon','to','xu-huong/','mon'],['Chợ Bến Thành','cho','','ben-thanh']]],
-['Vui chơi','vang',[['Buổi tối','trang','','loc-toi'],['Đi cùng trẻ nhỏ','bong','','loc-tre'],['Phim chiếu rạp','phim','xu-huong/','phim']]],
-['Sự kiện','do',[['Lịch từng ngày','lich','su-kien/','lich'],['Sắp diễn ra','phao','su-kien/','sap-toi'],['Lễ hội cả năm','den','su-kien/','hang-nam']]],
-['Đi lại','luc',[['Metro, phà, máy bay','metro','','di-lai']]],
-['Lịch trình','lam',[['Gợi ý theo ngày','duong','','lich-trinh'],['Biển và thiên nhiên','bien','','loc-bien']]],
-['Đang hot và thêm nữa','vang',[['Xu hướng','lua','xu-huong/','chu-de'],['Tin nổi bật','tin','xu-huong/','tin'],['Bài hát','nhac','xu-huong/','bai-hat'],['Bí quyết xây kênh','bong-den','bi-quyet/',''],['Trang chủ','nha','','top']]]];
+['Ăn và chơi','do',[['Ăn gần trung tâm','to','','an-uong'],['Buổi tối','trang','','buoi-toi'],['Đi cùng trẻ nhỏ','bong','','loc-tre'],['Phim chiếu rạp','phim','xu-huong/','phim']]],
+['Đi lại','luc',[['Đi bộ một vòng','di-bo','di-lai/','tuyen'],['Tới từng điểm','ghim','di-lai/','toi-noi'],['Metro','metro','di-lai/','metro'],['Từ sân bay','may-bay','di-lai/','san-bay'],['Xe buýt','buyt','di-lai/','xe-buyt'],['Buýt sông','tau','di-lai/','buyt-song'],['Xe đạp','xe-dap','di-lai/','xe-dap'],['Trả tiền, vé','the','di-lai/','tra-tien']]],
+['Sự kiện','do',[['Lịch từng ngày','lich','su-kien/','lich'],['Sắp diễn ra','phao','su-kien/','sap-toi'],['Đêm nhạc','nhac','su-kien/?loai=am-nhac','sap-toi'],['Lễ hội cả năm','den','su-kien/','hang-nam']]],
+['Lịch trình','lam',[['Gợi ý theo ngày','duong','','lich-trinh'],['Biển, thiên nhiên','bien','','loc-bien'],['Phà, ra Côn Đảo','tau','','di-lai']]],
+['Đang hot và thêm nữa','vang',[['Xu hướng','lua','xu-huong/','chu-de'],['Tin nổi bật','tin','xu-huong/','tin'],['Bí quyết xây kênh','bong-den','bi-quyet/',''],['Trang chủ','nha','','top']]]];
 // Hình vẽ khung 24 x 24: [phần tô nhạt, phần nét]
 const SAO='M12 3.200l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 17l-5.400 2.900 1.100-6.100-4.500-4.200 6.100-.8z',GHIM='M12 21.500s7.500-6.500 7.500-12a7.500 7.500 0 0 0-15 0c0 5.500 7.500 12 7.500 12z';
 const SONG='M2.500 21c1.600 0 1.600-1 3.200-1s1.600 1 3.200 1 1.600-1 3.100-1 1.600 1 3.200 1 1.600-1 3.200-1 1.600 1 3.100 1',tron=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0-${2*r} 0z`;
 const HINH={
+ly:['M6.500 9h11l-1.300 12H7.800z','M5.500 9h13M12.500 9 14 3h3'],
+'banh-mi':['M3.500 14.500c0-4.500 4.500-7.500 10-8 4-.4 7 1.500 7 4.500 0 4.500-5 7.500-10.500 7.500-4 0-6.500-1.300-6.500-4z','M8.500 10l2 3M12.500 8.700l2 3M6 12.700l1.500 2.500'],
+dia:[tron(12,12.5,8.5),tron(12,12.5,4.5)],
+cua:['M6 14.500a6 4.500 0 1 0 12 0 6 4.500 0 1 0-12 0z','M7.500 11 5 8.500M16.500 11 19 8.500M5 8.500C3.300 7.500 3.500 5 5.500 4.200 5.200 6 6.500 6.500 7.500 6 7.800 7.500 6.500 8.800 5 8.500zM19 8.500c1.700-1 1.500-3.500-.5-4.300.3 1.800-1 2.300-2 1.800-.3 1.500 1 2.800 2.500 2.500zM6 16.500l-3 1M7.500 18.300 5.500 20.500M18 16.500l3 1M16.500 18.300l2 2.200M10 13.500h.01M14 13.500h.01'],
+'mat-na':['M5 4.500c4.500 1.500 9.500 1.500 14 0V12c0 4.500-3.500 7.500-7 8.500-3.500-1-7-4-7-8.500z','M8.500 10h2M13.500 10h2M9 14c2 1.700 4 1.700 6 0'],
+sach:['M12 6.500C9.500 4.700 6.500 4.500 3.500 5v13c3-.5 6-.3 8.500 1.500z','M12 6.500c2.500-1.800 5.500-2 8.500-1.500v13c-3-.5-6-.3-8.500 1.500z'],
+thap:['M8.500 21V7L12 3.500 15.500 7v14z','M4 21h16M12 3.500V1.500M11 10h2M11 13.500h2M11 17h2'],
 sao:[SAO,''],
 ghim:[GHIM,'M12 5.800l1.200 2.500 2.700.3-2 1.900.5 2.700-2.400-1.300-2.400 1.300.5-2.700-2-1.900 2.700-.3z'],
 ve:['M4.500 6.500h15A1.500 1.500 0 0 1 21 8v2a2 2 0 0 0 0 4v2a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 16v-2a2 2 0 0 0 0-4V8a1.500 1.500 0 0 1 1.500-1.500z','M14.500 9v1M14.500 11.500v1M14.500 14v1M7 12h4'],

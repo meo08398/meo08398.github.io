@@ -155,3 +155,7 @@ nav .mn-mo:has(+.nn){margin-right:0}nav .nn{margin-right:auto}
 .sinh{color:#c3d0d5}
 @media(max-width:640px){.mung{flex-wrap:wrap;gap:4px 14px;padding:12px 56px 14px 18px}.mung-meo,.mung-meo img{width:62px}.mung-chu{flex:1 1 calc(100% - 90px)}.mung b{font-size:21px}.mung .nut{min-height:44px;padding-block:6px;margin:8px 0 0 76px}.mung-dong{right:6px;top:8px;translate:none}}
 @media(prefers-reduced-motion:reduce){.mung-meo img{animation:none}}
+/* Danh sách ngắn: ăn uống, buổi tối */
+.goi-y{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.goi-y li{display:grid;grid-template-columns:auto 1fr;gap:16px;background:#fff;border:1px solid var(--vien);border-radius:var(--r);padding:18px}.goi-y i{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:#fde5e2;color:#a51812}#buoi-toi .goi-y i{background:#ffefc2;color:#7a4300}.goi-y i svg{width:32px;height:32px;stroke-width:1.700}.goi-y .to{fill:currentColor;fill-opacity:.2}
+.goi-y p{margin:2px 0 0;font-size:15.5px;line-height:1.45}.goi-y .lk{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14.5px;margin-top:4px}.goi-y .lk a{padding-block:8px}.goi-y .lk a:first-child{font-weight:700}.goi-y .lk a+a{color:var(--mo)}.nut.toi{background:var(--ink);border-color:var(--ink)}.nut.toi:hover{background:#000;border-color:#000}
+@media(max-width:1000px){.goi-y{grid-template-columns:1fr 1fr}}@media(max-width:640px){.goi-y{grid-template-columns:1fr;gap:10px;margin-top:20px}.goi-y li{padding:14px;gap:14px}}
