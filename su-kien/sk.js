@@ -11,6 +11,7 @@ const homNay=()=>Math.floor((luc()+7*36e5)/864e5);
 const so=s=>{const[y,m,d]=s.split('-').map(Number);return ngay(y,m,d)};
 const dm=n=>{const t=tach(n);return t.d+'/'+t.m},dmy=n=>dm(n)+'/'+tach(n).y;
 const web=u=>/^https:\/\//.test(u)?u:null;
+const U=location.origin+location.pathname;
 const HIEN=8; // số sự kiện hiện sẵn ở mỗi khu, còn lại nằm sau nút Xem thêm
 let nay=homNay(),ds=[],loc='';
 
@@ -86,7 +87,84 @@ const veHangNam=()=>{
   const co=new Set();
   $('#bang').replaceChildren(...xs.filter(l=>l.lon&&ANH[l.anh]&&!co.has(l.anh)&&co.add(l.anh)).slice(0,8).map(l=>{const li=el('li'),k=el('div','the');anh(l.anh,k);const s=el('span');s.append(el('small','',l.q.thang?'Tháng '+l.q.thang+'/'+tach(l.a).y:khoang(l.a,l.b)+(l.a>nay?' · còn '+(l.a-nay)+' ngày':'')),l.ten);k.append(s);li.append(k);return li}));
 };
-const ve=()=>{nay=homNay();veSapToi();veHangNam()};
+
+// ---- Lịch tháng: số sự kiện mỗi ngày, bấm vào ngày để xem tóm tắt và chép bài đăng ----
+const DAI=21; // sự kiện dài hơn số ngày này chỉ tính vào ngày mở cửa, các ngày sau nằm ở dòng "Đang mở dài ngày"
+const NEN=[['th','Threads','https://www.threads.com/intent/post?text='],['fb','Facebook','https://www.facebook.com/'],['zl','Zalo','https://chat.zalo.me/'],['tt','TikTok','https://www.tiktok.com/upload'],['ig','Instagram','https://www.instagram.com/']];
+const THE={'le-hoi':'lehoi','am-nhac':'amnhac','san-khau':'sankhau','trien-lam':'trienlam','gia-dinh':'giadinh','the-thao':'thethao','am-thuc':'amthuc','mua-sam':'muasam','ton-giao':'tongiao'};
+let thang=null,chonNgay=null,nen='th';
+const thuDay=n=>{const x=THU[tach(n).w];return x==='Chủ nhật'?'Chủ nhật':x.replace('Thứ','thứ')};
+const dauThang=n=>{const t=tach(n);return ngay(t.y,t.m,1)},themThang=(n,k)=>{const t=tach(n),i=t.y*12+t.m-1+k;return ngay(Math.floor(i/12),i%12+1,1)};
+const leGoc=(l,x)=>({ten:l.ten,loai:l.nhom==='dan-gian'?'le-hoi':'ton-giao',khu:l.khu,a:x[0],b:x[1],dia_diem:l.noi,ban_do:l.ban_do,mo_ta:l.mo_ta,nguon:l.nguon?[l.nguon]:[],noi_bat:!!l.lon,le:true});
+// Mọi sự kiện đã biết chạm vào khoảng [a,b]
+const trongKhoang=(a,b)=>{
+  const bay=luc(),r=ds.filter(e=>e.trang_thai!=='huy'&&!(e.het&&Date.parse(e.het)<bay)).map(e=>({...e,a:so(e.tu),b:so(e.den)})).filter(e=>e.b>=a&&e.a<=b);
+  for(const l of LE_HOI)if(!l.q.thang)for(let x=lanToi(l.q,a);x&&x[0]<=b;x=lanToi(l.q,x[1]+1))r.push(leGoc(l,x));
+  return r};
+const KHU=['trung-tam','lan-can','xa'];
+const cuaNgay=(xs,n)=>{const c=xs.filter(e=>e.a<=n&&e.b>=n),dai=e=>e.b-e.a>DAI&&e.a!==n;
+  return{chinh:c.filter(e=>!dai(e)).sort((x,y)=>!!y.noi_bat-!!x.noi_bat||KHU.indexOf(x.khu)-KHU.indexOf(y.khu)||(x.b-x.a)-(y.b-y.a)),dai:c.filter(dai)}};
+// Giờ chỉ ghi vào bài khi chắc chắn đúng cho ngày đó
+const gioNgay=e=>e.gio&&(e.a===e.b||/^\d/.test(e.gio)&&!/ngày \d|\d\/\d/.test(e.gio))?e.gio:'';
+const noiGon=e=>e.dia_diem.split(',')[0];
+const baiDang=(n,p,{chinh,dai})=>{
+  const t=tach(n),xs=chinh.length?chinh:dai,w=t.w,cuoi=w===0||w===6;
+  const loai=[...new Set(xs.map(e=>e.loai))].map(x=>THE[x]).filter(Boolean);
+  const tags=[...new Set(['sukiensaigon','saigon',...(cuoi?['cuoituan']:[]),...loai,'tphcm'])].slice(0,{th:1,fb:3,zl:3,tt:5,ig:5}[p]).map(x=>'#'+x).join(' ');
+  const dau='Sài Gòn '+thuDay(n)+' '+dm(n)+' có gì chơi?',link=U+'?b='+p+'-lich#'+t.d+'-'+t.m;
+  const dong=e=>{const g=gioNgay(e);return'• '+e.ten+(g?' ('+g+')':'')+'\n'+noiGon(e)+(e.mien_phi?', miễn phí':e.gia&&e.gia.length<32?', '+e.gia.charAt(0).toLowerCase()+e.gia.slice(1):'')};
+  const ghep=k=>[dau,'',...xs.slice(0,k).map(dong),...(xs.length>k?['','Còn '+(xs.length-k)+' sự kiện nữa trong ngày:']:['','Xem giờ, giá vé và đường đi:']),link,'',tags].join('\n');
+  let k=Math.min(xs.length,p==='th'?xs.length:8);while(k>1&&p==='th'&&[...ghep(k)].length>500)k--;
+  return ghep(k)};
+const chepChu=async(b,chu)=>{const cu=b.dataset.cu??=b.textContent;let ok=true;try{await navigator.clipboard.writeText(chu)}catch{ok=false}
+  b.textContent=ok?'Đã chép':'Chưa chép được, hãy giữ vào bài để chọn chữ';setTimeout(()=>b.textContent=cu,2500);return ok};
+const ghiChep=(p,n)=>window.gtag&&gtag('event','select_content',{content_type:'chep-bai',content_id:p+' '+dmy(n)});
+const veNgay=()=>{
+  const k=$('#ngay');k.hidden=chonNgay===null;if(k.hidden)return;
+  const n=chonNgay,c=cuaNgay(trongKhoang(n,n),n);
+  k.replaceChildren();const h=el('h3','',THU[tach(n).w]+', '+dmy(n));h.tabIndex=-1;
+  k.append(h,el('p','ph',c.chinh.length?c.chinh.length+' sự kiện, '+c.chinh.filter(e=>e.khu==='trung-tam').length+' ở trung tâm. Bấm vào tên để xem thêm.':'Chưa có sự kiện nào được công bố riêng cho ngày này.'));
+  const dong=e=>{const li=el('li'),ar=el('article'),d=el('details'),s=el('summary');s.append(el('h3','',e.ten),el('p','',[gioNgay(e),noiGon(e)].filter(Boolean).join(' · ')));
+    if(e.mien_phi)s.lastChild.append(' ',el('span','mp','Miễn phí'));d.append(s);if(e.mo_ta)d.append(el('p','mt',e.mo_ta));if(e.gia)d.append(el('p','','Giá: '+e.gia));if(e.gio&&!gioNgay(e))d.append(el('p','','Giờ: '+e.gio));
+    const g=el('p','lk');g.append(lien('Chỉ đường','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||e.dia_diem+', TP Hồ Chí Minh')));(e.nguon||[]).forEach(([a,u])=>web(u)&&g.append(lien('Nguồn: '+a,u)));d.append(g);ar.append(d);li.append(ar);return li};
+  if(c.chinh.length){const ul=el('ul','tomtat'),ms=c.chinh.map(dong);ul.append(...ms);k.append(ul);
+    if(ms.length>7){ms.forEach((x,i)=>x.hidden=i>=5);const b=el('button','nut them','Xem thêm '+(ms.length-5)+' sự kiện');b.type='button';b.onclick=()=>{b.remove();ms.forEach(x=>x.hidden=false);ms[5].querySelector('summary').focus({preventScroll:true})};k.append(b)}}
+  if(c.dai.length){const d=el('details','mo-dai'),ul=el('ul','tomtat');ul.append(...c.dai.map(dong));d.append(el('summary','',c.dai.length+' nơi đang mở dài ngày'),ul);k.append(d)}
+  if(!c.chinh.length&&!c.dai.length)return;
+  const bx=el('div','dang-bai'),nt=el('div','nt'),bai=el('p','mau'),nut=el('p','nuts'),chep=el('button','nut','Chép bài và hashtag'),mo=el('a','nut sang');
+  nt.setAttribute('role','group');nt.setAttribute('aria-label','Chọn nền tảng');chep.type='button';mo.target='_blank';mo.rel='noopener';
+  const ve1=()=>{const[p,ten,u]=NEN.find(x=>x[0]===nen),chu=baiDang(n,p,c);bai.textContent=chu;[...nt.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===p));
+    mo.textContent=p==='th'?'Đăng lên Threads':'Chép và mở '+ten;mo.href=p==='th'?u+encodeURIComponent(chu):u};
+  nt.append(...NEN.map(([p,ten])=>{const b=el('button','',ten);b.type='button';b.dataset.n=p;b.onclick=()=>{nen=p;ve1()};return b}));
+  chep.onclick=()=>{chepChu(chep,bai.textContent);ghiChep(nen,n)};
+  mo.onclick=()=>{if(nen!=='th')navigator.clipboard?.writeText(bai.textContent).catch(()=>{});ghiChep(nen,n)};
+  nut.append(chep,mo);
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){const g=el('button','nut sang','Gửi qua ứng dụng');g.type='button';g.onclick=()=>{navigator.share({text:bai.textContent}).catch(()=>{});ghiChep(nen,n)};nut.append(g)}
+  bx.append(el('h4','','Bài đăng sẵn cho ngày này'),nt,bai,nut);k.append(bx);ve1()};
+const veLich=()=>{
+  const goc=dauThang(nay);if(thang===null||thang<goc)thang=goc;if(chonNgay!==null&&chonNgay<nay)chonNgay=null;
+  // Lấp đủ tuần cuối bằng mấy ngày đầu tháng sau, để cuối tháng vẫn thấy cuối tuần tới
+  const het=themThang(thang,1)-1,cuoi=het+(7-tach(het).w)%7,xs=trongKhoang(Math.max(thang,nay),cuoi),t=tach(thang),o=$('#o-lich');
+  $('#ten-thang').textContent='Tháng '+t.m+', '+t.y;$('#thang-truoc').disabled=thang<=goc;$('#thang-sau').disabled=thang>=themThang(goc,11);
+  const ra=[];for(let i=(t.w+6)%7;i--;)ra.push(el('span'));
+  for(let n=thang;n<=cuoi;n++){const d=tach(n).d;
+    if(n<nay){ra.push(el('span','qua',d));continue}
+    const c=cuaNgay(xs,n),s=c.chinh.length,b=el('button','m'+(s>9?3:s>4?2:s?1:0));b.type='button';b.append(el('b','',n>het?dm(n):d));
+    if(s)b.append(el('small','',s));const le=c.chinh.find(e=>e.le&&e.noi_bat);if(le)b.classList.add('le');
+    if(n===nay)b.classList.add('nay');b.setAttribute('aria-pressed',n===chonNgay);
+    b.setAttribute('aria-label',THU[tach(n).w]+' '+dm(n)+(n===nay?', hôm nay':'')+', '+(s?s+' sự kiện':'chưa có sự kiện')+(le?', '+le.ten:''));
+    b.onclick=()=>{chonNgay=n;[...o.querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x===b));veNgay();toiNgay()};ra.push(b)}
+  o.replaceChildren(...ra)};
+// Trên điện thoại bảng tóm tắt nằm dưới lịch: cuộn tới nếu nó đang ở ngoài màn hình
+const toiNgay=()=>{const r=$('#ngay').getBoundingClientRect();if(r.top>innerHeight*.55||r.top<60)$('#ngay').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+const doiThang=k=>{thang=themThang(thang,k);veLich()};
+$('#thang-truoc').onclick=()=>doiThang(-1);$('#thang-sau').onclick=()=>doiThang(1);
+// Link trong bài đăng mở đúng ngày: #9-1 là ngày 9/1 gần nhất sắp tới
+let daMo=false;
+const moNgay=()=>{if(daMo)return;daMo=true;const m=/^#(\d{1,2})-(\d{1,2})$/.exec(location.hash);
+  if(m){const y=tach(nay).y,n=[y,y+1].map(z=>ngay(z,+m[2],+m[1])).find(x=>x>=nay&&tach(x).d===+m[1]);if(n!==undefined&&n<themThang(dauThang(nay),12)){chonNgay=n;thang=dauThang(n);setTimeout(()=>$(matchMedia('(min-width:1001px)').matches?'#lich':'#ngay').scrollIntoView(),60)}}
+  if(chonNgay===null&&matchMedia('(min-width:1001px)').matches)chonNgay=nay};
+const ve=()=>{nay=homNay();moNgay();veLich();veNgay();veSapToi();veHangNam()};
 const tai=()=>fetch('su-kien.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{
   ds=d.su_kien;const t=Math.floor((Date.parse(d.cap_nhat)+7*36e5)/864e5);$('#moi').textContent='Danh sách cập nhật ngày '+dmy(t)+'.';ve();
 }).catch(()=>{ve();$('#moi').textContent='Chưa tải được danh sách sự kiện mới. Bạn thử mở lại trang nhé.'});
@@ -94,7 +172,6 @@ tai();
 // Để trang mở qua đêm thì khi quay lại sẽ tự vẽ theo ngày mới
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tai()});
 
-const U=location.origin+location.pathname;
 $('.gui').addEventListener('click',async e=>{const b=e.target,cu=b.textContent;
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:document.title,url:U})}catch{}return}
   try{await navigator.clipboard.writeText(U);b.textContent='Đã chép link'}catch{b.textContent=U}setTimeout(()=>b.textContent=cu,2500)});
