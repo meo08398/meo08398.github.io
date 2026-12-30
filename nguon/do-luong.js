@@ -35,4 +35,4 @@ const chay=function(MA){
 };
 const the=MA?`<script>(${chay.toString().replace(/^\s*\/\/.*$/gm,'').replace(/\n\s*/g,'\n').replace(/\n+/g,'\n')})('${MA}')</script>`:'';
 // Điều khoản Google Analytics yêu cầu báo cho người xem biết trang có dùng công cụ này, nên phần "Quyền riêng tư" phải nằm ở trang công khai.
-module.exports={the,ghiChu:MA?'<details class="anh-cr"><summary>Quyền riêng tư</summary><p>Trang dùng Google Analytics và cookie để đếm lượt xem và lượt bấm, không hỏi tên hay số điện thoại của bạn. <a href="https://policies.google.com/technologies/partner-sites?hl=vi" rel="noopener">Google dùng dữ liệu này thế nào</a>.</p></details>':''};
+module.exports={the,ghiChu:MA?'<details class="anh-cr"><summary>Quyền riêng tư</summary><p>Dấu, cảm nhận và nick trong Hộ chiếu Sài Gòn chỉ lưu trên máy bạn, trang không nhận được.</p><p>Trang dùng Google Analytics và cookie để đếm lượt xem và lượt bấm, không hỏi tên hay số điện thoại của bạn. <a href="https://policies.google.com/technologies/partner-sites?hl=vi" rel="noopener">Google dùng dữ liệu này thế nào</a>.</p></details>':''};

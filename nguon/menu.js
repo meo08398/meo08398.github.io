@@ -7,7 +7,7 @@ const NHOM=[
 ['Đi lại','luc',[['Đi bộ một vòng','di-bo','di-lai/','tuyen'],['Tới từng điểm','ghim','di-lai/','toi-noi'],['Metro','metro','di-lai/','metro'],['Từ sân bay','may-bay','di-lai/','san-bay'],['Xe buýt','buyt','di-lai/','xe-buyt'],['Buýt sông','tau','di-lai/','buyt-song'],['Xe đạp','xe-dap','di-lai/','xe-dap'],['Trả tiền, vé','the','di-lai/','tra-tien']]],
 ['Mẹo cho khách','vang',[['Vừa xuống sân bay','may-bay','cam-nang/','san-bay'],['Tiền bạc','the','cam-nang/','tien'],['Tránh bị chặt chém','khien','cam-nang/','tranh-mat-tien'],['Qua đường','di-bo','cam-nang/','qua-duong'],['Mưa, nắng gắt','bien','cam-nang/','theo-troi'],['Ngày đóng cửa','lich','cam-nang/','ngay-nghi'],['Số khẩn cấp','cuu','cam-nang/','khan-cap'],['Say it in Vietnamese','noi','cam-nang/','cau-noi','en']]],
 ['Sự kiện','do',[['Lịch từng ngày','lich','su-kien/','lich'],['Sắp diễn ra','phao','su-kien/','sap-toi'],['Đêm nhạc','nhac','su-kien/?loai=am-nhac','sap-toi'],['Lễ hội cả năm','den','su-kien/','hang-nam']]],
-['Lịch trình','lam',[['Đi bộ theo giờ','di-bo','','tuyen'],['Gợi ý theo ngày','duong','','lich-trinh'],['Biển, thiên nhiên','bien','','loc-bien'],['Phà, ra Côn Đảo','tau','','di-lai']]],
+['Lịch trình','lam',[['Đi bộ theo giờ','di-bo','','tuyen'],['Gợi ý theo ngày','duong','','lich-trinh'],['Biển, thiên nhiên','bien','','loc-bien'],['Phà, ra Côn Đảo','tau','','di-lai'],['Hộ chiếu Sài Gòn','ho-chieu','ho-chieu/','']]],
 ['Đang hot và thêm nữa','vang',[['Xu hướng','lua','xu-huong/','chu-de'],['Tin nổi bật','tin','xu-huong/','tin'],['Bí quyết xây kênh','bong-den','bi-quyet/','']],'vi']];
 // Hình vẽ khung 24 x 24: [phần tô nhạt, phần nét]
 const SAO='M12 3.200l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 17l-5.400 2.900 1.100-6.100-4.500-4.200 6.100-.8z',GHIM='M12 21.500s7.500-6.500 7.500-12a7.500 7.500 0 0 0-15 0c0 5.500 7.500 12 7.500 12z';
@@ -48,6 +48,7 @@ tin:['M7.500 8.500h6V12h-6z','M4 5h13v14.500H6a2 2 0 0 1-2-2zM17 9h3.500v8.500a2
 nhac:[tron(6.5,18,2.5)+tron(16.5,16,2.5),'M9 18V6l10-2v12'],
 'bong-den':['M12 3a6.500 6.500 0 0 1 3.800 11.800c-.6.5-.8 1.200-.8 2.200H9c0-1-.2-1.700-.8-2.200A6.500 6.500 0 0 1 12 3z','M9.500 20h5'],
 nha:['M6 9.500 12 4.500l6 5V20H6z','M3.500 11.500 12 4.500l8.500 7M10 20v-5.500h4V20']};
+HINH['ho-chieu']=['M5.500 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-11z','M12 13.500c-1.700 0-3 .9-3 2.100 0 1 1.300 1.600 3 1.600s3-.6 3-1.600c0-1.200-1.300-2.100-3-2.100zM8.700 11.200h.01M10.800 9.200h.01M13.200 9.200h.01M15.300 11.200h.01M5.500 3v18'];
 HINH.cuu=[tron(12,12,9),'M12 7.500v9M7.500 12h9'];HINH.noi=['M4 5h16v11h-8l-4.500 4V16H4z','M8 9h8M8 12h5'];
 const hinh=k=>{const[a,b]=HINH[k];return`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="to" d="${a}"/>${b?`<path d="${b}"/>`:''}</svg>`};
 const BA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></svg>';
@@ -55,9 +56,9 @@ const BA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M4 12h
 const nut=`<button type="button" class="mn-mo" aria-haspopup="dialog" aria-controls="menu">${BA}<span>Menu</span></button>`;
 // Nút mở "Gần bạn lúc này" (gan-ban.js). Tệp chỉ tải khi bấm, menu.js lo phần đó. ngay: hỏi vị trí luôn, chỉ dùng khi cạnh nút có câu nói rõ
 const gan=(lop,chu='Gần bạn lúc này',phu='Chỗ đang mở và sự kiện đang diễn ra',ngay)=>`<button type="button" class="${lop}" data-gan="/gan-ban.js?v=${h('gan-ban.js')}" data-kieu="/gan-ban.css?v=${h('gan-ban.css')}"${ngay?' data-ngay="1"':''}><i>${hinh('dinh-vi')}</i><span><b>${chu}</b>${phu?`<small>${phu}</small>`:''}</span></button>`;
-// Bảng Menu. trang: '' (du lịch), 'su-kien/', 'xu-huong/', 'bi-quyet/', 'di-lai/'
+// Bảng Menu. trang: '' (du lịch), 'su-kien/', 'xu-huong/', 'bi-quyet/', 'di-lai/'. Kèm nút đóng dấu của Hộ chiếu Sài Gòn (ho-chieu/nut.js)
 const bang=trang=>{const goc=trang?'../':'',di=(t,p)=>t===trang?'#'+(p||'top'):goc+t+(p&&p!=='top'?'#'+p:'')||'./';
  return`<dialog id="menu" class="mn" aria-labelledby="mn-ten"><div class="mn-dau"><h2 id="mn-ten">Bạn cần tìm gì?</h2></div>
 <div class="mn-ruot">${gan('mn-gan')}${NHOM.map(([ten,mau,ds,rieng],i)=>`${rieng==='vi'?'<!--vi-->':''}<div class="mn-nhom mn-${mau}"><h3 id="mn-${i}">${ten}</h3><ul aria-labelledby="mn-${i}">${ds.map(([a,k,t,p,en])=>en?`<!--en<li><a href="${t===trang?'#'+p:'/en/guide/#'+p}"><i>${hinh(k)}</i>${a}</a></li>en-->`:`<li><a href="${di(t,p)}"><i>${hinh(k)}</i>${a}</a></li>`).join('')}</ul></div>${rieng==='vi'?'<!--/vi-->':''}`).join('')}</div>
-<button type="button" class="mn-dong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Đóng menu</span></button></dialog><script src="${goc}menu.js?v=${h('menu.js')}" defer></script>`};
+<button type="button" class="mn-dong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Đóng menu</span></button></dialog><script src="${goc}menu.js?v=${h('menu.js')}" defer></script>${trang==='ho-chieu/'?'':`<script src="${goc}ho-chieu/nut.js?v=${h('ho-chieu/nut.js')}" data-dau="/ho-chieu/dau.js?v=${h('ho-chieu/dau.js')}" data-kieu="/ho-chieu/dau.css?v=${h('ho-chieu/dau.css')}" defer></script>`}`};
 module.exports={nut,bang,hinh,gan,NHOM};

@@ -4,7 +4,7 @@
 const fs=require('fs'),path=require('path'),h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8);
 const U='https://meo08398.github.io';
 // Trang có bản tiếng Anh: đường dẫn tiếng Việt → tiếng Anh. Trang không có ở đây thì người đang xem tiếng Anh được đưa về /en/
-const EN={'/':'/en/','/su-kien/':'/en/events/','/cam-nang/':'/en/guide/','/di-lai/':'/en/getting-around/'};
+const EN={'/':'/en/','/su-kien/':'/en/events/','/cam-nang/':'/en/guide/','/di-lai/':'/en/getting-around/','/ho-chieu/':'/en/passport/'};
 // Phần của trang chỉ có tiếng Việt nhưng nội dung đó nằm ở chỗ khác trong bản tiếng Anh
 const RIENG={'/xu-huong/#mon':'/en/#an-uong'};
 // Trang công khai nào cũng có nút đổi ngôn ngữ; hai trang này chỉ có tiếng Việt

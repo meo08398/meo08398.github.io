@@ -33,7 +33,7 @@ Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ
 
 - `nguon/menu.js`: nơi duy nhất sửa Menu. `NHOM` là các nhóm theo thứ tự khách cần: tham quan, ăn và chơi, đi lại, sự kiện, lịch trình, phần còn lại. Mỗi mục là `[tên, hình, trang, phần]`, hình vẽ nằm ở `HINH`. Tên dưới 18 ký tự để vừa ô trên điện thoại. Hàng tiêu đề của bảng để dành chỗ cho nút đổi ngôn ngữ
 - `menu.js` ở thư mục gốc: mở và đóng bảng. Kiểu dáng: phần `.mn` trong `style.css`
-- Sửa xong chạy lại cả sáu tệp `build.js` (`su-kien/nguon/`, `xu-huong/nguon/`, `bi-quyet/nguon/`, `di-lai/nguon/`, `cam-nang/nguon/`, rồi `nguon/`). Đổi `id` của một phần trong trang thì sửa cả ở `NHOM`
+- Sửa xong chạy lại cả bảy tệp `build.js` (`su-kien/nguon/`, `xu-huong/nguon/`, `bi-quyet/nguon/`, `di-lai/nguon/`, `cam-nang/nguon/`, `nguon/`, rồi `ho-chieu/nguon/`). Đổi `id` của một phần trong trang thì sửa cả ở `NHOM`
 - Thêm trang công khai mới thì gọi `menu.nut` trong `<nav>` ngay sau logo và `menu.bang('ten-trang/')` sau `<footer>`. Không đưa `bao-cao/` vào Menu
 - Phần dạng `loc-...` mở sẵn bộ lọc địa điểm của trang du lịch, ví dụ `#loc-gan`, `#loc-toi`, `#loc-tre`
 
@@ -115,6 +115,26 @@ Chủ trang yêu cầu (30/12/2026): ghi ngày trang ra đời và mỗi năm c�
 - Ngày sinh chỉ khai báo ở `SINH` đầu tệp; dòng ở chân mọi trang công khai cũng đọc từ đó. Đổi xong chạy lại mọi tệp `build.js`
 - Người xem đóng được, đóng rồi thì hết ngày đó không hiện lại. Máy chọn giảm chuyển động thì không có pháo giấy
 - Xem thử: thêm `?ngay=2027-12-30` vào địa chỉ
+
+## Hộ chiếu Sài Gòn (`ho-chieu/`, `en/passport/`)
+
+Khách bấm "Đã đến" để đóng dấu nơi, quán, sự kiện, chấm sao, viết cảm nhận, đặt nick, xem bản đồ và nhận huy chương. Mọi thứ nằm trong trình duyệt của khách, trang không nhận được gì.
+
+- `nut.js`: nhẹ, có trên mọi trang có Menu (`nguon/menu.js` chèn vào). Đọc và ghi hộ chiếu (`localStorage`, khóa `ho-chieu`), gắn nút vào thẻ nơi, quán và sự kiện
+- `dau.js`, `dau.css`: khung đóng dấu, hiệu ứng, màn huy chương. Chỉ tải khi khách bấm nút. Tám huy chương khai báo ở `HC`, mỗi cái ba sao, mức nằm ở `moc`
+- `hc.js`, `hc.css`: riêng cho trang hộ chiếu (bản đồ, danh sách, ảnh khoe, bản sao, xóa hết)
+- `nguon/build.js`: tạo `noi.json`, trang tiếng Việt và trang tiếng Anh. Chạy sau `nguon/build.js`. Các file còn lại sửa xong cũng chạy lệnh này
+- `nguon/ban-do.json`: nét bản đồ vẽ lại từ OpenStreetMap, giấy phép ODbL, phải giữ dòng "© OpenStreetMap" dưới bản đồ
+- Mỗi dấu lưu sẵn tên Việt, tên Anh, nơi, loại và tọa độ của địa điểm, nên sự kiện bị xóa khỏi trang thì dấu cũ vẫn đọc được
+- Lớp CSS trong `dau.css` dùng chung trang với `style.css`: đặt tên bắt đầu bằng `hcd-`, vì `.dong`, `.cd` đã có nghĩa khác ở trang khác
+
+Khi cập nhật hằng đêm:
+
+- Không phải làm gì riêng cho hộ chiếu. Quán, sự kiện, lễ hội được đọc thẳng từ `xu-huong.json`, `su-kien.json`, `le-hoi.js`
+- Không đổi `id` của sự kiện, địa điểm hay tên quán khi vẫn là một nơi, vì dấu của khách bám theo đó. Đổi thì nút hiện lại như chưa đến, dấu cũ vẫn còn
+- Quán và sự kiện mới cần `toa_do` thì mới có chấm trên bản đồ và đổi được dấu vàng, cần `en` thì mới hiện ở bản tiếng Anh
+- Địa điểm mới trong `nguon/build.js` hoặc `nguon/vui.json`: thêm tọa độ vào `nguon/toa-do.json`. Lệnh dựng sẽ báo nếu thiếu
+- Không đưa nick, tên nơi đã đến, cảm nhận hay vị trí vào `gtag`. Trang chỉ đếm số lượt mở hộ chiếu. Đừng đặt nút hộ chiếu trong các khối mà `nguon/do-luong.js` ghi tên
 
 ## Ngôi sao “Gần trung tâm”
 
@@ -245,4 +265,4 @@ Khung chat ở góc dưới bên phải của trang du lịch, trang sự kiện
 - `hoi.js`, `hoi.css`: khung chat. Google Analytics chỉ nhận loại câu hỏi (`hoi-meo`), không nhận nội dung người xem gõ
 - `du-lieu.json`: tự tạo khi chạy `node nguon/build.js`, không sửa tay. Sự kiện và xu hướng đọc thẳng từ `su-kien/su-kien.json`, `xu-huong/xu-huong.json` nên luôn theo bản mới nhất
 - `nguon/du-lieu.js`: tên gọi khác của từng địa điểm. Thêm địa điểm mới vào `nguon/build.js` thì phải thêm tên gọi ở đây
-- Sửa bất kỳ tệp nào trong `hoi-meo/` thì chạy lại cả sáu tệp `build.js`. Đổi cách trả lời thì xem cả `tra-loi-en.js`
+- Sửa bất kỳ tệp nào trong `hoi-meo/` thì chạy lại cả bảy tệp `build.js`. Đổi cách trả lời thì xem cả `tra-loi-en.js`

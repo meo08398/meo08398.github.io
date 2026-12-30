@@ -9,6 +9,8 @@ const DIA={ // tên nơi: tiếng Anh, kèm tên tiếng Việt trên biển
 const GA={'Bến Thành':'Bến Thành','Nhà hát Thành phố':'Opera House','Ba Son':'Ba Son','Tân Cảng':'Tân Cảng'};
 const km=s=>s.replace(',','.');
 const chu={...DIA,
+// Hộ chiếu Sài Gòn (ho-chieu/). Chữ khác của trang này nằm ngay trong ho-chieu/nguon/build.js và các tệp .js của nó
+'Hộ chiếu Sài Gòn':'Saigon Passport','Hộ chiếu Sài Gòn: đóng dấu nơi đã đến, sưu tập huy chương':'Saigon Passport: stamp the places you visit, win medals','Đi tới đâu ở Sài Gòn, đóng dấu tới đó: bản đồ nơi đã đến, chấm sao, ghi cảm nhận và sưu tập huy chương cùng Mèo Siêu Quậy. Lưu ngay trên máy bạn, không cần đăng ký.':'Stamp every place you visit in Saigon: a map of where you’ve been, star ratings, notes and medals with Mèo Siêu Quậy the cat. Kept on your own device, no sign-up.','Tới bản đồ':'Skip to the map','Chọn bản đồ':'Choose a map','Chọn loại nơi':'Choose a type','Bản đồ':'Map','Huy chương':'Medals','Dấu, cảm nhận và nick trong Hộ chiếu Sài Gòn chỉ lưu trên máy bạn, trang không nhận được.':'Stamps, notes and nicknames in Saigon Passport stay on your device. The site never receives them.',
 // Chung cho mọi trang
 'Mèo Siêu Quậy':'Mèo Siêu Quậy','Các phần của trang':'Sections of this page','Logo Mèo Siêu Quậy: chú mèo nháy mắt, giơ chân vẫy chào':'Mèo Siêu Quậy, the site’s cat, winking and waving hello','Menu':'Menu','Bạn cần tìm gì?':'What are you looking for?','Đóng menu':'Close menu','Đóng':'Close',
 'Gần trung tâm':'Near the centre','là nơi ở Quận 1 cũ hoặc cách Nhà hát Thành phố không quá 2 km.':'means in old District 1, or within 2 km of the Opera House.',
