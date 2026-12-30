@@ -21,10 +21,11 @@ const ng=x=>`<p class="lk">${x.map(([a,u])=>`<a href="${e(u)}" target="_blank" r
 const dau=(ten,tom,i)=>`<div class="cn-dau"><i>${menu.hinh(i)}</i><div><h2>${e(ten)}</h2><p class="lead">${e(tom)}</p></div></div>`;
 // Thẻ: [tiêu đề, lời, link, chữ của link, 'en' nếu chỉ dành cho khách nước ngoài, ngày hết hạn]
 const the=([t,x,u,c,rieng,het])=>{const mo=`<li${het?` data-het="${het}"`:''}>`;return rieng==='en'?`<!--en${mo}<h3>${e(t[1])}</h3><p>${goi(x[1])}</p></li>en-->`:`${mo}<h3>${e(t[0])}</h3><p>${goi(x[0])}</p>${u?`<a class="tiep" href="${e(u)}">${e(c[0])}</a>`:''}</li>`};
-const muc=(m,i)=>`<section id="${m.id}"${i%2?' class="xam"':''}><div class="in">${dau(m.ten[0],m.tom[0],m.hinh)}<ul class="cn-the">${m.the.map(the).join('')}</ul>${ng(m.nguon)}</div></section>`;
+const muc=(m,i)=>`<section id="${m.id}"${i%2?' class="xam"':''}><div class="in">${dau(m.ten[0],m.tom[0],m.hinh)}<ul class="cn-the${m.the.length===4?' bon':''}">${m.the.map(the).join('')}</ul>${ng(m.nguon)}</div></section>`;
 const lien=(id,t)=>id?`<a href="../#${id}">${e(t)}</a>`:`<b>${e(t)}</b>`;
-const nhay=[['may-bay','Vừa tới','san-bay'],['the','Tiền bạc','tien'],['tin','Tránh chặt chém','tranh-mat-tien'],['di-bo','Qua đường','qua-duong'],['dinh','Chùa, lễ phép','cu-xu'],['to','Ăn uống','an-uong'],['bien','Mưa, nắng','theo-troi'],['cuu','Khẩn cấp','khan-cap']];
+const nhay=[['may-bay','Vừa tới','san-bay'],['the','Tiền bạc','tien'],['khien','Tránh chặt chém','tranh-mat-tien'],['di-bo','Qua đường','qua-duong'],['dinh','Chùa, lễ phép','cu-xu'],['to','Ăn uống','an-uong'],['bien','Mưa, nắng','theo-troi'],['cuu','Khẩn cấp','khan-cap']];
 const nav=[['#san-bay','Vừa tới','M12 2.500c1 0 1.600 1.200 1.600 2.800V9l7.400 4.500v2L13.600 13v4.500l2.200 1.800v1.700L12 20l-3.800 1v-1.700l2.200-1.800V13L3 15.500v-2L10.400 9V5.300c0-1.600.6-2.800 1.600-2.800z'],['#khan-cap','Khẩn cấp','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.500v9M7.500 12h9'],['../di-lai/','Đi lại','M6 4h12v12H6zM6 11h12M8 20l2-4M16 20l-2-4M9 13.500h.01M15 13.500h.01'],['../','Du lịch','M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z']];
+const A=JSON.parse(fs.readFileSync('nguon/anh.json','utf8')),cr=k=>`<a href="${e(A[k].page)}" rel="noopener">${e(A[k].tg)}</a>, <a href="${e(A[k].lu)}" rel="license noopener">${e(A[k].L)}</a>`;
 const M=Object.fromEntries(d.muc.map(m=>[m.id,m]));
 // Câu tiếng Việt để nói hoặc đưa cho người khác xem: chỉ có ở bản tiếng Anh
 const cau=`<!--en<section id="cau-noi"><div class="in"><div class="cn-dau"><i>${menu.hinh('noi')}</i><div><h2>Say it, or just show it</h2><p class="lead">Tap a phrase to fill your screen with it, then hold up your phone. Any attempt at Vietnamese earns a grin.</p></div></div><div class="cn-cau">${d.cau.map(([t,ds])=>`<div><h3>${e(t)}</h3><ul>${ds.map(([v,p,a])=>`<li><button type="button" data-cau="${e(v)}" data-nghia="${e(a)}"><span>${e(a)}</span><b lang="vi">${e(v)}</b>${p?`<small>say: ${e(p)}</small>`:''}</button></li>`).join('')}</ul></div>`).join('')}</div></div></section>en-->`;
@@ -46,13 +47,13 @@ ${muc(M['qua-duong'],1)}
 ${muc(M['cu-xu'],0)}
 ${muc(M['an-uong'],1)}
 ${cau}
-<section id="gio-dep"><div class="in">${dau('Nên tới lúc nào','Cùng một nơi, đúng giờ thì vui gấp đôi.','lich')}<ul class="gio-dep">${d.gio.map(([id,t,k,l])=>`<li><b>${e(k[0])}</b><div><h3><a href="../#${id}">${e(t[0])}</a></h3><p>${e(l[0])}</p></div></li>`).join('')}</ul><p class="nuts"><a class="nut" href="../#tuyen">Tuyến đi bộ 1 giờ, 2 giờ, nửa ngày</a></p></div></section>
+<section id="gio-dep"><div class="in">${dau('Nên tới lúc nào','Cùng một nơi, đúng giờ thì vui gấp đôi.','lich')}<ul class="gio-dep">${d.gio.map(([id,t,k,l])=>`<li><img src="${g('anh/'+id+'-nho.webp')}" width="640" height="${Math.round(640*A[id].h/A[id].w)}" alt="" loading="lazy"><div><b>${e(k[0])}</b><h3><a href="../#${id}">${e(t[0])}</a></h3><p>${e(l[0])}</p></div></li>`).join('')}</ul><p class="nuts"><a class="nut" href="../#tuyen">Tuyến đi bộ 1 giờ, 2 giờ, nửa ngày</a></p></div></section>
 <section id="theo-troi" class="xam"><div class="in">${dau('Đổi kế hoạch theo trời','Mưa hay nắng gắt đều có chỗ để đi.','bien')}<div class="troi">${d.chon.map(c=>`<div id="${c.id}"><h3>${e(c.ten[0])}</h3><p>${e(c.tom[0])}</p><ol>${c.buoc.map(b=>`<li><div>${lien(b[1],b[2][0])}<p>${e(b[3][0])}</p></div></li>`).join('')}</ol></div>`).join('')}</div>
 <ul class="cn-the" id="nang-mua">${M['nang-mua'].the.map(the).join('')}</ul>${ng(M['nang-mua'].nguon)}</div></section>
 ${muc(M['ngay-nghi'],0)}
 ${muc(M['can-gap'],1)}
 <section id="chia-se"><div class="in"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt="" loading="lazy"><div><h2>Sẵn sàng rồi, đi thôi</h2><p class="nuts"><a class="nut" href="../#luc-nay">Giờ này đi đâu?</a><a class="nut sang" href="../su-kien/">Xem sự kiện</a></p></div></div></section></main>
-<footer><div class="in"><h2>Mèo Siêu Quậy</h2><p>Các mẹo soát lại ngày ${ngay}. Giá và giờ có thể đổi, nhất là dịp Tết.</p>${require('../../nguon/do-luong.js').ghiChu}<p><a href="../">Trang du lịch Sài Gòn</a></p></div></footer>
+<footer><div class="in"><h2>Mèo Siêu Quậy</h2><p>Các mẹo soát lại ngày ${ngay}. Giá và giờ có thể đổi, nhất là dịp Tết.</p><details class="anh-cr"><summary>Nguồn ảnh</summary><p>${d.gio.map(x=>`<span>${e(x[1][0])}</span> (${cr(x[0])})`).join('; ')}</p><p>Ảnh đã được cắt và nén lại.</p></details>${require('../../nguon/do-luong.js').ghiChu}<p><a href="../">Trang du lịch Sài Gòn</a></p></div></footer>
 <!--en<dialog id="to-chu" aria-label="Show this"><button type="button" class="dong" aria-label="Close">${svg('M6 6l12 12M18 6L6 18')}</button><p class="tc" lang="vi"></p><p class="tn"></p><button type="button" class="nut doc" hidden>Play it aloud</button></dialog>en-->
 ${menu.bang('cam-nang/')}
 <script src="${s('cn.js')}"></script>${require('../../hoi-meo/nguon/du-lieu.js').the('../')}</body></html>`);
