@@ -10,6 +10,7 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 - `fonts/`: phông chữ Fraunces và Be Vietnam Pro (giấy phép SIL OFL)
 - `nguon/build.js`: nội dung và mã tạo trang. Sửa xong chạy `node nguon/build.js`
 - `nguon/anh.json`: mô tả, tác giả, giấy phép và nguồn của từng ảnh
+- `nguon/do-luong.js`: mã đo lượt xem Google Analytics cho cả hai trang. Sửa xong chạy lại cả hai tệp `build.js`
 
 Ảnh địa điểm lấy từ Wikimedia Commons, đã cắt và nén lại. Mỗi ảnh giữ giấy phép riêng, ghi trên trang và trong `nguon/anh.json`.
 
