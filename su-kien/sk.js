@@ -3,7 +3,7 @@
 const SO_NGAY=10,$=(s,r=document)=>r.querySelector(s),{ngay,tach,lanToi}=Lich;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const THU=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
-const LOAI={'le-hoi':'Lễ hội','am-nhac':'Âm nhạc','san-khau':'Sân khấu','trien-lam':'Triển lãm, sách','gia-dinh':'Gia đình','the-thao':'Thể thao','am-thuc':'Ẩm thực','mua-sam':'Mua sắm','ton-giao':'Tôn giáo'};
+const LOAI={'le-hoi':'Lễ hội','am-nhac':'Âm nhạc','san-khau':'Sân khấu, phim','trien-lam':'Triển lãm, sách','gia-dinh':'Gia đình','the-thao':'Thể thao','am-thuc':'Ẩm thực','mua-sam':'Mua sắm','ton-giao':'Tôn giáo'};
 const NHOM={'dan-gian':'Lễ hội, ngày lễ lớn','chua':'Chùa, miếu','cong-giao':'Công giáo','hoi-giao':'Hồi giáo','an-giao':'Ấn giáo'};
 const thu=new URLSearchParams(location.search).get('ngay');             // ?ngay=2027-02-01 để xem thử một ngày khác
 const luc=()=>thu&&/^\d{4}-\d\d-\d\d$/.test(thu)?Date.parse(thu+'T08:00:00+07:00'):Date.now();
