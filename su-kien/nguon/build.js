@@ -7,7 +7,8 @@ const T='Sự kiện Sài Gòn cùng Mèo Siêu Quậy',D='Hôm nay và cuối t
 // Tiêu đề hiện trên Google, viết theo cách người ta hay tìm
 TG='Sự kiện Sài Gòn hôm nay, cuối tuần này | Mèo Siêu Quậy';
 const moi={'phao-hoa':{f:s('phao-hoa-nho.webp'),w:760,h:1139,alt:'Pháo hoa nổ trên đỉnh tòa Bitexco, soi bóng xuống sông Sài Gòn',pos:'50% 24%',page:'https://commons.wikimedia.org/wiki/File:Ban_phao_hoa_giao_thua_,_2015._Saigon_vietnam_-_panoramio.jpg',tg:'trungydang',L:'CC BY 3.0',lu:'https://creativecommons.org/licenses/by/3.0'},
-'lang-ong':{f:s('lang-ong-nho.webp'),w:760,h:570,alt:'Khuôn viên Lăng Ông Bà Chiểu với mái ngói đỏ và cây cổ thụ',page:'https://commons.wikimedia.org/wiki/File:Phong_c%E1%BA%A3nh_L%C4%83ng_%C3%94ng_B%C3%A0_Chi%E1%BB%83u.jpg',tg:'Bùi Thụy Đào Nguyên',L:'CC BY-SA 3.0',lu:'https://creativecommons.org/licenses/by-sa/3.0'}};
+'lang-ong':{f:s('lang-ong-nho.webp'),w:760,h:570,alt:'Khuôn viên Lăng Ông Bà Chiểu với mái ngói đỏ và cây cổ thụ',page:'https://commons.wikimedia.org/wiki/File:Phong_c%E1%BA%A3nh_L%C4%83ng_%C3%94ng_B%C3%A0_Chi%E1%BB%83u.jpg',tg:'Bùi Thụy Đào Nguyên',L:'CC BY-SA 3.0',lu:'https://creativecommons.org/licenses/by-sa/3.0'},
+'phap-hoa':{f:s('phap-hoa-nho.webp'),w:589,h:781,alt:'Chùa Pháp Hoa treo nhiều hàng đèn lồng đỏ và vàng trước mặt tiền',page:'https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Ph%C3%A1p_Hoa_(t%C3%B2a_nh%C3%A0)_(6).jpg',tg:'Phương Huy',L:'CC BY-SA 4.0',lu:'https://creativecommons.org/licenses/by-sa/4.0'}};
 // Ảnh có thể dùng trong su-kien.json: mọi mã trong nguon/anh.json và hai mã ở trên
 const A={};for(const[k,a]of Object.entries(anh))A[k]={s:g(`anh/${k}-nho.webp`),w:640,h:Math.round(640*a.h/a.w),alt:a.alt,...(a.pos?{pos:a.pos}:{})};
 for(const[k,a]of Object.entries(moi))A[k]={s:a.f,w:a.w,h:a.h,alt:a.alt,...(a.pos?{pos:a.pos}:{})};
