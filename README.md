@@ -40,7 +40,7 @@ Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ
 
 Chủ trang yêu cầu (30/12/2026): định vị người xem và gợi ý chỗ gần nhất hợp với giờ đang xem.
 
-- Nút nằm đầu bảng Menu ở mọi trang và ngay dưới ảnh bìa trang du lịch. `gan-ban.js`, `gan-ban.css` và dữ liệu chỉ tải khi bấm
+- Nút nằm đầu bảng Menu ở mọi trang và trong khung đầu trang du lịch. Các trang khác chỉ tải `gan-ban.js`, `gan-ban.css` và dữ liệu khi bấm
 - **Vị trí:** chỉ hỏi khi người xem bấm nút, chỉ nằm trong bộ nhớ của trang đang mở. Không gửi đi, không lưu, không ghi vào Google Analytics; lượt bấm trong bảng này cũng không ghi tên chỗ (`nguon/do-luong.js`), vì tên chỗ gần nhất cho biết người xem đang ở đâu. Không cho phép vị trí hoặc ở xa hơn 25 km thì tính từ Nhà hát Thành phố
 - Dữ liệu: địa điểm từ `nguon/build.js` và `nguon/toa-do.json`, chỗ chơi từ `nguon/vui.json` (hai phần này ghi ra `gan-ban.json`), quán ăn đọc thẳng `mon` trong `xu-huong.json`, sự kiện đọc thẳng `su-kien.json`
 - **Cập nhật hằng ngày phải làm thêm hai việc**, lệnh kiểm tra báo lỗi nếu thiếu:
@@ -48,6 +48,15 @@ Chủ trang yêu cầu (30/12/2026): định vị người xem và gợi ý ch�
   - Quán mới trong `mon`: thêm `toa_do` như trên, và `gio` dạng `6:00–21:30`
 - Giờ được đọc từ chính trường `gio`. Đọc được: `10:00–21:00`, hai khung `8:00–11:30 và 13:30–17:00`, `nghỉ thứ Hai`, qua nửa đêm `19:00–1:00`, `Từ 8:00`, giờ kèm ngày `19:00 ngày 2/2`, `Trưng bày ngoài trời`. Ghi "chưa công bố giờ" thì không hiện, vì trang không đoán giờ
 - Xem thử giờ khác: thêm `?luc=2027-01-02T00:40` vào địa chỉ rồi bấm nút
+
+## Đầu trang du lịch: “Giờ này đi đâu?” và tuyến đi bộ
+
+Chủ trang yêu cầu (30/12/2026): trang phải khác biệt và thuận tiện nhất cho khách thích di chuyển trong trung tâm. Màn hình đầu trả lời ngay “giờ này, ở đây, đi đâu”, mọi thứ khác xếp sau.
+
+- Khung `#luc-nay` (vẽ trong `gan-ban.js`, hàm `nhanh`): ba gợi ý hợp giờ quanh Nhà hát Thành phố, bấm một lần là ra đường đi. Tự lấy từ dữ liệu có sẵn, không phải chọn tay. Sự kiện có `noi_bat` được ưu tiên khi còn dưới 6 giờ. Từ 19:00 có thêm dòng nhắc metro, lấy giờ ở `metro.chay` trong `di-lai/di-lai.json`: `rieng` ghi ngày có giờ khác, `dem` là khung chạy thêm sau nửa đêm. Nhiệt độ và khả năng mưa tải từ Open-Meteo, không tải được thì ẩn
+- Nút “Gần đó có gì?” (`data-quanh="tên đúng như trên trang"`) ở địa điểm, quán, chỗ chơi, sự kiện gần trung tâm: mở bảng gợi ý quanh nơi đó trong 1,5 km. Sự kiện chưa tới ngày thì gợi ý cho 90 phút trước giờ bắt đầu
+- Tuyến đi bộ `#tuyen`: `nguon/tuyen-ngan.json`. `m` là mét từng chặng đo bằng OSRM như `nguon/di-bo.json`, không ước chừng. Khung “Nên bắt đầu” tự tính từ giờ mở cửa của từng điểm, đổi giờ của địa điểm là tuyến tự đổi theo
+- Mọi link Chỉ đường mở thẳng đường đi từ chỗ người xem (`maps/dir`), không mở ô tìm kiếm
 
 ## Ăn uống và buổi tối ở trang du lịch
 

@@ -1,0 +1,18 @@
+{
+"ghi": "Tuyến đi bộ theo thời gian người xem có. m: mét từng chặng, đo như nguon/di-bo.json, kể cả chặng từ ga và về ga. diem: [id trong toa-do.json, số phút dừng gợi ý, ghi chú, id nơi lấy giờ mở cửa]. ban_do: các điểm trên Google Maps, tối đa 4 vì điện thoại chỉ nhận 3 điểm dừng.",
+"soat": "2026-12-30",
+"tuyen": [
+{"id": "1-gio", "nut": "1 giờ", "ten": "Quanh Nhà thờ Đức Bà", "gia": "Miễn phí", "ga": ["Nhà hát Thành phố", "Nhà hát Thành phố"], "m": [697, 100, 165, 801],
+ "diem": [["duc-ba", 10, "Ngắm từ quảng trường"], ["buu-dien", 15, "Vào xem sảnh vòm"], ["duong-sach", 15, "Nghỉ chân, uống cà phê"]],
+ "ban_do": ["duc-ba", "buu-dien", "duong-sach", "nha-hat"]},
+{"id": "2-gio", "nut": "2 giờ", "ten": "Tranh và chợ", "gia": "Vé 30.000đ", "ga": ["Bến Thành", "Bến Thành"], "m": [475, 956, 481],
+ "diem": [["my-thuat", 50, "Dinh thự cũ, sàn gạch bông"], ["ben-thanh", 40, "Ăn trưa hoặc ăn vặt trong chợ"]],
+ "ban_do": ["my-thuat", "ben-thanh"], "mua": "Hai nơi đều có mái che, hợp ngày mưa."},
+{"id": "nua-ngay", "nut": "Nửa ngày", "ten": "Lịch sử Sài Gòn", "gia": "Vé từ 100.000đ", "ga": ["Bến Thành", "Nhà hát Thành phố"], "m": [481, 891, 971, 1101, 100, 663],
+ "diem": [["ben-thanh", 30, "Ăn no rồi đi"], ["dinh-doc-lap", 60, "Vé từ 40.000đ"], ["chung-tich", 60, "Vé 60.000đ"], ["duc-ba", 10, "Ngắm từ quảng trường"], ["buu-dien", 15, "Vào xem sảnh vòm"]],
+ "ban_do": ["ben-thanh", "dinh-doc-lap", "chung-tich", "buu-dien"]},
+{"id": "buoi-toi", "nut": "Buổi tối", "ten": "Thành phố lên đèn", "gia": "Miễn phí, lên Skydeck 240.000đ", "ga": ["Nhà hát Thành phố", "Nhà hát Thành phố"], "m": [242, 486, 423, 916, 788], "som": "17:30",
+ "diem": [["nha-hat", 10, "Chụp ảnh nhà hát sáng đèn"], ["nguyen-hue", 30, "Dạo phố, cà phê chung cư 42"], ["skydeck", 45, "Vào muộn nhất 20:45"], ["bach-dang", 25, "Ngồi hóng gió bờ sông"]],
+ "ban_do": ["nha-hat", "nguyen-hue", "skydeck", "bach-dang"]}
+]
+}

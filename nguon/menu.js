@@ -6,7 +6,7 @@ const NHOM=[
 ['Ăn và chơi','do',[['Ăn gần trung tâm','to','','an-uong'],['Buổi tối','trang','','buoi-toi'],['Đi cùng trẻ nhỏ','bong','','loc-tre'],['Phim chiếu rạp','phim','xu-huong/','phim']]],
 ['Đi lại','luc',[['Đi bộ một vòng','di-bo','di-lai/','tuyen'],['Tới từng điểm','ghim','di-lai/','toi-noi'],['Metro','metro','di-lai/','metro'],['Từ sân bay','may-bay','di-lai/','san-bay'],['Xe buýt','buyt','di-lai/','xe-buyt'],['Buýt sông','tau','di-lai/','buyt-song'],['Xe đạp','xe-dap','di-lai/','xe-dap'],['Trả tiền, vé','the','di-lai/','tra-tien']]],
 ['Sự kiện','do',[['Lịch từng ngày','lich','su-kien/','lich'],['Sắp diễn ra','phao','su-kien/','sap-toi'],['Đêm nhạc','nhac','su-kien/?loai=am-nhac','sap-toi'],['Lễ hội cả năm','den','su-kien/','hang-nam']]],
-['Lịch trình','lam',[['Gợi ý theo ngày','duong','','lich-trinh'],['Biển, thiên nhiên','bien','','loc-bien'],['Phà, ra Côn Đảo','tau','','di-lai']]],
+['Lịch trình','lam',[['Đi bộ theo giờ','di-bo','','tuyen'],['Gợi ý theo ngày','duong','','lich-trinh'],['Biển, thiên nhiên','bien','','loc-bien'],['Phà, ra Côn Đảo','tau','','di-lai']]],
 ['Đang hot và thêm nữa','vang',[['Xu hướng','lua','xu-huong/','chu-de'],['Tin nổi bật','tin','xu-huong/','tin'],['Bí quyết xây kênh','bong-den','bi-quyet/',''],['Trang chủ','nha','','top']]]];
 // Hình vẽ khung 24 x 24: [phần tô nhạt, phần nét]
 const SAO='M12 3.200l2.700 5.600 6.100.8-4.500 4.200 1.100 6.100L12 17l-5.400 2.900 1.100-6.100-4.500-4.200 6.100-.8z',GHIM='M12 21.500s7.500-6.500 7.500-12a7.500 7.500 0 0 0-15 0c0 5.500 7.500 12 7.500 12z';

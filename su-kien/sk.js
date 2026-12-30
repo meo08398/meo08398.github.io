@@ -34,6 +34,9 @@ const phanDien=(e,cho)=>{const ns=e.nghe_si||[],p=el('p','ns');
 const khoang=(a,b)=>a===b?THU[tach(a).w]+', '+dm(a):dm(a)+' – '+dm(b);
 const nhan=(a,b)=>a>nay?(a-nay===1?T('Ngày mai'):T('Còn {n} ngày',{n:a-nay})):b===nay?(a===b?T('Hôm nay'):T('Ngày cuối')):T('Đang diễn ra');
 const lien=(chu,url,c)=>{const a=el('a',c,chu);a.href=url;a.rel='noopener';a.target='_blank';return a};
+// Mở thẳng đường đi từ chỗ người xem: gần trung tâm thì đi bộ, xa hơn thì xe công cộng
+const duong=e=>lien(T('Chỉ đường'),'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(e.ban_do||e.dia_diem+', TP Hồ Chí Minh')+'&travelmode='+(gan(e)?'walking':'transit'),'di');
+const ganDo=e=>{const b=el('button','gan-do',T('Gần đó có gì?'));b.type='button';b.dataset.quanh=e.ten;return b}; // menu.js mở bảng gan-ban.js
 const anh=(id,cho)=>{const m=ANH[id];if(!m)return;const i=el('img');i.src=m.s;i.width=m.w;i.height=m.h;i.alt=m.alt;i.loading='lazy';i.decoding='async';if(m.pos)i.style.objectPosition=m.pos;const k=el('div','hinh');k.append(i);cho.append(k)};
 
 // Một sự kiện: ô ngày bên trái, nội dung bên phải
@@ -54,7 +57,7 @@ const muc=(e,kieu)=>{
   if(e.gia)n.append(el('p','gia',T('Giá: ')+e.gia));n.append(ThoiTiet.suKien({...e,...e.goc},Math.max(e.a,nay),nay)); // dự báo: thoi-tiet.js
   if(e.mo_ta)n.append(el('p','mt',e.mo_ta));
   const go=el('p','lk');
-  if(!e.chua_ro_noi)go.append(lien(T('Chỉ đường'),'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||e.dia_diem+', TP Hồ Chí Minh')));
+  if(!e.chua_ro_noi)go.append(duong(e));if(gan(e)&&!e.le&&!e.chua_ro_noi)go.append(ganDo(e));
   (e.nguon||[]).forEach(([a,u])=>web(u)&&go.append(lien(T('Nguồn: ')+a,u)));
   n.append(go);li.append(o,n);return li;
 };
@@ -103,7 +106,7 @@ const veHangNam=()=>{
     if(l.q.thang)o.append(el('small','',T('tháng')),el('b','',EN?EN.thang[l.q.thang-1].slice(0,3):l.q.thang),el('small','',t.y));else o.append(el('small','',THU[t.w]),el('b','',t.d),el('small','',EN?EN.thang[t.m-1].slice(0,3)+' '+t.y:t.m+'/'+t.y));
     const n=el('div','nd'),tag=el('p','tag');if(gan(l))tag.append(sao());tag.append(el('span','',NHOM[l.nhom]));n.append(tag,el('h3','',l.ten));
     n.append(el('p','khi',l.khi+(l.b>l.a&&!l.q.duong&&!l.q.thang?T(' (năm {y}: {a} – {b})',{y:t.y,a:dm(l.a),b:dm(l.b)}):'')),el('p','noi',l.noi),el('p','mt',l.mo_ta));
-    const g=el('p','lk');g.append(lien(T('Chỉ đường'),'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.ban_do||l.noi+', TP Hồ Chí Minh')));if(l.nguon)g.append(lien(T('Nguồn: ')+l.nguon[0],l.nguon[1]));n.append(g);li.append(o,n);return li};
+    const g=el('p','lk');g.append(duong({...l,dia_diem:l.noi}));if(l.nguon)g.append(lien(T('Nguồn: ')+l.nguon[0],l.nguon[1]));n.append(g);li.append(o,n);return li};
   const loc2=k=>xs.filter(l=>l.khu===k||(k==='tp'&&l.khu!=='xa'));
   const tp=loc2('tp').map(the),nut=$('#them');tp.forEach((x,i)=>x.hidden=i>=8&&!nut.hidden);$('#hn-tp').replaceChildren(...tp);nut.textContent=T('Xem thêm {n} ngày lễ trong năm',{n:tp.length-8});
   nut.onclick=()=>{nut.hidden=true;tp.forEach(x=>x.hidden=false);tp[8].tabIndex=-1;tp[8].focus({preventScroll:true})};$('#hn-xa').replaceChildren(...loc2('xa').map(the));
@@ -154,7 +157,7 @@ const veNgay=()=>{
   k.append(h,el('p','ph',c.chinh.length?T('{n} sự kiện',{n:c.chinh.length})+(locLich.mp?T(' miễn phí'):'')+(locLich.tt?T(' gần trung tâm'):T(', {n} gần trung tâm',{n:c.chinh.filter(gan).length}))+T('. Bấm vào tên để xem thêm.'):locLich.mp||locLich.tt?T('Không có sự kiện nào khớp bộ lọc trong ngày này.'):T('Chưa có sự kiện nào được công bố riêng cho ngày này.')),ThoiTiet.caNgay(n));
   const dong=e=>{const li=el('li'),ar=el('article'),d=el('details'),s=el('summary');s.append(el('h3','',e.ten),el('p','',[gioNgay(e)||(!e.gio||/chưa công bố|not announced/.test(e.gio)?gioXem(e):''),noiGon(e)].filter(Boolean).join(' · ')));if(e.nghe_si)s.append(el('p','ns',e.nghe_si.slice(0,3).join(', ')+(e.nghe_si.length>3?T(' và {n} người nữa',{n:e.nghe_si.length-3}):'')));
     if(gan(e))s.children[1].append(' ',sao());if(e.mien_phi)s.children[1].append(' ',el('span','mp',T('Miễn phí')));d.append(s);if(e.mo_ta)d.append(el('p','mt',e.mo_ta));phanDien(e,d);if(e.gia)d.append(el('p','',T('Giá: ')+e.gia));if(e.gio&&!gioNgay(e))d.append(el('p','',T('Giờ: ')+e.gio));d.append(ThoiTiet.suKien({...e,...e.goc},n,nay,true));
-    const g=el('p','lk');if(!e.chua_ro_noi)g.append(lien(T('Chỉ đường'),'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.ban_do||e.dia_diem+', TP Hồ Chí Minh')));(e.nguon||[]).forEach(([a,u])=>web(u)&&g.append(lien(T('Nguồn: ')+a,u)));d.append(g);ar.append(d);li.append(ar);return li};
+    const g=el('p','lk');if(!e.chua_ro_noi)g.append(duong(e));if(gan(e)&&!e.le&&!e.chua_ro_noi)g.append(ganDo(e));(e.nguon||[]).forEach(([a,u])=>web(u)&&g.append(lien(T('Nguồn: ')+a,u)));d.append(g);ar.append(d);li.append(ar);return li};
   if(c.chinh.length){const ul=el('ul','tomtat'),ms=c.chinh.map(dong);ul.append(...ms);k.append(ul);
     if(ms.length>7){ms.forEach((x,i)=>x.hidden=i>=5);const b=el('button','nut them',T('Xem thêm {n} sự kiện',{n:ms.length-5}));b.type='button';b.onclick=()=>{b.remove();ms.forEach(x=>x.hidden=false);ms[5].querySelector('summary').focus({preventScroll:true})};k.append(b)}}
   if(c.dai.length){const d=el('details','mo-dai'),ul=el('ul','tomtat');ul.append(...c.dai.map(dong));d.append(el('summary','',T('{n} nơi đang mở dài ngày',{n:c.dai.length})),ul);k.append(d)}

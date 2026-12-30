@@ -29,6 +29,7 @@
 "ga": [["Bến Thành", "ben-thanh"], ["Nhà hát Thành phố", "nha-hat"], ["Ba Son", "ba-son"], ["Công viên Văn Thánh"], ["Tân Cảng", "tan-cang"], ["Thảo Điền"], ["An Phú"], ["Rạch Chiếc"], ["Phước Long"], ["Bình Thái"], ["Thủ Đức"], ["Khu Công nghệ cao"], ["Đại học Quốc gia"], ["Bến xe Suối Tiên"]],
 "y": [["Giờ chạy", "5:00–22:00. Thứ Sáu tới Chủ nhật chạy đến 23:00."], ["Vé lượt", "6.000–19.000đ khi trả không tiền mặt, 7.000–20.000đ tiền mặt."], ["Vé ngày", "40.000đ một ngày, 90.000đ ba ngày, đi không giới hạn."], ["Lên tàu", "Chạm thẻ Visa, Mastercard, JCB hoặc Apple Pay ngay cổng soát vé. Hoặc mua ở máy bán vé, ứng dụng HCMC Metro HURC, MoMo, ZaloPay."]],
 "bao": {"den": "2027-01-01", "chu": "Ngày 1/1/2027 metro miễn phí cho mọi người, chạy 0:30–2:00 và 5:00–23:00. Quẹt căn cước gắn chip, hoặc lấy vé giấy miễn phí ở máy trong ga.", "nguon": ["VnExpress", "https://vnexpress.net/metro-ben-thanh-suoi-tien-mien-ve-tang-chuyen-dip-tet-duong-lich-5161673.html"]},
+"chay": {"thuong": {"gio": ["5:00", "22:00"]}, "cuoi_tuan": {"gio": ["5:00", "23:00"]}, "rieng": {"2027-01-01": {"gio": ["5:00", "23:00"], "dem": ["0:30", "2:00"]}}},
 "nguon": [["MIA.vn", "https://mia.vn/cam-nang-du-lich/tuyen-metro-so-1-ben-thanh-suoi-tien-17298"], ["SGGP", "https://www.sggp.org.vn/tuyen-metro-so-1-tang-chuyen-keo-dai-thoi-gian-hoat-dong-den-23-gio-post884640.html"], ["The Myst Đồng Khởi", "https://themystdongkhoihotel.com/hcm-metro-map-ben-thanh-suoi-tien"]]
 },
 "san_bay": {

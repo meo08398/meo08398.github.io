@@ -82,6 +82,11 @@ const mark=()=>{
 };
 addEventListener('scroll',mark,{passive:true});new ResizeObserver(mark).observe(document.body);mark();
 
+// Tuyến đi bộ theo thời gian: hiện một tuyến, mở sẵn tuyến hợp với giờ này
+const tns=$$('.tn-nut button'),chonTuyen=id=>{tns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tuyen===id));$$('.tn-the').forEach(x=>x.hidden=x.id!=='tuyen-'+id)};
+{const d=new Date(Date.now()+7*36e5),q=new URL(location.href).searchParams.get('luc'),p=q?+q.slice(11,13)*60+ +q.slice(14,16):d.getUTCHours()*60+d.getUTCMinutes();
+const hop1=$$('.tn-the').filter(x=>p>=+x.dataset.tu&&p<=+x.dataset.den),x=p>=1020?$('#tuyen-buoi-toi'):p<600&&hop1.find(x=>x.id==='tuyen-nua-ngay')||hop1[0]||$('.tn-the');if(x)chonTuyen(x.id.slice(6))}
+tns.forEach(b=>b.addEventListener('click',()=>chonTuyen(b.dataset.tuyen)));
 // Lấy vài sự kiện nổi bật ở trung tâm cho khung mời xem trang sự kiện
 fetch('/su-kien/su-kien.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   const g=n=>new Date(Date.now()+7*36e5+n*864e5).toISOString().slice(0,10),nay=g(0),het=g(10);

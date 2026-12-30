@@ -4,13 +4,13 @@ const m=document.querySelector('#menu'),nut=()=>document.querySelectorAll('.mn-m
 const mo=()=>{m.showModal();m.querySelector('.mn-ruot').scrollTop=0;nut().forEach(x=>x.setAttribute('aria-expanded','true'))};
 m.addEventListener('close',()=>nut().forEach(x=>x.setAttribute('aria-expanded','false')));
 document.addEventListener('click',e=>{const b=e.target.closest('.mn-mo');if(b&&!m.open)mo()});
-// "Gần bạn lúc này": lần bấm đầu mới tải mã và kiểu dáng
-document.addEventListener('click',e=>{const b=e.target.closest('[data-gan]');if(!b)return;
+// "Gần bạn lúc này" (data-gan) và "Gần đó có gì?" (data-quanh="tên nơi"): lần bấm đầu mới tải mã và kiểu dáng
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gan],[data-quanh]');if(!b)return;const g=b.dataset.gan?b:m.querySelector('.mn-gan');
   if(m.open)m.close();document.dispatchEvent(new Event('menu-di'));
-  if(window.gtag)gtag('event','select_content',{content_type:'gan-ban',content_id:'mo'});
-  const chay=()=>window.moGanBan(!!b.dataset.ngay);
+  if(window.gtag)gtag('event','select_content',{content_type:'gan-ban',content_id:b.dataset.quanh?'quanh':'mo'});
+  const chay=()=>window.moGanBan(!!b.dataset.ngay,b.dataset.quanh);
   if(window.moGanBan)return chay();
-  const c=document.createElement('link'),s=document.createElement('script');c.rel='stylesheet';c.href=b.dataset.kieu;s.src=b.dataset.gan;
+  const c=document.createElement('link'),s=document.createElement('script');c.rel='stylesheet';c.href=g.dataset.kieu;s.src=g.dataset.gan;
   let n=2;const xong=()=>--n||chay();c.onload=xong;s.onload=xong;s.onerror=()=>s.remove();document.head.append(c,s)});
 m.addEventListener('click',e=>{
   // Bấm ra ngoài bảng hoặc nút Đóng
