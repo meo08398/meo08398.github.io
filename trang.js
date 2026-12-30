@@ -82,4 +82,9 @@ fetch('su-kien/su-kien.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   const x=d.su_kien.filter(e=>e.khu==='trung-tam'&&e.trang_thai!=='huy'&&e.den>=nay&&e.tu<=het&&!(e.het&&Date.parse(e.het)<Date.now())).sort((a,b)=>!!b.noi_bat-!!a.noi_bat||(a.tu<b.tu?-1:1)).slice(0,3);
   if(x.length)$('#sk-tin').textContent='Trong 10 ngày tới: '+x.map(e=>e.ten).join('; ')+'.';
 }).catch(()=>{});
+// Vài chủ đề đang hot cho khung mời xem trang xu hướng
+fetch('xu-huong/xu-huong.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+  const nay=new Date(Date.now()+7*36e5).toISOString().slice(0,10),x=d.chu_de.filter(c=>!c.den||c.den>=nay).slice(0,3);
+  if(x.length)$('#xh-tin').textContent='Đang hot: '+x.map(c=>c.ten).join('; ')+'.';
+}).catch(()=>{});
 }

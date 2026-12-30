@@ -20,14 +20,14 @@ const chay=function(MA){
   gtag('config',MA,cd);
   // Lượt bấm: chỉ ghi tên nội dung được bấm
   document.addEventListener('click',e=>{
-    const q=x=>e.target.closest(x),a=q('a'),o=q('.sk,.lh,.ruot,article'),h=o&&o.querySelector('h2,h3'),ten=h?h.textContent.trim():'';
+    const q=x=>e.target.closest(x),a=q('a'),o=q('.sk,.lh,.muc,.ruot,article'),h=o&&o.querySelector('h2,h3'),ten=h?h.textContent.trim():'';
     const ghi=(loai,t)=>t&&gtag('event','select_content',{content_type:loai,content_id:t.trim().slice(0,90)});
     if(q('.gui')||q('.go button'))return gtag('event','share',{method:'gui-link',content_type:ten?'dia-diem':'trang',item_id:ten||location.pathname});
     if(q('.loc button,.chon button')){const n=q('button'),t=(n.querySelector('span')||n).firstChild.textContent;return t!=='Tất cả'&&ghi('bo-loc',t)}
     if(!a)return;
     if(a.href.includes('facebook.com/sharer'))return gtag('event','share',{method:'facebook',content_type:'trang',item_id:location.pathname});
     if(a.href.includes('google.com/maps'))return ghi('chi-duong',ten);
-    if(a.closest('.lk'))return ghi('su-kien',ten);
+    if(a.closest('.lk'))return ghi(location.pathname.startsWith('/xu-huong')?'xu-huong':'su-kien',ten);
     if(a.hash&&a.pathname===location.pathname){const d=document.getElementById(a.hash.slice(1));if(d&&d.matches('article'))ghi('dia-diem',d.querySelector('h3').textContent)}
   },true);
 };

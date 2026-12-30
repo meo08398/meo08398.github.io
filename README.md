@@ -34,6 +34,17 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, trien-lam, gia-dinh, the-thao, am-thuc, mua-sam, ton-giao), `khu`, `tu`, `den`, `dia_diem`, `mo_ta`, `nguon` và tùy chọn `gio`, `gia`, `mien_phi`, `ban_do`, `anh`, `noi_bat`, `nhan_hang` (tên nhãn hàng hoặc trung tâm thương mại tổ chức, để lọc riêng), `chua_ro_den` (true khi chưa công bố ngày kết thúc: `den` chỉ là hạn phải kiểm tra lại, trang không hiện ngày đó), `het` (giờ kết thúc, sau đó tự ẩn), `trang_thai` (`doi` hoặc `huy`).
 `khu` quyết định vị trí: `trung-tam` (Quận 1 cũ, nổi bật nhất), `lan-can` (phần còn lại của thành phố), `xa` (Bình Dương, Vũng Tàu, Cần Giờ, Côn Đảo, xếp phụ). Ba sự kiện `trung-tam` đầu tiên có `noi_bat` và `anh` được hiện ảnh lớn.
 
+## Trang xu hướng (`xu-huong/`)
+
+Địa chỉ: https://meo08398.github.io/xu-huong/
+
+- `xu-huong.json`: toàn bộ nội dung. Sửa xong chạy `node xu-huong/nguon/build.js`: lệnh này kiểm tra dữ liệu, tạo lại `index.html` và ghi ngày vào `sitemap.xml`. Nội dung nằm sẵn trong HTML để Google đọc được, nên quên chạy thì trang không đổi
+- `chu_de`: 5–12 chủ đề, mục đứng trước là hạng cao hơn. Mỗi mục có `ten`, `tu_khoa` (1–3 cụm người ta hay tìm), `vi_sao`, `nguon`, tùy chọn `anh` (mã trong `nguon/anh.json` hoặc `phao-hoa`; chỉ dùng cho hai mục đầu) và `den` (qua ngày này thì tự ẩn)
+- `nghe_si.bang`: tổng lượt nghe 7 ngày trên Spotify Việt Nam của nghệ sĩ Việt đứng tên chính trong 100 bài đầu bảng Kworb. Chép bảng ra tệp rồi chạy `node xu-huong/nguon/tinh-nghe.js tep.txt` để cộng. `den_ngay` là ngày của bảng. `dien` là lịch diễn đã được công bố
+- `nghe_si.binh_chon`: giải thưởng đang bình chọn. `su_kien`: xếp theo ngày, có `tu`, `den`, `noi`, `mien_phi`
+- `viec`: `nhieu` (số chỗ cần tuyển), `kho` (số chỗ trên mỗi người tìm việc), `luong` (thu nhập tháng)
+- Không ghi năm trong tên trang. Không đăng tin đồn đời tư, tai nạn, vụ án
+
 ## Trang báo cáo (`bao-cao/`)
 
 Địa chỉ: https://meo08398.github.io/bao-cao/, mở từ nút "Xem báo cáo lượt xem" ở chân hai trang.

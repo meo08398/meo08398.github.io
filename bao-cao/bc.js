@@ -22,7 +22,7 @@ const lay=async mk=>{
   finally{if(toi===luot){$('#so').classList.remove('dang-tai');$('#mo').disabled=false;$('#mo').textContent='Xem báo cáo'}}
 };
 
-const TRANG={'/':'Trang du lịch','/index.html':'Trang du lịch','/su-kien/':'Trang sự kiện','/su-kien/index.html':'Trang sự kiện'};
+const TRANG={'/':'Trang du lịch','/index.html':'Trang du lịch','/su-kien/':'Trang sự kiện','/su-kien/index.html':'Trang sự kiện','/xu-huong/':'Trang xu hướng','/xu-huong/index.html':'Trang xu hướng'};
 const NGUON={'(direct)':'Mở thẳng link','(not set)':'Chưa rõ',google:'Google','facebook.com':'Facebook','m.facebook.com':'Facebook (điện thoại)','l.facebook.com':'Facebook','lm.facebook.com':'Facebook (điện thoại)','zalo.me':'Zalo','meo08398.github.io':'Chính trang này'};
 const NOI={'Ho Chi Minh City':'TP Hồ Chí Minh',Hanoi:'Hà Nội','Da Nang':'Đà Nẵng','Can Tho':'Cần Thơ','Hai Phong':'Hải Phòng','(not set)':'Chưa rõ'};
 const MAY={mobile:'Điện thoại',desktop:'Máy tính',tablet:'Máy tính bảng','smart tv':'Tivi'};
@@ -78,7 +78,7 @@ const ve=d=>{
   xep('#moi-cu',d.moi_cu,x=>chua(MOI,x[0]),'người');xep('#trinh-duyet',d.trinh_duyet,x=>chua({},x[0]),'người');xep('#he-dh',d.he_dieu_hanh,x=>chua({},x[0]),'người');xep('#ngon-ngu',d.ngon_ngu,x=>chua(NGU,x[0]),'người');
   xep('#nuoc',d.nuoc,x=>chua(NUOC,x[0]),'người');xep('#kenh',d.kenh,x=>chua(KENH,x[0]),'lần',giu);
   const bam=(id,loai)=>xep(id,(d.bam||[]).filter(x=>x.t[0]===loai).slice(0,10),x=>x[1],'lần bấm',0,'Chưa có lượt bấm nào. Bắt đầu đếm từ ngày 30/12/2026.');
-  bam('#bam-dd','dia-diem');bam('#bam-sk','su-kien');bam('#bam-loc','bo-loc');bam('#bam-duong','chi-duong');
+  bam('#bam-dd','dia-diem');bam('#bam-sk','su-kien');bam('#bam-xh','xu-huong');bam('#bam-loc','bo-loc');bam('#bam-duong','chi-duong');
   xep('#cach-chia',d.chia_se,x=>chua(CHIA,x[0]),'lần');
   xep('#bai',(d.bai||[]).filter(x=>!/^\(|^$/.test(x.t[0])).slice(0,10),x=>{const[a,...b]=x[0].split('-');return NEN[a]&&b.length?`${b.join(' ')} (${NEN[a]})`:x[0]},'lần ghé',giu,'Chưa có ai vào từ link riêng. Tạo link ở khung bên dưới rồi dán vào bài đăng.');
   xep('#dan',(d.dan||[]).filter(x=>x.t[0]&&x.t[0]!=='(not set)'&&!x.t[0].includes('meo08398.github.io')).slice(0,10),x=>x[0].replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''),'lượt');

@@ -2,7 +2,7 @@
 <html lang="vi" class="js"><head><meta charset="utf-8"><title>Sự kiện Sài Gòn hôm nay, cuối tuần này | Mèo Siêu Quậy</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#150303"><meta name="description" content="Hôm nay và cuối tuần này Sài Gòn có gì chơi? Hòa nhạc, triển lãm, sự kiện miễn phí ở TP Hồ Chí Minh trong 10 ngày tới, cùng lịch lễ hội hàng năm.">
 <meta property="og:title" content="Sự kiện Sài Gòn cùng Mèo Siêu Quậy"><meta property="og:description" content="Hôm nay và cuối tuần này Sài Gòn có gì chơi? Hòa nhạc, triển lãm, sự kiện miễn phí ở TP Hồ Chí Minh trong 10 ngày tới, cùng lịch lễ hội hàng năm."><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><link rel="canonical" href="https://meo08398.github.io/su-kien/"><meta property="og:url" content="https://meo08398.github.io/su-kien/"><meta property="og:image" content="https://meo08398.github.io/su-kien/chia-se.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon.png" type="image/png"><link rel="stylesheet" href="../style.css?v=eef58830"><link rel="stylesheet" href="sk.css?v=216b455a"><script>(function(MA){
+<link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon.png" type="image/png"><link rel="stylesheet" href="../style.css?v=917b4f23"><link rel="stylesheet" href="sk.css?v=a1e22e17"><script>(function(MA){
 if(location.hostname!=='meo08398.github.io')return;
 const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MA;document.head.append(s);
 window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
@@ -17,19 +17,19 @@ try{new PerformanceObserver((l,o)=>{if(l.getEntries().some(x=>x.name.includes('/
 setTimeout(don,10000)}
 gtag('config',MA,cd);
 document.addEventListener('click',e=>{
-const q=x=>e.target.closest(x),a=q('a'),o=q('.sk,.lh,.ruot,article'),h=o&&o.querySelector('h2,h3'),ten=h?h.textContent.trim():'';
+const q=x=>e.target.closest(x),a=q('a'),o=q('.sk,.lh,.muc,.ruot,article'),h=o&&o.querySelector('h2,h3'),ten=h?h.textContent.trim():'';
 const ghi=(loai,t)=>t&&gtag('event','select_content',{content_type:loai,content_id:t.trim().slice(0,90)});
 if(q('.gui')||q('.go button'))return gtag('event','share',{method:'gui-link',content_type:ten?'dia-diem':'trang',item_id:ten||location.pathname});
 if(q('.loc button,.chon button')){const n=q('button'),t=(n.querySelector('span')||n).firstChild.textContent;return t!=='Tất cả'&&ghi('bo-loc',t)}
 if(!a)return;
 if(a.href.includes('facebook.com/sharer'))return gtag('event','share',{method:'facebook',content_type:'trang',item_id:location.pathname});
 if(a.href.includes('google.com/maps'))return ghi('chi-duong',ten);
-if(a.closest('.lk'))return ghi('su-kien',ten);
+if(a.closest('.lk'))return ghi(location.pathname.startsWith('/xu-huong')?'xu-huong':'su-kien',ten);
 if(a.hash&&a.pathname===location.pathname){const d=document.getElementById(a.hash.slice(1));if(d&&d.matches('article'))ghi('dia-diem',d.querySelector('h3').textContent)}
 },true);
 })('G-8Y5FKGYDS3')</script></head><body id="top" class="sk-trang">
 <a class="skip" href="#sap-toi">Tới danh sách sự kiện</a>
-<nav aria-label="Các phần của trang"><div class="in"><a class="ten" href="#top"><img src="../anh/meo-sieu-quay.webp?v=5240c49e" width="720" height="707" alt=""><span>Mèo Siêu Quậy</span></a><a href="#sap-toi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.600 5.600l3.500 3.500M14.900 14.900l3.500 3.500M5.600 18.400l3.500-3.500M14.900 9.100l3.500-3.500"/></svg><span>Sắp tới</span></a><a href="#hang-nam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 11h14M9 3v5M15 3v5"/></svg><span>Hàng năm</span></a><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg><span>Du lịch</span></a><a href="#chia-se"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M6 11H5v9h14v-9h-1"/></svg><span>Chia sẻ</span></a></div></nav>
+<nav aria-label="Các phần của trang"><div class="in"><a class="ten" href="#top"><img src="../anh/meo-sieu-quay.webp?v=5240c49e" width="720" height="707" alt=""><span>Mèo Siêu Quậy</span></a><a href="#sap-toi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.600 5.600l3.500 3.500M14.900 14.900l3.500 3.500M5.600 18.400l3.500-3.500M14.900 9.100l3.500-3.500"/></svg><span>Sắp tới</span></a><a href="#hang-nam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 11h14M9 3v5M15 3v5"/></svg><span>Hàng năm</span></a><a href="../xu-huong/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8M15 7h5v5"/></svg><span>Xu hướng</span></a><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg><span>Du lịch</span></a><a href="#chia-se"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M6 11H5v9h14v-9h-1"/></svg><span>Chia sẻ</span></a></div></nav>
 <div class="bia-sk"><img src="phao-hoa.webp?v=af41e3b0" srcset="phao-hoa-nho.webp?v=e72a3dcb 760w, phao-hoa.webp?v=af41e3b0 1400w" sizes="(max-width:640px) 100vw, 56vw" width="1400" height="2098" alt="Pháo hoa nổ trên đỉnh tòa Bitexco, soi bóng xuống sông Sài Gòn" fetchpriority="high"><div class="in"><h1>Sự kiện Sài Gòn <span>cùng Mèo Siêu Quậy</span></h1><p class="kh" id="khoang">Trong 10 ngày tới</p><p>Hòa nhạc, triển lãm, lễ hội ở trung tâm thành phố trước, rồi tới các khu xung quanh.</p><p class="nuts"><a class="nut" href="#sap-toi">Xem sự kiện</a><a class="nut sang" href="#hang-nam">Lễ hội hàng năm</a></p></div></div>
 <main>
 <section id="sap-toi"><div class="in"><h2>Đang và sắp diễn ra</h2><p class="lead"><span id="dem" aria-live="polite"></span></p>

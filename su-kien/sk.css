@@ -1,5 +1,5 @@
 /* Phần riêng của trang sự kiện, dùng chung màu và chữ với ../style.css */
-@media(max-width:640px){.sk-trang nav .in{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){.sk-trang nav .in{grid-template-columns:repeat(5,1fr)}}
 .bia-sk{position:relative;background:#150303;color:#fff;overflow:hidden;min-height:clamp(480px,74svh,720px);display:grid;align-items:center}
 .bia-sk>img{position:absolute;right:0;top:0;width:56%;height:100%;object-fit:cover;object-position:50% 22%}
 .bia-sk::after{content:"";position:absolute;inset:0 auto 0 44%;width:26%;background:linear-gradient(90deg,#150303,#15030300)}
