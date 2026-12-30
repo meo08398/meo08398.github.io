@@ -92,6 +92,9 @@ const traMot=(cau,luc,bodau)=>{
   const xh=(D.xu_huong?D.xu_huong.chu_de:[]).filter(x=>!x.den||so(x.den)>=nay),nghe=D.xu_huong?D.xu_huong.nghe_si.bang:[];
   const theXh=x=>({loai:'xh',ten:x.ten,dong:[x.vi_sao],nguon:(x.nguon||[])[0]}),XH=['Xem trang Top xu hướng','xu-huong/'],tuQ=new Set(q.trim().split(' '));
   if(D.xu_huong){
+    // Người được bàn luận nhiều trên mạng xã hội, theo bảng tháng
+    const NG=D.xu_huong.nguoi;
+    if(NG&&!hoiSk&&co('bàn luận','bàn tán','được nhắc','nhắc tới nhiều','nhắc nhiều','thảo luận nhiều','người nổi tiếng','kol','influencer'))return kq('xu-huong','Người được bàn luận nhiều nhất tháng '+ +NG.thang.slice(5)+' theo '+NG.nguon[0]+': '+NG.bang.map(x=>x.ten).join(', ')+'.',NG.bang.slice(0,3).map(theXh),['Từ khóa đang hot','Nghệ sĩ nào đang hot?'],['Xem lý do từng người','xu-huong/#nguoi']);
     if(!hoiSk&&!chu.length&&co('nghệ sĩ','ca sĩ','nghe nhiều','bài hát hot'))return kq('xu-huong','Nghệ sĩ Việt được nghe nhiều nhất tuần qua trên Spotify Việt Nam: '+nghe.slice(0,5).map(x=>x.ten).join(', ')+'.',nghe.slice(0,2).map(theXh),['Từ khóa đang hot','Cuối tuần có ca nhạc gì?'],XH);
     // Phim chiếu rạp: hỏi tên một phim, phim sắp chiếu, hoặc hỏi chung
     const P=D.xu_huong.phim;
