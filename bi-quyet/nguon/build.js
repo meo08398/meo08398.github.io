@@ -20,7 +20,7 @@ const cot=(x,m)=>`<span class="vach"><i style="width:${(x/m*100).toFixed(1)}%"><
 const meo=([t,c,n])=>`<li><h4>${e(t)}</h4><p>${e(c)}</p>${ng(n)}</li>`;
 const mN=Math.max(...d.nen.map(x=>x.nguoi)),mT=d.tra_loi[0][1],ngay=d.soat.split('-').reverse().map(Number).join('/');
 const nav=[['#chung','Cần nhớ','M12 3l2.700 5.600 6.100.900-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.900z'],['#nen-tang','Nền tảng','M7 3h10v18H7zM11 18h2'],['../xu-huong/','Xu hướng','M4 17l6-6 4 4 6-8M15 7h5v5'],['../su-kien/','Sự kiện','M12 3v5M12 16v5M3 12h5M16 12h5M5.600 5.600l3.500 3.500M14.900 14.900l3.500 3.500M5.600 18.400l3.500-3.500M14.900 9.100l3.500-3.500','rong'],['../','Du lịch','M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z']];
-fs.writeFileSync('bi-quyet/index.html',`<!DOCTYPE html>
+require('../../ngon-ngu/dich.js').ghi('bi-quyet/index.html',`<!DOCTYPE html>
 <html lang="vi" class="js"><head><meta charset="utf-8"><title>${T}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffc93c"><meta name="description" content="${D}">
 <meta property="og:title" content="${H} cùng Mèo Siêu Quậy"><meta property="og:description" content="${D}"><meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><link rel="canonical" href="${U}"><meta property="og:url" content="${U}"><meta property="og:image" content="${U}chia-se.jpg"><meta name="twitter:card" content="summary_large_image">

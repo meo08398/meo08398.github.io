@@ -25,6 +25,15 @@ Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ
 - Thêm trang công khai mới thì gọi `menu.nut` trong `<nav>` ngay sau logo và `menu.bang('ten-trang/')` sau `<footer>`. Không đưa `bao-cao/` vào Menu
 - Phần dạng `loc-...` mở sẵn bộ lọc địa điểm của trang du lịch, ví dụ `#loc-gan`, `#loc-toi`, `#loc-tre`
 
+## Sinh nhật trang và lời chúc năm mới (`mung.js`)
+
+Chủ trang yêu cầu (30/12/2026): ghi ngày trang ra đời và mỗi năm có hiệu ứng mừng sinh nhật kết hợp năm mới.
+
+- `mung.js` tự hiện một dải lời chúc cùng pháo giấy vài giây từ 30/12 tới hết 1/1 theo giờ Việt Nam: 30/12 mừng sinh nhật (từ năm 2027), 31/12 và 1/1 chúc năm mới. Tuổi và năm tự tính, không cần sửa hằng năm
+- Ngày sinh chỉ khai báo ở `SINH` đầu tệp; dòng ở chân mọi trang công khai cũng đọc từ đó. Đổi xong chạy lại mọi tệp `build.js`
+- Người xem đóng được, đóng rồi thì hết ngày đó không hiện lại. Máy chọn giảm chuyển động thì không có pháo giấy
+- Xem thử: thêm `?ngay=2027-12-30` vào địa chỉ
+
 ## Ngôi sao “Gần trung tâm”
 
 Chủ trang yêu cầu (30/12/2026): trang phục vụ chủ yếu người ở trung tâm TP.HCM, nên nơi nào gần trung tâm Quận 1 thì gắn sao, và món ngon phải chọn quán gần trung tâm.

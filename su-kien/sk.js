@@ -192,6 +192,8 @@ let daMo=false;
 const moNgay=()=>{if(daMo)return;daMo=true;const m=/^#(\d{1,2})-(\d{1,2})(-mp)?(-tt)?$/.exec(location.hash);
   if(m){locLich.mp=!!m[3];locLich.tt=!!m[4];veLoc();const y=tach(nay).y,n=[y,y+1].map(z=>ngay(z,+m[2],+m[1])).find(x=>x>=nay&&tach(x).d===+m[1]);if(n!==undefined&&n<themThang(dauThang(nay),12)){chonNgay=n;thang=dauThang(n);setTimeout(()=>$(matchMedia('(min-width:1001px)').matches?'#lich':'#ngay').scrollIntoView(),60)}}
   if(chonNgay===null&&matchMedia('(min-width:1001px)').matches)chonNgay=nay};
+// Bấm một link có ngày ngay trên trang này (lời chúc năm mới) thì mở đúng ngày đó
+addEventListener('hashchange',()=>{if(/^#\d/.test(location.hash)){daMo=false;ve()}});
 // Tới từ Menu ở trang khác: danh sách vẽ xong mới biết vị trí đúng, nên cuộn lại tới phần được chọn
 let daToi=false;
 const ve=()=>{nay=homNay();moNgay();veLich();veNgay();veSapToi();veHangNam();

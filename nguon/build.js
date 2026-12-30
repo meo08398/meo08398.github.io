@@ -95,7 +95,7 @@ const html=`<!DOCTYPE html>
 ${menu.bang('')}
 <script src="${v('trang.js')}"></script>${require('../hoi-meo/nguon/du-lieu.js').the('')}
 </body></html>`;
-fs.writeFileSync('index.html',html.replace('<body>','<body id="top">'));
+require('../ngon-ngu/dich.js').ghi('index.html',html.replace('<body>','<body id="top">'));
 fs.writeFileSync('.nojekyll','');
 // Dữ liệu cho robot Hỏi Mèo, lấy từ chính nội dung ở trên
 require('../hoi-meo/nguon/du-lieu.js')({areas,to,sum,thich,short,trips,M,html,gan});
