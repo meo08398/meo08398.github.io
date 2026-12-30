@@ -27,7 +27,7 @@ fs.writeFileSync('su-kien/index.html',`<!DOCTYPE html>
 <div class="loc" id="loc-lich" role="group" aria-label="Lọc sự kiện trên lịch"><button type="button" data-l="mp" aria-pressed="false">Miễn phí</button><button type="button" data-l="tt" aria-pressed="false">Gần trung tâm</button></div>
 <div class="lich"><div class="thang"><div class="dt"><button type="button" id="thang-truoc" aria-label="Tháng trước">${svg('M15 5l-7 7 7 7')}</button><h3 id="ten-thang" aria-live="polite"></h3><button type="button" id="thang-sau" aria-label="Tháng sau">${svg('M9 5l7 7-7 7')}</button></div>
 <div class="tuan" aria-hidden="true">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<span>${x}</span>`).join('')}</div><div class="o-lich" id="o-lich"></div>
-<p class="chu-thich">Số nhỏ là số sự kiện trong ngày, ô càng đậm càng nhiều. Viền đỏ là ngày lễ lớn. Sự kiện mở trên ba tuần chỉ tính vào ngày mở cửa.</p></div>
+<p class="chu-thich">Số nhỏ là số sự kiện trong ngày. Viền đỏ là ngày lễ lớn.</p></div>
 <div class="ngay" id="ngay" aria-live="polite" hidden></div></div></div></section>
 <section id="sap-toi"><div class="in"><h2>Đang và sắp diễn ra</h2><p class="lead"><span id="dem" aria-live="polite"></span></p>
 <noscript><p class="trong">Trang cần JavaScript để lọc sự kiện theo ngày hôm nay.</p></noscript>
@@ -36,10 +36,10 @@ fs.writeFileSync('su-kien/index.html',`<!DOCTYPE html>
 <div class="kv" id="kv-lc" hidden><h3>Quanh trung tâm</h3><p>Chợ Lớn, Thủ Thiêm, Phú Mỹ Hưng và các khu còn lại trong thành phố.</p><ul class="ds"></ul></div>
 <div class="kv" id="kv-xa" hidden><h3>Xa hơn: Bình Dương, Vũng Tàu, Cần Giờ, Côn Đảo</h3><ul class="gon-ds"></ul></div>
 <p class="trong" id="trong" hidden>Chưa có sự kiện nào được công bố cho mục này trong 10 ngày tới.</p></div></section>
-<section id="hang-nam" class="xam"><div class="in"><h2>Lễ hội và ngày lễ hàng năm</h2><p class="lead">Xếp theo lần diễn ra gần nhất. Ngày âm lịch được đổi sẵn sang dương lịch cho từng năm.</p></div>
+<section id="hang-nam" class="xam"><div class="in"><h2>Lễ hội và ngày lễ hàng năm</h2></div>
 <ul class="bang" id="bang" tabindex="0" aria-label="Các lễ lớn sắp tới, vuốt ngang để xem"></ul>
 <div class="in"><ul class="ds" id="hn-tp"></ul><button type="button" class="nut" id="them"></button><div class="kv phu"><h3>Ở Bình Dương, Vũng Tàu, Cần Giờ, Côn Đảo</h3><ul class="ds" id="hn-xa"></ul></div></div></section>
-<section id="chia-se"><div class="in"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt="" loading="lazy"><div><h2>Rủ bạn bè đi cùng</h2><p class="lead">Gửi trang này cho hội đi chơi cuối tuần của bạn.</p><p class="nuts"><a class="nut" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(U)}" target="_blank" rel="noopener">Chia sẻ lên Facebook</a><button type="button" class="nut sang gui">Chép link</button></p></div></div></section></main>
+<section id="chia-se"><div class="in"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt="" loading="lazy"><div><h2>Rủ bạn bè đi cùng</h2><p class="nuts"><a class="nut" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(U)}" target="_blank" rel="noopener">Chia sẻ lên Facebook</a><button type="button" class="nut sang gui">Chép link</button></p></div></div></section></main>
 <footer><div class="in"><h2>Mèo Siêu Quậy</h2><p><span id="moi"></span></p>
 <details class="anh-cr"><summary>Nguồn ảnh</summary>${[...Object.values(moi),...Object.values(anh)].map(cr).join('<br>')}<br>Ảnh chụp địa điểm tổ chức hoặc các mùa trước, không phải ảnh của chính sự kiện. Các ảnh được cắt, chỉnh màu và nén lại từ bản gốc.</details>${require('../../nguon/do-luong.js').ghiChu}<p class="nuts"><a class="nut sang" href="../bao-cao/">Xem báo cáo lượt xem</a></p><p><a href="../">Trang du lịch Sài Gòn</a></p></div></footer>
 <script>const ANH=${JSON.stringify(A)}</script><script src="${s('lich.js')}"></script><script src="${s('le-hoi.js')}"></script><script src="${s('sk.js')}"></script>${require('../../hoi-meo/nguon/du-lieu.js').the('../')}

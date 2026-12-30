@@ -61,7 +61,7 @@ Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, trien-lam,
 
 ## Chân trang
 
-Chân các trang công khai chỉ có tên, "Nguồn ảnh" và "Quyền riêng tư" (hai phần này thu gọn), nút và link. Ghi chú về cách làm nội dung nằm ở mục "Ghi chú về nội dung các trang" trong `bao-cao/nguon/build.js`, không đặt lại ở chân trang. "Quyền riêng tư" phải ở trang công khai theo điều khoản Google Analytics, "Nguồn ảnh" theo giấy phép ảnh.
+Chân các trang công khai chỉ có tên, "Nguồn ảnh" và "Quyền riêng tư" (hai phần này thu gọn), nút và link. Ghi chú về cách làm nội dung nằm ở mục "Ghi chú về nội dung các trang" trong `bao-cao/nguon/build.js`, không đặt lại ở trang công khai. Dưới tiêu đề mỗi mục chỉ viết một câu ngắn khi người xem thật sự cần. "Quyền riêng tư" phải ở trang công khai theo điều khoản Google Analytics, "Nguồn ảnh" theo giấy phép ảnh.
 
 ## Trang báo cáo (`bao-cao/`)
 
