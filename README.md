@@ -76,6 +76,7 @@ Chủ trang yêu cầu (30/12/2026): trang phục vụ chủ yếu người ở 
 - `le-hoi.js`: lễ hội và ngày lễ tôn giáo hàng năm. `lich.js` tự đổi âm lịch, lễ Phục sinh và Hồi lịch sang ngày dương cho mọi năm
   - `nhom: 'van-hoa'` là ngày hội văn hóa tổ chức hằng năm (Việt – Nhật, bánh mì, trái cây...). Chỉ thêm khi đã tổ chức ít nhất hai năm gần đây hoặc là ngày lễ theo quy định. Ngày đổi theo năm thì ghi `q:{thang:3}`, thêm `han:10` nếu sau ngày 10 trong tháng là đã xong; ban tổ chức công bố ngày thì thêm vào `su-kien.json`
   - Đêm hoa đăng chùa Pháp Hoa là 12 tháng 4 âm lịch (đúng cả bốn năm 2023–2026), sớm hơn rằm Phật đản ba ngày. Đường sách Tết ghi `thang:2`, năm nào Tết rơi vào tháng 1 thì đổi thành 1
+- `thoi-tiet.js`: dự báo cho từng sự kiện và ký hiệu trên lịch, xem phần Thời tiết bên dưới
 - `nguon/kiem-tra.js`: chạy `node su-kien/nguon/kiem-tra.js` trước khi đăng
 - `nguon/build.js`: chạy `node su-kien/nguon/build.js` khi sửa giao diện, `sk.js`, `sk.css`, `le-hoi.js` hoặc `style.css`
 - Lịch tháng: đếm mọi sự kiện đã biết trong `su-kien.json` (kể cả sau 10 ngày) và lễ hội hàng năm. Sự kiện dài hơn 21 ngày chỉ tính vào ngày mở cửa. Bấm vào ngày thì có bài đăng sẵn cho 5 nền tảng, tạo từ `ten`, `gio`, phần `dia_diem` trước dấu phẩy đầu tiên, `gia`. Vì vậy `dia_diem` nên bắt đầu bằng tên nơi tổ chức, và sự kiện diễn ra vào các ngày rời nhau thì tách thành từng mục
@@ -83,7 +84,7 @@ Chủ trang yêu cầu (30/12/2026): trang phục vụ chủ yếu người ở 
 - Mở thẳng một ngày trong lịch: thêm `#9-1` vào địa chỉ, `#9-1-mp`, `#9-1-tt`, `#9-1-mp-tt` để bật sẵn bộ lọc miễn phí, gần trung tâm (mọi nơi có sao)
 - Xem thử một ngày khác: thêm `?ngay=2027-02-01` vào địa chỉ
 
-Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, ra-mat, phim, trien-lam, gia-dinh, the-thao, am-thuc, mua-sam, ton-giao), `khu`, `tu`, `den`, `dia_diem`, `mo_ta`, `nguon` và tùy chọn `gan` (ngôi sao, xem trên), `gio`, `gia`, `mien_phi`, `ban_do`, `anh`, `noi_bat`, `nhan_hang` (tên nhãn hàng hoặc trung tâm thương mại tổ chức, để lọc riêng), `chua_ro_den` (true khi chưa công bố ngày kết thúc: `den` chỉ là hạn phải kiểm tra lại, trang không hiện ngày đó), `het` (giờ kết thúc, sau đó tự ẩn), `trang_thai` (`doi` hoặc `huy`).
+Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, ra-mat, phim, trien-lam, gia-dinh, the-thao, am-thuc, mua-sam, ton-giao), `khu`, `tu`, `den`, `dia_diem`, `mo_ta`, `nguon` và tùy chọn `gan` (ngôi sao, xem trên), `cho` (`trong-nha` hoặc `ngoai-troi`, xem phần Thời tiết), `gio`, `gia`, `mien_phi`, `ban_do`, `anh`, `noi_bat`, `nhan_hang` (tên nhãn hàng hoặc trung tâm thương mại tổ chức, để lọc riêng), `chua_ro_den` (true khi chưa công bố ngày kết thúc: `den` chỉ là hạn phải kiểm tra lại, trang không hiện ngày đó), `het` (giờ kết thúc, sau đó tự ẩn), `trang_thai` (`doi` hoặc `huy`).
 - `gio`: khung giờ đầu và cuối, như `19:00–22:30`. Chỉ biết giờ bắt đầu thì ghi `Từ 19:00`; nguồn ghi dự kiến thì thêm `(dự kiến)`. Không viết "Buổi tối" trơ trọi: chưa có giờ thì ghi mốc đã biết trước rồi thêm `ban tổ chức chưa công bố giờ mở màn` (cụm này tự bỏ khỏi bài đăng). Bỏ trống thì trang tự ghi "ban tổ chức chưa công bố giờ"
 - `ra-mat`: premiere, tức buổi ra mắt phim có thảm đỏ và khách mời nổi tiếng ở TP.HCM. Chỉ thêm khi hãng phim hoặc báo đã công bố ngày. `nghe_si` chỉ ghi người được nêu tên là khách mời. Chưa rõ rạp, thảm đỏ hay chỗ cho khán giả thì nói rõ trong `mo_ta`. Bộ lọc này hiện mọi buổi sắp tới, không giới hạn 10 ngày. Không đưa các suất đoàn phim tới rạp gặp khán giả (cinetour): chủ trang đã yêu cầu bỏ
 - `phim`: liên hoan phim, tuần phim. Suất chiếu thường không đưa vào sự kiện
@@ -93,6 +94,26 @@ Mỗi sự kiện có `id`, `ten`, `loai` (le-hoi, am-nhac, san-khau, ra-mat, ph
 - `chuong_trinh`: mảng dòng ngắn dưới 90 ký tự, có giờ thì ghi `20:30: bắt đầu biểu diễn`
 - Đêm nhạc nằm trong lễ hội nhiều ngày, hoặc các vở kịch khác diễn viên, thì tách thành mục riêng đúng ngày để tên nghệ sĩ không hiện sang ngày khác
 `khu` quyết định vị trí: `trung-tam` (Quận 1 cũ, nổi bật nhất), `lan-can` (phần còn lại của thành phố), `xa` (Bình Dương, Vũng Tàu, Cần Giờ, Côn Đảo, xếp phụ). Ba sự kiện `trung-tam` đầu tiên có `noi_bat` và `anh` được hiện ảnh lớn.
+
+## Thời tiết trên trang sự kiện (`su-kien/thoi-tiet.js`)
+
+Chủ trang yêu cầu (30/12/2026): mỗi sự kiện có dự báo nhiệt độ, nắng, mưa, bão để người tham gia chuẩn bị, lịch có ký hiệu ngày nắng to, mưa to.
+
+- Tự cập nhật: trình duyệt của người xem tải thẳng từ Open-Meteo khi mở trang và giữ lại 3 giờ. Lượt cập nhật mỗi tối không phải làm gì. Không có khóa nào trong mã
+- Open-Meteo miễn phí cho trang phi thương mại, không quảng cáo, dưới 10.000 lượt gọi mỗi ngày tính theo địa chỉ mạng, và phải ghi nguồn CC BY 4.0 (open-meteo.com/en/terms). Trang đặt quảng cáo hoặc thu phí thì phải mua gói trả tiền hoặc đổi nguồn
+- Chỉ gửi tọa độ cố định của khu tổ chức (`NOI`): Sài Gòn dùng một điểm chung, `xa` chọn theo tên trong `dia_diem` (Vũng Tàu, Bình Dương, Cần Giờ, Côn Đảo). Nơi `xa` mới thì thêm vào `NOI` và `XA`, không có thì `kiem-tra.js` báo lỗi
+- Khung giờ đọc từ `gio`. Chưa rõ giờ thì xem 8–18 giờ, chỉ ghi "tối" thì 18–23 giờ, chỉ có giờ bắt đầu thì tính 3–4 giờ. Sự kiện nhiều ngày thì xem ngày gần nhất còn mở; bấm từng ngày trên lịch để xem ngày khác
+- Trong nhà hay ngoài trời đoán theo tên nơi (`TRONG`, `NGOAI`). Đoán sai thì ghi `cho` cho sự kiện đó
+- Có dự báo 10 ngày tới, bằng thời hạn bản tin xu thế của Trung tâm Dự báo Khí tượng Thủy văn Quốc gia. Từ ngày thứ 6 trang ghi "Còn xa, có thể đổi": theo NOAA (scijinks.gov/forecast-reliability), dự báo 5 ngày đúng khoảng 90%, 10 ngày chỉ khoảng một nửa. Xa hơn thì ghi chưa có dự báo, không đoán
+- Ngưỡng nằm ở `NGUONG`:
+  - Nắng gắt (có ký hiệu trên lịch): từ 35°C, mốc nắng nóng trong Quyết định 18/2021/QĐ-TTg, hoặc chỉ số UV từ 11, mức cực cao của WHO. UV từ 8 thì chỉ nhắc nón, kem chống nắng ở sự kiện, vì ở Sài Gòn mức này rất thường gặp
+  - Mưa to (có ký hiệu trên lịch): trên 50 mm trong 24 giờ theo Quyết định 18/2021/QĐ-TTg, hoặc trên 25 mm trong 12 giờ theo cách phân cấp mưa của ngành khí tượng
+  - Có thể mưa: khả năng từ 30%. Dễ có mưa: từ 50%, hoặc từ 1 mm. Gió giật mạnh: từ 62 km/h (cấp 8)
+- **Bão:** dự báo này không phải tin cảnh báo bão và không được gọi là cảnh báo. Chưa thấy trang nchmf.gov.vn có đường lấy tin tự động công khai (30/12/2026) nên chỉ đặt link tới trang chính thức, hiện nổi bật khi dự báo mưa to, dông hoặc gió giật mạnh. Có bão thật thì lượt cập nhật mỗi tối sửa `trang_thai` của sự kiện bị hoãn, hủy
+- Không tải được thì phần thời tiết tự ẩn, trang vẫn chạy bình thường
+- Chữ hiện trên trang có đủ tiếng Việt (`VI`) và tiếng Anh (`EN`) ngay trong tệp này, tự chọn theo ngôn ngữ của trang
+- Xem thử: thêm `?thoi-tiet=mua`, `?thoi-tiet=nang` hoặc `?thoi-tiet=loi` vào địa chỉ. Trang ghi rõ đó là số liệu mẫu
+- Sửa xong chạy `node su-kien/nguon/kiem-tra.js` và `node su-kien/nguon/build.js`
 
 ## Trang xu hướng (`xu-huong/`)
 

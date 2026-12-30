@@ -29,7 +29,7 @@ require('../../ngon-ngu/dich.js').ghi('su-kien/index.html',`<!DOCTYPE html>
 <div class="loc" id="loc-lich" role="group" aria-label="Lọc sự kiện trên lịch"><button type="button" data-l="mp" aria-pressed="false">Miễn phí</button><button type="button" data-l="tt" aria-pressed="false">Gần trung tâm</button></div>
 <div class="lich"><div class="thang"><div class="dt"><button type="button" id="thang-truoc" aria-label="Tháng trước">${svg('M15 5l-7 7 7 7')}</button><h3 id="ten-thang" aria-live="polite"></h3><button type="button" id="thang-sau" aria-label="Tháng sau">${svg('M9 5l7 7-7 7')}</button></div>
 <div class="tuan" aria-hidden="true">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<span>${x}</span>`).join('')}</div><div class="o-lich" id="o-lich"></div>
-<p class="chu-thich">Số nhỏ là số sự kiện trong ngày. Viền đỏ là ngày lễ lớn.</p></div>
+<p class="chu-thich">Số nhỏ là số sự kiện trong ngày. Viền đỏ là ngày lễ lớn.</p><ul class="tm-ky" id="tm-ky"></ul><p class="chu-thich" id="tm-nguon"></p></div>
 <div class="ngay" id="ngay" aria-live="polite" hidden></div></div></div></section>
 <section id="sap-toi"><div class="in"><h2>Đang và sắp diễn ra</h2><p class="lead"><span id="dem" aria-live="polite"></span></p>
 <noscript><p class="trong">Trang cần JavaScript để lọc sự kiện theo ngày hôm nay.</p></noscript>
@@ -44,7 +44,7 @@ require('../../ngon-ngu/dich.js').ghi('su-kien/index.html',`<!DOCTYPE html>
 <div class="in"><ul class="ds" id="hn-tp"></ul><button type="button" class="nut" id="them"></button><div class="kv phu"><h3>Ở Bình Dương, Vũng Tàu, Cần Giờ, Côn Đảo</h3><ul class="ds" id="hn-xa"></ul></div></div></section>
 <section id="chia-se"><div class="in"><img src="${g('anh/meo-sieu-quay.webp')}" width="720" height="707" alt="" loading="lazy"><div><h2>Rủ bạn bè đi cùng</h2><p class="nuts"><a class="nut" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(U)}" target="_blank" rel="noopener">Chia sẻ lên Facebook</a><button type="button" class="nut sang gui">Chép link</button></p></div></div></section></main>
 <footer><div class="in"><h2>Mèo Siêu Quậy</h2><p><span id="moi"></span></p>
-<details class="anh-cr"><summary>Nguồn ảnh</summary>${[...Object.values(moi),...Object.values(anh)].map(cr).join('<br>')}<br>Ảnh chụp địa điểm tổ chức hoặc các mùa trước, không phải ảnh của chính sự kiện. Các ảnh được cắt, chỉnh màu và nén lại từ bản gốc.</details>${require('../../nguon/do-luong.js').ghiChu}<p class="nuts"><a class="nut sang" href="../bao-cao/">Xem báo cáo lượt xem</a></p><p><a href="../">Trang du lịch Sài Gòn</a></p></div></footer>
+<details class="anh-cr"><summary>Nguồn ảnh</summary>${[...Object.values(moi),...Object.values(anh)].map(cr).join('<br>')}<br>Ảnh chụp địa điểm tổ chức hoặc các mùa trước, không phải ảnh của chính sự kiện. Các ảnh được cắt, chỉnh màu và nén lại từ bản gốc.</details>${require('../../nguon/do-luong.js').ghiChu.replace('</p></details>','</p><p id="tm-rieng"></p></details>')}<p class="nuts"><a class="nut sang" href="../bao-cao/">Xem báo cáo lượt xem</a></p><p><a href="../">Trang du lịch Sài Gòn</a></p></div></footer>
 ${menu.bang('su-kien/')}
-<script>const ANH=${JSON.stringify(A)},SAO=${JSON.stringify(sao.nhan)}</script><script src="${s('lich.js')}"></script><script src="${s('le-hoi.js')}"></script><script src="${s('sk.js')}"></script>${require('../../hoi-meo/nguon/du-lieu.js').the('../')}
+<script>const ANH=${JSON.stringify(A)},SAO=${JSON.stringify(sao.nhan)}</script><script src="${s('lich.js')}"></script><script src="${s('le-hoi.js')}"></script><script src="${s('thoi-tiet.js')}"></script><script src="${s('sk.js')}"></script>${require('../../hoi-meo/nguon/du-lieu.js').the('../')}
 </body></html>`);
