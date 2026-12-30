@@ -27,6 +27,8 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 - `su-kien.json`: danh sách sự kiện. Đây là tệp duy nhất cần sửa khi cập nhật hằng ngày
 - `sk.js`: mỗi lần mở trang, chỉ hiện sự kiện đang và sắp diễn ra trong 10 ngày tới (giờ Việt Nam)
 - `le-hoi.js`: lễ hội và ngày lễ tôn giáo hàng năm. `lich.js` tự đổi âm lịch, lễ Phục sinh và Hồi lịch sang ngày dương cho mọi năm
+  - `nhom: 'van-hoa'` là ngày hội văn hóa tổ chức hằng năm (Việt – Nhật, bánh mì, trái cây...). Chỉ thêm khi đã tổ chức ít nhất hai năm gần đây hoặc là ngày lễ theo quy định. Ngày đổi theo năm thì ghi `q:{thang:3}`, thêm `han:10` nếu sau ngày 10 trong tháng là đã xong; ban tổ chức công bố ngày thì thêm vào `su-kien.json`
+  - Đêm hoa đăng chùa Pháp Hoa là 12 tháng 4 âm lịch (đúng cả bốn năm 2023–2026), sớm hơn rằm Phật đản ba ngày. Đường sách Tết ghi `thang:2`, năm nào Tết rơi vào tháng 1 thì đổi thành 1
 - `nguon/kiem-tra.js`: chạy `node su-kien/nguon/kiem-tra.js` trước khi đăng
 - `nguon/build.js`: chạy `node su-kien/nguon/build.js` khi sửa giao diện, `sk.js`, `sk.css`, `le-hoi.js` hoặc `style.css`
 - Lịch tháng: đếm mọi sự kiện đã biết trong `su-kien.json` (kể cả sau 10 ngày) và lễ hội hàng năm. Sự kiện dài hơn 21 ngày chỉ tính vào ngày mở cửa. Bấm vào ngày thì có bài đăng sẵn cho 5 nền tảng, tạo từ `ten`, `gio`, phần `dia_diem` trước dấu phẩy đầu tiên, `gia`. Vì vậy `dia_diem` nên bắt đầu bằng tên nơi tổ chức, và sự kiện diễn ra vào các ngày rời nhau thì tách thành từng mục

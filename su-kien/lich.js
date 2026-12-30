@@ -30,7 +30,7 @@ const lan=(q,y)=>{const t=q.tu||0,e=q.den||0,mk=n=>[n+t,n+e];
  if(q.duong)return[mk(ngay(y,q.duong[1],q.duong[0]))];
  if(q.phucsinh)return[mk(phucSinh(y))];
  if(q.hoi)return hoi(q.hoi[0],q.hoi[1],y).map(mk);
- if(q.thang)return[[ngay(y,q.thang,1),ngay(y,q.thang+1,0)]];
+ if(q.thang)return[[ngay(y,q.thang,1),q.han?ngay(y,q.thang,q.han):ngay(y,q.thang+1,0)]]; // han: sau ngày này trong tháng thì coi như đã xong, chuyển sang năm sau
  return[]};
 const lanToi=(q,nay)=>{const y=tach(nay).y;for(const z of[y-1,y,y+1,y+2])for(const x of lan(q,z))if(x[1]>=nay)return x};
 g.Lich={ngay,tach,am,phucSinh,hoi,lanToi};

@@ -4,7 +4,7 @@ const SO_NGAY=10,$=(s,r=document)=>r.querySelector(s),{ngay,tach,lanToi}=Lich;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const THU=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
 const LOAI={'le-hoi':'Lễ hội','am-nhac':'Âm nhạc','san-khau':'Sân khấu','ra-mat':'Premiere ra mắt phim','phim':'Liên hoan phim','trien-lam':'Triển lãm, sách','gia-dinh':'Gia đình','the-thao':'Thể thao','am-thuc':'Ẩm thực','mua-sam':'Mua sắm','ton-giao':'Tôn giáo'};
-const NHOM={'dan-gian':'Lễ hội, ngày lễ lớn','chua':'Chùa, miếu','cong-giao':'Công giáo','hoi-giao':'Hồi giáo','an-giao':'Ấn giáo'};
+const NHOM={'dan-gian':'Lễ hội, ngày lễ lớn','van-hoa':'Ngày hội văn hóa','chua':'Chùa, miếu','cong-giao':'Công giáo','hoi-giao':'Hồi giáo','an-giao':'Ấn giáo'};
 const thu=new URLSearchParams(location.search).get('ngay');             // ?ngay=2027-02-01 để xem thử một ngày khác
 const luc=()=>thu&&/^\d{4}-\d\d-\d\d$/.test(thu)?Date.parse(thu+'T08:00:00+07:00'):Date.now();
 const homNay=()=>Math.floor((luc()+7*36e5)/864e5);
@@ -63,7 +63,7 @@ const veSapToi=()=>{
   // Premiere công bố trước nhiều tuần: bấm bộ lọc này thì hiện hết, không giới hạn 10 ngày
   const RM='ra-mat',co=sap.filter(e=>q||e.a<=het||loc===RM&&e.loai===RM);
   $('#ds-ten').replaceChildren(...[...new Set(sap.flatMap(e=>e.nghe_si||[]))].sort((a,b)=>a.localeCompare(b,'vi')).map(x=>{const o=el('option');o.value=x;return o}));
-  const le=LE_HOI.filter(l=>!l.q.thang).map(l=>{const x=lanToi(l.q,nay);return{ten:l.ten,loai:l.nhom==='dan-gian'?'le-hoi':'ton-giao',khu:l.khu,a:x[0],b:x[1],gio:/âm|Giêng|Hồi/.test(l.khi)?l.khi:'',dia_diem:l.noi,ban_do:l.ban_do,mo_ta:l.mo_ta,nguon:l.nguon?[l.nguon]:[],anh:l.anh,noi_bat:!!l.lon,le:true}}).filter(e=>e.a<=het);
+  const le=LE_HOI.filter(l=>!l.q.thang).map(l=>{const x=lanToi(l.q,nay);return{ten:l.ten,loai:/^(dan-gian|van-hoa)$/.test(l.nhom)?'le-hoi':'ton-giao',khu:l.khu,a:x[0],b:x[1],gio:/âm|Giêng|Hồi/.test(l.khi)?l.khi:'',dia_diem:l.noi,ban_do:l.ban_do,mo_ta:l.mo_ta,nguon:l.nguon?[l.nguon]:[],anh:l.anh,noi_bat:!!l.lon,le:true}}).filter(e=>e.a<=het);
   // Triển lãm dài ngày đã mở từ trước xếp cuối, nhường chỗ cho sự kiện sắp hết hoặc sắp tới
   const moc=e=>e.a<nay&&e.b>het?het+1:Math.max(e.a,nay);
   const w=tach(nay).w,t7=w?nay+6-w:nay-1,cuoi=e=>e.b>=Math.max(nay,t7)&&e.a<=t7+1;
@@ -118,7 +118,7 @@ const locLich={mp:false,tt:false}; // bộ lọc của lịch: miễn phí, trun
 const qua=e=>(!locLich.mp||e.mien_phi)&&(!locLich.tt||e.khu==='trung-tam');
 const thuDay=n=>{const x=THU[tach(n).w];return x==='Chủ nhật'?'Chủ nhật':x.replace('Thứ','thứ')};
 const dauThang=n=>{const t=tach(n);return ngay(t.y,t.m,1)},themThang=(n,k)=>{const t=tach(n),i=t.y*12+t.m-1+k;return ngay(Math.floor(i/12),i%12+1,1)};
-const leGoc=(l,x)=>({ten:l.ten,loai:l.nhom==='dan-gian'?'le-hoi':'ton-giao',khu:l.khu,a:x[0],b:x[1],dia_diem:l.noi,ban_do:l.ban_do,mo_ta:l.mo_ta,nguon:l.nguon?[l.nguon]:[],noi_bat:!!l.lon,le:true});
+const leGoc=(l,x)=>({ten:l.ten,loai:/^(dan-gian|van-hoa)$/.test(l.nhom)?'le-hoi':'ton-giao',khu:l.khu,a:x[0],b:x[1],dia_diem:l.noi,ban_do:l.ban_do,mo_ta:l.mo_ta,nguon:l.nguon?[l.nguon]:[],noi_bat:!!l.lon,le:true});
 // Mọi sự kiện đã biết chạm vào khoảng [a,b]
 const trongKhoang=(a,b)=>{
   const bay=luc(),r=ds.filter(e=>e.trang_thai!=='huy'&&!(e.het&&Date.parse(e.het)<bay)).map(e=>({...e,a:so(e.tu),b:so(e.den)})).filter(e=>e.b>=a&&e.a<=b);
