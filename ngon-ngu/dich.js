@@ -85,7 +85,7 @@ const chan=(html,ma)=>{
  const sinh=/SINH='(\d{4})-(\d\d)-(\d\d)'/.exec(fs.readFileSync('mung.js','utf8')),THANG='January February March April May June July August September October November December'.split(' ');
  const cau=ma==='en'?`This site was born on ${+sinh[3]} ${THANG[sinh[2]-1]} ${sinh[1]}.`:`Trang ra đời ngày ${+sinh[3]}/${+sinh[2]}/${sinh[1]}.`;
  const e=html.replace(/(<footer>[\s\S]*?<h2>[^<]*<\/h2>)/,(_,x)=>x+`<p class="sinh">${cau}</p>`);if(e===html)throw Error('dich: trang thiếu chân trang');
- return e.replace('</body>',()=>`<script src="/mung.js?v=${h('mung.js')}" defer></script></body>`)};
+ return e.replace(/(<meta name="viewport"[^>]*>)/,(_,x)=>x+require('../nguon/giu-khop.js')).replace('</body>',()=>`<script src="/mung.js?v=${h('mung.js')}" defer></script></body>`)};
 const SAN=()=>require('./en-trang.js').san;
 const gan=(html,duong,ma)=>{
  if(!SAN())return chan(html,ma);

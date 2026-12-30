@@ -1,6 +1,7 @@
 // Trang tự lọc theo ngày hôm nay (giờ Việt Nam) mỗi lần mở, nên sự kiện đã qua luôn tự ẩn.
 {
 const T=window.T||((s,v)=>v?s.replace(/\{(\w+)\}/g,(_,k)=>v[k]):s),EN=window.NN; // chữ hiện cho người xem đi qua T để có bản tiếng Anh (ngon-ngu/)
+const ThoiTiet=window.ThoiTiet||{suKien:()=>'',caNgay:()=>'',oLich(){},tai(){}}; // trang bản cũ còn trong máy người xem chưa gọi thoi-tiet.js thì vẫn vẽ lịch
 const SO_NGAY=10,$=(s,r=document)=>r.querySelector(s),{ngay,tach,lanToi}=Lich;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const THU=EN?EN.thu:['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];

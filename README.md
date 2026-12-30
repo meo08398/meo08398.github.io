@@ -16,6 +16,15 @@ Trang web tĩnh, không cần máy chủ, cơ sở dữ liệu hay gói trả ph
 
 Ảnh địa điểm lấy từ Wikimedia Commons, đã cắt và nén lại. Mỗi ảnh giữ giấy phép riêng, ghi trên trang và trong `nguon/anh.json`.
 
+## Đăng bản mới: trang cũ gặp mã mới
+
+GitHub Pages cho máy người xem giữ HTML khoảng 10 phút, còn `?v=` chỉ đổi tên gọi: địa chỉ cũ vẫn trả về tệp mới nhất. Vì vậy sau mỗi lần đăng, có người đang giữ HTML cũ mà nhận `.js` mới. Ngày 30/12/2026 lịch bị trống vì `sk.js` mới cần `thoi-tiet.js` mà HTML cũ chưa gọi.
+
+- Tệp `.js` cần biến của một tệp mới thêm, hoặc cần phần tử HTML mới thêm, thì phải chạy được khi chưa có: `const X=window.X||{...}`, `$('#moi')?.`
+- Không xóa hay đổi tên tệp `.js`, `.css`, `.json`, `id` hoặc trường dữ liệu trong cùng lần đăng với phần thay thế. Để bản cũ lại ít nhất một ngày
+- `nguon/giu-khop.js` được `ngon-ngu/dich.js` gắn vào đầu mọi trang: mã của trang báo lỗi lúc mới mở thì tải HTML mới, khác bản đang xem thì tự mở lại một lần. Đây là lưới đỡ, vẫn phải giữ hai quy tắc trên
+- Thử trước khi đăng: mở HTML của lần đăng trước (`git show HEAD~1:su-kien/index.html`) với các tệp hiện tại, lịch và danh sách phải đủ
+
 ## Menu (mọi trang công khai)
 
 Chủ trang yêu cầu (30/12/2026): khách ở trung tâm, chủ yếu đi bộ và đi phương tiện công cộng, tra được mọi phần chính từ một nút Menu ở bất cứ đâu trên trang.
