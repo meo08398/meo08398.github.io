@@ -106,7 +106,7 @@ const veHangNam=()=>{
   nut.onclick=()=>{nut.hidden=true;tp.forEach(x=>x.hidden=false);tp[8].tabIndex=-1;tp[8].focus({preventScroll:true})};$('#hn-xa').replaceChildren(...loc2('xa').map(the));
   // Băng ảnh: các lễ lớn sắp tới gần nhất
   const co=new Set();
-  $('#bang').replaceChildren(...xs.filter(l=>l.lon&&ANH[l.anh]&&!co.has(l.anh)&&co.add(l.anh)).slice(0,8).map(l=>{const li=el('li'),k=el('div','the');anh(l.anh,k);const s=el('span');s.append(el('small','',l.q.thang?'Tháng '+l.q.thang+'/'+tach(l.a).y:khoang(l.a,l.b)+(l.a>nay?' · còn '+(l.a-nay)+' ngày':'')),l.ten);k.append(s);li.append(k);return li}));
+  $('#bang').replaceChildren(...xs.filter(l=>l.lon&&ANH[l.anh]&&!co.has(l.anh)&&co.add(l.anh)).slice(0,9).map(l=>{const li=el('li'),k=el('div','the');anh(l.anh,k);const s=el('span');s.append(el('small','',l.q.thang?'Tháng '+l.q.thang+'/'+tach(l.a).y:khoang(l.a,l.b)+(l.a>nay?' · còn '+(l.a-nay)+' ngày':'')),l.ten);k.append(s);li.append(k);return li}));
 };
 
 // ---- Lịch tháng: số sự kiện mỗi ngày, bấm vào ngày để xem tóm tắt và chép bài đăng ----
