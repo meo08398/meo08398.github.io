@@ -131,10 +131,22 @@ Khách bấm "Đã đến" để đóng dấu nơi, quán, sự kiện, chấm s
 Khi cập nhật hằng đêm:
 
 - Không phải làm gì riêng cho hộ chiếu. Quán, sự kiện, lễ hội được đọc thẳng từ `xu-huong.json`, `su-kien.json`, `le-hoi.js`
+- Quán mới: thêm trường `google` theo phần Đánh giá Google bên dưới
 - Không đổi `id` của sự kiện, địa điểm hay tên quán khi vẫn là một nơi, vì dấu của khách bám theo đó. Đổi thì nút hiện lại như chưa đến, dấu cũ vẫn còn
 - Quán và sự kiện mới cần `toa_do` thì mới có chấm trên bản đồ và đổi được dấu vàng, cần `en` thì mới hiện ở bản tiếng Anh
 - Địa điểm mới trong `nguon/build.js` hoặc `nguon/vui.json`: thêm tọa độ vào `nguon/toa-do.json`. Lệnh dựng sẽ báo nếu thiếu
 - Không đưa nick, tên nơi đã đến, cảm nhận hay vị trí vào `gtag`. Trang chỉ đếm số lượt mở hộ chiếu. Đừng đặt nút hộ chiếu trong các khối mà `nguon/do-luong.js` ghi tên
+
+## Đánh giá Google
+
+Mỗi địa điểm, quán ăn, chỗ chơi tối đã khớp chắc chắn có link mở đúng nơi đó trên Google Maps để đọc và viết đánh giá. Khung chấm sao của hộ chiếu cũng có link này. Trang chỉ dẫn link, không chép số sao hay lời đánh giá của Google.
+
+- Dữ liệu là `[mã địa điểm, tên trên Google Maps]`: địa điểm và chỗ chơi tối ở `nguon/google-maps.json` theo `id`, quán ăn ở trường `google` của từng quán trong `mon` (`xu-huong.json`). `nguon/gg.js` tạo link và câu giải thích
+- **Quán hoặc nơi mới, khi cập nhật 21h:** mở nơi đó trên Google Maps bằng trình duyệt, đợi địa chỉ có `!1s0x...`, chép địa chỉ rồi chạy `node nguon/gg.js "<địa chỉ>" <vĩ độ> <kinh độ>` với `toa_do` trên trang. Lệnh in ra dòng dữ liệu để dán và báo lệch bao nhiêu mét. Lệnh không so được tên và số nhà, nên tự so hai thứ đó
+- Quán có nhiều chi nhánh thì phải đúng chi nhánh ghi ở `dc`. Không khớp chắc chắn thì bỏ trường `google`, trang tự ẩn link, lệnh dựng chỉ nhắc chứ không báo lỗi. Đừng đoán mã
+- Chưa có link: Cần Giờ (Google có hai mục khác nhau ở cùng khu), Vũng Tàu, Côn Đảo (cả vùng rộng). Sự kiện không có link vì Google Maps không có trang riêng cho sự kiện
+- Luôn giữ câu nói rõ cạnh link: bài viết trên Google là công khai, cảm nhận trong hộ chiếu chỉ nằm trên máy người xem
+- Lượt bấm link ở trang công khai được đếm với tên `danh-gia`. Lượt bấm trong khung hộ chiếu bị chặn lại, không đếm
 
 ## Ngôi sao “Gần trung tâm”
 

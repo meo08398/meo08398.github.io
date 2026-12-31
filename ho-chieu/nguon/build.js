@@ -5,7 +5,7 @@ const A=require('../../ngon-ngu/en-trang.js'),loi=[],bao=x=>loi.push(x),U='https
 const h=f=>require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0,8),g=f=>'../'+f+'?v='+h(f),s=f=>f+'?v='+h('ho-chieu/'+f);
 
 // ---- Danh sách nơi. Nhãn: tt gần trung tâm, vh lịch sử và văn hóa, toi buổi tối, xa ngoài trung tâm, an quán ăn, le sự kiện, di phương tiện
-const DIA=R('hoi-meo/du-lieu.json').dia,TD={...R('nguon/toa-do.json'),'vung-tau':[10.3459,107.0843],'con-dao':[8.6831,106.6092]},VUI=R('nguon/vui.json').noi;
+const DIA=R('hoi-meo/du-lieu.json').dia,TD={...R('nguon/toa-do.json'),'vung-tau':[10.3459,107.0843],'con-dao':[8.6831,106.6092]},VUI=R('nguon/vui.json').noi,GM=R('nguon/google-maps.json');
 const VH=['dinh-doc-lap','chung-tich','duc-ba','buu-dien','nha-hat','my-thuat','thao-cam-vien','ngoc-hoang','tan-dinh','thien-hau','thu-dau-mot','cu-chi','con-dao','rong-vang','duong-sach','a-o-show'];
 const TOI=['rong-vang','skydeck','bui-vien','a-o-show'],HINH={'dinh-doc-lap':'dinh','chung-tich':'dinh','duc-ba':'nha-tho','buu-dien':'tem','ben-thanh':'cho','nha-hat':'mat-na','my-thuat':'tranh','thao-cam-vien':'bong','ngoc-hoang':'chua','tan-dinh':'nha-tho','bach-dang':'tau','landmark-81':'thap','thien-hau':'chua','binh-tay':'cho','cu-chi':'ham','can-gio':'bien','thu-dau-mot':'chua','vung-tau':'bien','con-dao':'bien'};
 const en=x=>A.chu[x]||(bao('ho-chieu: "'+x+'" chưa có tên tiếng Anh trong ngon-ngu/en-trang.js'),x);
@@ -14,6 +14,8 @@ const noi=DIA.map(x=>({k:x.id,ten:x.ten,en:en(x.ten),noi:x.id==='landmark-81'?'B
 for(const x of VUI){if(x.trung){const o=noi.find(y=>y.k===x.trung);o.muc=[...(o.muc||[]),x.ten,en(x.ten)];continue}
   noi.push({k:x.id,ten:x.ten,en:en(x.ten),noi:'Trung tâm',nhom:'noi',hinh:x.hinh,td:TD[x.id]||(x.id==='a-o-show'?TD['nha-hat']:bao(x.id+': thêm tọa độ vào nguon/toa-do.json')),nhan:['tt',...(VH.includes(x.id)?['vh']:[]),...(TOI.includes(x.id)?['toi']:[])],muc:[]})}
 for(const[k,ten,e,hinh]of[['di-metro','Đi metro số 1','Rode Metro Line 1','metro'],['di-buyt-song','Đi buýt sông','Rode the water bus','tau'],['di-xe-buyt','Đi xe buýt','Rode a city bus','buyt'],['di-xe-dap','Đạp xe công cộng','Rode a shared bike','xe-dap']])noi.push({k,ten,en:e,noi:'',nhom:'di',hinh,td:null,nhan:['di']});
+// Link đánh giá trên Google Maps cho khung chấm sao (dau.js)
+for(const x of noi)if(GM[x.k])x.gm=GM[x.k];
 const LV=require('../../su-kien/le-hoi.js'),LE=require('../../ngon-ngu/en-le-hoi.js'),le={};for(const l of LV)le[l.id]=[l.ten,LE[l.id]?LE[l.id][0]:l.ten];
 // Hình vẽ khung 24 x 24, thêm vào bộ hình của Menu
 const M=k=>{const m=/<path class="to" d="([^"]*)"\/>(?:<path d="([^"]*)"\/>)?/.exec(menu.hinh(k));return[m[1],m[2]||'']},hinh={};

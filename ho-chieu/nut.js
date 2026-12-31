@@ -34,7 +34,7 @@ const j=u=>fetch(goc+u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.statu
 const mot=f=>{let p=null;return()=>p=p||f().catch(e=>{p=null;throw e})};
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);
 const noi=mot(()=>j('/ho-chieu/noi.json'));
-const quan=mot(async()=>(await j('/xu-huong/xu-huong.json')).mon.map(m=>({k:'an-'+slug(m.ten),ten:m.ten,en:(m.en&&m.en.ten)||m.ten,noi:m.dc||'',nhom:'an',hinh:m.hinh||'to',td:m.toa_do||null,nhan:['an','tt']})));
+const quan=mot(async()=>(await j('/xu-huong/xu-huong.json')).mon.map(m=>({k:'an-'+slug(m.ten),ten:m.ten,en:(m.en&&m.en.ten)||m.ten,noi:m.dc||'',nhom:'an',hinh:m.hinh||'to',td:m.toa_do||null,nhan:['an','tt'],gm:m.google||null})));
 // Lúc sự kiện bắt đầu. Giờ gắn với một ngày cụ thể thì theo ngày đó; chưa công bố giờ thì tính từ đầu ngày mở cửa
 const batDau=e=>{const g=e.gio||'',m=/(\d{1,2}):(\d\d)/.exec(g),dau=Date.parse(e.tu+'T00:00:00+07:00');if(!m||/(đến|tới)\s*$/i.test(g.slice(0,m.index)))return dau;
   const p=(+m[1]*60+ +m[2])*6e4,d=/^[^,;]*?(?:ngày|rạng sáng)\s*(\d{1,2})\/(\d{1,2})/.exec(g.slice(m.index));

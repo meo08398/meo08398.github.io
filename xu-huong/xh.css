@@ -101,3 +101,5 @@ nav a.dt:not(.ten){display:grid}html:has(.ml){scroll-padding-top:56px}.ml{top:0}
 .ns>li{grid-template-columns:40px 1fr;gap:0 12px}.xh .ns h3{font-size:24px}
 .sk-ds,.sk-ds.ba{grid-template-columns:1fr;gap:24px;margin-top:24px}.lk a{padding-block:11px}.xh .phu-de{margin-top:38px;font-size:25px}
 }
+
+.gm-giai{margin:18px 0 0;max-width:46em;font-size:14.500px;line-height:1.5;color:var(--mo)}

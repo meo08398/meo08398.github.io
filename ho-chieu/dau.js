@@ -49,6 +49,11 @@ const DONG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6
 const CHU_SAO=t(['Chưa chấm','Không hợp mình','Tạm được','Vui','Rất đáng đi','Mê luôn'],['Not rated','Not for me','Okay','Good fun','Well worth it','Loved it']);
 const SO_NGAY=x=>Math.round((Date.parse(H.homNay())-Date.parse(x.ngay))/864e5);
 const hongLuu=()=>{const h=H.hong();return h?el('p','hcd-hong',h==='day'?t('Trình duyệt hết chỗ lưu, nên dấu này sẽ mất khi bạn đóng trang. Vào hộ chiếu rồi lưu một bản sao nhé.','Your browser is out of storage, so this stamp will vanish when you close the page. Open your passport and save a copy.'):t('Trình duyệt đang chặn lưu dữ liệu, có thể do chế độ ẩn danh. Dấu này sẽ mất khi bạn đóng trang.','Your browser is blocking storage, perhaps in private mode. This stamp will vanish when you close the page.')):null};
+// Đánh giá công khai nằm ở Google Maps: tra đúng nơi trong danh sách của trang, sự kiện và nơi chưa khớp thì không có link.
+// Chặn lượt bấm ở đây để mã đo lượt xem không biết người xem đã tới đâu
+const gmCua=async k=>{const x=(k.startsWith('an-')?await H.quan():(await H.noi()).noi).find(y=>y.k===k),g=x&&x.gm;return Array.isArray(g)&&/^ChIJ[\w-]{23}$/.test(g[0])?g:null};
+const linkGM=k=>{const p=el('p','hcd-gm');p.hidden=true;gmCua(k).then(g=>{if(!g)return;const a=el('a','',t('Đọc và viết đánh giá trên Google Maps','Read and write reviews on Google Maps'));a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(g[1])+'&query_place_id='+g[0];a.target='_blank';a.rel='noopener noreferrer';a.onclick=a.onauxclick=e=>e.stopPropagation();
+  p.append(el('span','',t('Sao và cảm nhận ở trên chỉ nằm trên máy bạn. Muốn chia sẻ với mọi người?','Your stars and note above stay on this device. Want to share with everyone?')),a,el('span','',t('Mở “'+g[1]+'”. Bài viết ở đó công khai, cần đăng nhập Google.','Opens “'+g[1]+'”. Reviews there are public and need a Google account.')));p.hidden=false}).catch(()=>{});return p};
 let hop=null,dangMo=null,luuCuoi=null;
 const khung=()=>{if(hop)return hop;hop=el('dialog','hcd');hop.id='hc-khung';hop.setAttribute('aria-labelledby','hcd-ten');document.body.append(hop);
   hop.addEventListener('click',e=>{if(e.target===hop)hop.close()});hop.addEventListener('close',()=>{luuCuoi&&luuCuoi();luuCuoi=null;const f=dangMo;dangMo=null;hop.replaceChildren();if(f&&f.isConnected)f.focus({preventScroll:true})});return hop};
@@ -71,7 +76,7 @@ const the=(k,dong)=>{const x=H.tim(k);if(!x){hop.close();return}
   luuCuoi=luu;
   // Ngày đi, sửa được khi đóng dấu trễ
   const ng=el('label','hcd-ngay'),ni=el('input');ni.type='date';ni.value=x.ngay;ni.max=H.homNay();ni.min='2020-01-01';ni.onchange=()=>{if(!ni.value||ni.value>H.homNay()){ni.value=H.tim(k).ngay;return}H.doiDau(k,{ngay:ni.value,...(ni.value!==x.ngay?{vang:false}:{})});d.innerHTML=conDau(H.tim(k))};ng.append(el('span','',t('Ngày đi','Date')),ni);
-  than.append(ks,nl,ng);
+  than.append(ks,nl,ng,linkGM(k));
   // Dấu vàng: chỉ hỏi vị trí khi bấm, so trên máy, không lưu tọa độ
   if(x.td&&!x.vang&&SO_NGAY(x)===0){const v=el('div','hcd-vang'),b=el('button','',t('Tôi đang ở đây, đổi lấy dấu vàng','I’m here now, make it gold'));b.type='button';const p=el('p','',t('Máy bạn so vị trí một lần rồi quên ngay, không gửi đi đâu.','Your phone checks your location once, then forgets it. Nothing is sent.'));p.setAttribute('aria-live','polite');
     b.onclick=()=>{b.disabled=true;const xong=c=>{b.disabled=false;p.textContent=c},thuong=t(' Dấu thường vẫn được tính.',' Your regular stamp still counts.');

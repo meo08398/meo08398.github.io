@@ -196,3 +196,6 @@ header .in{flex-direction:row;align-items:center;gap:14px;padding-block:max(16px
 .tn-nut{margin-top:0}.js .tn-nut{flex-wrap:nowrap}.tn-nut button{flex:1 1 auto;padding-inline:10px}.tn-the.tn-the{padding:18px 16px}.tn-the .nut{width:100%;text-align:center}.ruot .go{flex-wrap:wrap}.ruot .go a.nut{flex:1 1 100%}#tuyen{padding-top:38px}
 /* Nút Hỏi Mèo chỉ còn hình trên trang du lịch, để không che nút "Gần tôi lúc này" */
 body:has(#luc-nay) .hm-mo{font-size:0;gap:0;padding:4px 5px}}
+
+/* Câu giải thích link Đánh giá Google (nguon/gg.js) */
+.gm-giai{margin:14px 0 0;max-width:46em;font-size:14.500px;line-height:1.5;color:var(--mo)}.goi-y .lk .gm{color:inherit}
